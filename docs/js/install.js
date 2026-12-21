@@ -13,6 +13,18 @@
     apkBtn.href = cfg.apkDownloadUrl;
   }
 
+  document.querySelectorAll('[data-apk-download], a[href$=".apk"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'descarga_apk', {
+          event_category: 'descargas',
+          event_label: 'rynk_v1.0',
+          page_location: window.location.pathname
+        });
+      }
+    });
+  });
+
   function applyVersion(data) {
     if (!data) return;
     if (versionBadge && data.latest_version) {
