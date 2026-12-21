@@ -1,0 +1,250 @@
+/* ==========================================================================
+   RYNK — Sistema de Diseño Editorial Sólido
+   Paleta estricta: cero degradados, cero glassmorphism, cero colores prohibidos
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial exclusiva */
+  --rynk-black: #09090E;
+  --rynk-blue-deep: #0F1B42;
+  --rynk-blue-vivid: #2457E5;
+  --rynk-purple-deep: #1F0D40;
+  --rynk-purple-ephemeral: #261052;
+  --rynk-purple-vivid: #7A3DF2;
+  --rynk-silver: #D8DFEC;
+  --rynk-white: #FFFFFF;
+
+  /* Tipografía editorial limpia */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Bordes y sombras desplazadas sólidas (estilo recorte) */
+  --border-light: 2px solid var(--rynk-white);
+  --border-dark: 2px solid var(--rynk-black);
+  --shadow-white: 6px 6px 0 0 var(--rynk-white);
+  --shadow-white-sm: 4px 4px 0 0 var(--rynk-white);
+  --shadow-black: 6px 6px 0 0 var(--rynk-black);
+  --shadow-black-sm: 4px 4px 0 0 var(--rynk-black);
+  --shadow-purple: 6px 6px 0 0 var(--rynk-purple-vivid);
+  --shadow-blue: 6px 6px 0 0 var(--rynk-blue-vivid);
+
+  /* Radios nítidos */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  /* Espaciado mobile-first */
+  --container-max: 1080px;
+  --gutter: clamp(18px, 5vw, 40px);
+  --band-pad-y: clamp(64px, 11vw, 128px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--rynk-black);
+  color: var(--rynk-white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--rynk-black);
+  color: var(--rynk-white);
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--rynk-blue-vivid);
+  outline-offset: 4px;
+}
+
+/* Contenedor principal */
+.rynk-wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Tipografía */
+.rynk-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 8.2vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.rynk-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 6.2vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.rynk-h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3.8vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.rynk-lead {
+  margin: 0;
+  font-size: clamp(1rem, 2.8vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--rynk-silver);
+}
+
+.rynk-lead--ink {
+  color: var(--rynk-blue-deep);
+}
+
+/* Botones editoriales sólidos */
+.rynk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  border: var(--border-light);
+  background-color: var(--rynk-purple-vivid);
+  color: var(--rynk-white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  box-shadow: var(--shadow-white-sm);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.rynk-btn:hover {
+  background-color: var(--rynk-blue-vivid);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--rynk-white);
+}
+
+.rynk-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--rynk-white);
+}
+
+.rynk-btn--dark {
+  border: var(--border-dark);
+  background-color: var(--rynk-black);
+  color: var(--rynk-white);
+  box-shadow: var(--shadow-purple);
+}
+
+.rynk-btn--dark:hover {
+  background-color: var(--rynk-purple-vivid);
+  box-shadow: 8px 8px 0 0 var(--rynk-black);
+}
+
+.rynk-btn--dark:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 0 var(--rynk-black);
+}
+
+/* Enlace de regreso minimalista (sin caja) */
+.rynk-back-link {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  padding-bottom: 4px;
+  border-bottom: 3px solid var(--rynk-purple-vivid);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.rynk-back-link:hover {
+  border-bottom-color: var(--rynk-blue-vivid);
+  transform: translateY(-2px);
+}
+
+/* Bandas sólidas */
+.band {
+  position: relative;
+  padding-block: var(--band-pad-y);
+}
+
+.band--black {
+  background-color: var(--rynk-black);
+  color: var(--rynk-white);
+}
+
+.band--purple-deep {
+  background-color: var(--rynk-purple-deep);
+  color: var(--rynk-white);
+}
+
+.band--blue-deep {
+  background-color: var(--rynk-blue-deep);
+  color: var(--rynk-white);
+}
+
+.band--silver {
+  background-color: var(--rynk-silver);
+  color: var(--rynk-black);
+}
+
+.band--purple-ephemeral {
+  background-color: var(--rynk-purple-ephemeral);
+  color: var(--rynk-white);
+}
+
+.band--white {
+  background-color: var(--rynk-white);
+  color: var(--rynk-black);
+}
+
+/* Utilidad solo lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

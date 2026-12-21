@@ -1,0 +1,233 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Red para NTP (time.google.com) y Nominatim (OpenStreetMap) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Cámara interna y audio ambiental opcional (máx. 10s) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!-- Galería / almacenamiento de fotos -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <!-- Ubicación GPS -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Contactos (leer y crear nuevas amistades sincronizadas con Google) -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+
+    <!-- Seguridad biométrica (Huella / Rostro / PIN) -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+
+    <!-- Notificaciones locales programadas -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="whatsapp" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="Rynk"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Widget de pantalla de inicio de Rynk (home_widget) -->
+        <receiver
+            android:name=".RynkWidgetProvider"
+            android:exported="true"
+            android:label="Rynk — Astronauta y Racha">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_widget_info" />
+        </receiver>
+
+        <!-- Widget Capturar instante (1x1 mínimo, redimensionable libremente -> abre cámara en vivo) -->
+        <receiver
+            android:name=".RynkCaptureWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_capture_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_capture_widget_info" />
+        </receiver>
+
+        <!-- Widget 1: Racha + Tanque de Oxígeno -->
+        <receiver
+            android:name=".RynkStreakOxygenWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_streak_oxygen_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_streak_oxygen_widget_info" />
+        </receiver>
+
+        <!-- Widget 2: Carrusel de Recuerdos (corazón + rotación + flecha manual + deep link) -->
+        <receiver
+            android:name=".RynkCarouselWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_carousel_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.shamynket.rynk.ACTION_CAROUSEL_NEXT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_carousel_widget_info" />
+        </receiver>
+
+        <!-- Widget 3: Semana en Corazones (7 días L-D) -->
+        <receiver
+            android:name=".RynkWeekHeartsWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_week_hearts_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_week_hearts_widget_info" />
+        </receiver>
+
+        <!-- Widget 4: Cuenta Regresiva (Cápsula del Tiempo / Navidad) -->
+        <receiver
+            android:name=".RynkCountdownWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_countdown_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.shamynket.rynk.ACTION_COUNTDOWN_TOGGLE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_countdown_widget_info" />
+        </receiver>
+
+        <!-- Widget 5: Misión Semanal -->
+        <receiver
+            android:name=".RynkMissionWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_mission_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_mission_widget_info" />
+        </receiver>
+
+        <!-- Widget 6: Frase del Astronauta (rotación ~2h y cambio al tocar) -->
+        <receiver
+            android:name=".RynkQuoteWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_quote_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.shamynket.rynk.ACTION_QUOTE_NEXT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_quote_widget_info" />
+        </receiver>
+
+        <!-- Widget 7: Mini Universo (estético puro sin texto ni botones) -->
+        <receiver
+            android:name=".RynkMiniUniverseWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_mini_universe_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_mini_universe_widget_info" />
+        </receiver>
+
+        <!-- Widget 8: Revelado Espacial (fotos selladas + próximo revelado) -->
+        <receiver
+            android:name=".RynkSealedWidgetProvider"
+            android:exported="true"
+            android:label="@string/rynk_sealed_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rynk_sealed_widget_info" />
+        </receiver>
+
+        <!-- Receptores para notificaciones programadas -->
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+</manifest>

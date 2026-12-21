@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buzón de Ideas y Reportes — Rynk</title>
+  <meta name="description" content="Envía sugerencias, ideas de nuevas funciones o reportes de errores para Rynk directamente a Diego.">
+  <meta name="theme-color" content="#09090E">
+  <link rel="icon" type="image/jpeg" href="./assets/icono.jpeg">
+  <link rel="apple-touch-icon" href="./assets/icono.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/motion.css">
+  <link rel="stylesheet" href="./css/pages.css">
+</head>
+<body>
+  <main>
+    <section class="band band--black install-hero" aria-label="Buzón oficial de Rynk">
+      <div class="rynk-wrap">
+        <div class="hero__brand">
+          <img class="hero__icon" src="./assets/icono.jpeg" alt="Ícono oficial de Rynk" width="56" height="56">
+          <div class="hero__wordmark">
+            <span class="hero__title-tag">RYNK</span>
+            <span class="hero__studio">by ShaMynKet</span>
+          </div>
+        </div>
+
+        <h1 class="rynk-h1">Buzón de Rynk.</h1>
+        <p class="rynk-lead" style="margin-top: 14px; max-width: 600px;">
+          Si encontraste un error en tu Android o tienes una idea para la próxima actualización cuatrimestral, escríbeme directo.
+        </p>
+
+        <div class="ideas-card">
+          <form class="ideas-form" data-ideas-form>
+            <div class="ideas-field">
+              <label for="idea-tipo">Tipo de mensaje</label>
+              <select class="ideas-select" id="idea-tipo" name="tipo">
+                <option value="Idea para Rynk">Idea para una nueva función</option>
+                <option value="Reporte de error">Reporte de error en Android</option>
+                <option value="Duda sobre Rynk">Duda sobre la app o instalación</option>
+              </select>
+            </div>
+
+            <div class="ideas-field">
+              <label for="idea-equipo">Modelo de celular o tablet (opcional)</label>
+              <input class="ideas-input" id="idea-equipo" name="equipo" type="text" placeholder="Ej. Samsung Galaxy A55, Honor Pad, Pixel 8...">
+            </div>
+
+            <div class="ideas-field">
+              <label for="idea-mensaje">Cuéntame</label>
+              <textarea class="ideas-textarea" id="idea-mensaje" name="mensaje" required placeholder="Describe tu idea o qué pasó en la app..."></textarea>
+            </div>
+
+            <div class="hero__actions">
+              <button type="submit" class="rynk-btn">Copiar mensaje y abrir página de Diego</button>
+            </div>
+
+            <p class="ideas-note" data-ideas-status>
+              También puedes platicar conmigo directamente desde <a class="inline-link" href="https://diego.shaminket.com" target="_blank" rel="noopener noreferrer">diego.shaminket.com</a> o revisar las dudas frecuentes en <a class="inline-link" href="./instalar.html">instalar.html</a>.
+            </p>
+          </form>
+        </div>
+
+        <div class="install-return" style="text-align: left;">
+          <a class="rynk-back-link" href="./index.html">Volver a Rynk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const form = document.querySelector('[data-ideas-form]');
+      const status = document.querySelector('[data-ideas-status]');
+      if (!form || !status) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tipo = document.getElementById('idea-tipo').value;
+        const equipo = document.getElementById('idea-equipo').value.trim();
+        const mensaje = document.getElementById('idea-mensaje').value.trim();
+        if (!mensaje) return;
+
+        const resumen = `[${tipo}]${equipo ? ' (' + equipo + ')' : ''}\n${mensaje}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(resumen).catch(() => {});
+        }
+        status.textContent = 'Mensaje copiado al portapapeles. Abriendo diego.shaminket.com para que puedas enviarlo directo.';
+        window.open('https://diego.shaminket.com', '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>

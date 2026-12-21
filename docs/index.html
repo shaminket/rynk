@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rynk — Tu vida en corazones</title>
+  <meta name="description" content="Rynk es tu bitácora visual privada en Android. Un corazón al día, 12 filtros con deslizar vertical, Revelado Espacial Sorpresa y 10 widgets en tu pantalla. Un proyecto de ShaMynKet.">
+  <meta name="theme-color" content="#09090E">
+  <meta property="og:title" content="Rynk — Tu vida en corazones">
+  <meta property="og:description" content="Bitácora visual privada en Android por ShaMynKet. Sin cuentas, sin servidores, sin anuncios.">
+  <meta property="og:url" content="https://rynk.shaminket.com">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/jpeg" href="./assets/icono.jpeg">
+  <link rel="apple-touch-icon" href="./assets/icono.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/motion.css">
+  <link rel="stylesheet" href="./css/pages.css">
+</head>
+<body id="inicio">
+  <main>
+    <!-- BANDA 1: PORTADA EN NEGRO ESPACIAL -->
+    <section class="band band--black hero" aria-label="Portada de Rynk">
+      <div class="rynk-wrap">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <div class="hero__brand">
+              <img class="hero__icon" src="./assets/icono.jpeg" alt="Ícono oficial de Rynk" width="56" height="56">
+              <div class="hero__wordmark">
+                <span class="hero__title-tag">RYNK</span>
+                <span class="hero__studio">by ShaMynKet</span>
+              </div>
+            </div>
+
+            <h1 class="rynk-h1">Tu vida en corazones. Solo tuya.</h1>
+            <p class="rynk-lead">
+              Un diario visual privado para Android. Tomas un instante en forma de corazón, cuentas qué pasó sin filtros y construyes un universo propio que nunca sale de tu dispositivo.
+            </p>
+
+            <div class="hero__actions">
+              <a class="rynk-btn" href="./instalar.html">Descargar para Android</a>
+            </div>
+          </div>
+
+          <div class="hero__stage">
+            <button type="button" class="astronaut-card" data-astro-trigger aria-label="Cambiar expresión del astronauta de Rynk">
+              <span class="astronaut-card__bubble" data-astro-bubble>
+                Toca mi casco. Si hoy no guardas tu foto, aquí te espero.
+              </span>
+              <img
+                class="astronaut-card__img astronaut-float"
+                data-astro-img
+                src="./assets/astronauta/normal.png"
+                alt="Astronauta oficial de Rynk"
+                width="210"
+                height="210"
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR GRAVEDAD: NEGRO -> MORADO PROFUNDO -->
+    <div class="gravity-divider" style="background-color: #1F0D40;" aria-hidden="true">
+      <svg class="gravity-divider__svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="gravity-divider__drop" fill="#09090E" d="M0,0 L1440,0 L1440,26 C1330,26 1280,96 1170,96 C1060,96 1010,24 900,24 C790,24 750,112 640,112 C530,112 490,32 370,32 C250,32 210,94 110,94 C50,94 20,46 0,34 Z"></path>
+      </svg>
+    </div>
+
+    <!-- BANDA 2: NAVEGACIÓN EN CRUZ INTERACTIVA -->
+    <section class="band band--purple-deep" aria-label="Navegación en cruz de Rynk">
+      <div class="rynk-wrap">
+        <div class="cross-section__head">
+          <h2 class="rynk-h2">Un gesto para cada rumbo.</h2>
+          <p class="rynk-lead" style="margin-top: 14px;">
+            En Rynk no hay menús estorbosos. Todo gira alrededor de tu astronauta: desliza o toca cada dirección para recorrer la app real.
+          </p>
+        </div>
+
+        <div class="cross-arena">
+          <div>
+            <div class="cross-controls" role="group" aria-label="Controles de navegación en cruz">
+              <button type="button" class="cross-btn" data-dir="up" aria-pressed="false">Rynkear</button>
+              <button type="button" class="cross-btn" data-dir="left" aria-pressed="false">Cámara</button>
+              <button type="button" class="cross-btn is-selected" data-dir="center" aria-pressed="true">Inicio</button>
+              <button type="button" class="cross-btn" data-dir="right" aria-pressed="false">Galería</button>
+              <button type="button" class="cross-btn" data-dir="down" aria-pressed="false">Calendario</button>
+            </div>
+
+            <div class="cross-caption" style="margin-top: 24px;">
+              <h3 class="rynk-h3" data-cross-title>Inicio</h3>
+              <p data-cross-desc>Tu astronauta con tu cara o emoji en el casco, tu racha viva, planetas-corazón y tu Tanque de Oxígeno.</p>
+            </div>
+          </div>
+
+          <div class="cross-preview">
+            <div class="cross-frame" data-cross-frame>
+              <img
+                class="cross-frame__img"
+                data-cross-img
+                data-zoom
+                src="./assets/capturas/inicio.jpg"
+                alt="Pantalla de inicio de Rynk con astronauta, racha y Tanque de Oxígeno"
+                loading="eager"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR GRAVEDAD: MORADO PROFUNDO -> AZUL PROFUNDO -->
+    <div class="gravity-divider" style="background-color: #0F1B42;" aria-hidden="true">
+      <svg class="gravity-divider__svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="gravity-divider__drop" fill="#1F0D40" d="M0,0 L1440,0 L1440,40 C1340,40 1300,108 1190,108 C1080,108 1030,22 910,22 C790,22 730,86 610,86 C490,86 440,26 320,26 C200,26 150,104 60,104 C25,104 10,64 0,48 Z"></path>
+      </svg>
+    </div>
+
+    <!-- BANDA 3: MAZO PEGAJOSO (STICKY SCROLL DECK) -->
+    <section class="band band--blue-deep" style="padding-block: 0;" aria-label="Funciones reales de Rynk">
+      <div class="deck-track" data-deck-track>
+        <div class="deck-stage">
+          <div class="rynk-wrap">
+            <div class="deck-header">
+              <h2 class="rynk-h2">Así se siente usar Rynk.</h2>
+            </div>
+
+            <div class="deck-progress-bar" aria-hidden="true">
+              <div class="deck-progress-fill"></div>
+            </div>
+
+            <div class="deck-stack">
+              <!-- Tarjeta 1: Cámara -->
+              <article class="deck-card is-active">
+                <div class="deck-card__media">
+                  <div class="deck-pair">
+                    <img class="deck-shot" data-zoom src="./assets/capturas/camara-vertical.jpg" alt="Cámara de Rynk en vertical con guía de corazón" loading="lazy">
+                    <img class="deck-shot" data-zoom src="./assets/capturas/camara-horizontal.jpg" alt="Cámara de Rynk en horizontal para tablet" loading="lazy">
+                  </div>
+                </div>
+                <div class="deck-card__body">
+                  <h3 class="rynk-h3">Cámara en corazón y 12 filtros invisibles</h3>
+                  <p>
+                    Desliza en vertical sobre el visor para recorrer 12 filtros entre Hora, paleta Rynk y estilos analógicos. Sin barras que estorben, con proporción real en celular o tablet y disparo físico con botones de volumen.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Tarjeta 2: Casco -->
+              <article class="deck-card is-next">
+                <div class="deck-card__media">
+                  <div class="deck-pair">
+                    <img class="deck-shot" data-zoom src="./assets/capturas/casco-foto.jpg" alt="Personalizar casco de Rynk con foto propia" loading="lazy">
+                    <img class="deck-shot" data-zoom src="./assets/capturas/casco-emoji.jpg" alt="Personalizar casco de Rynk con emoji" loading="lazy">
+                  </div>
+                </div>
+                <div class="deck-card__body">
+                  <h3 class="rynk-h3">Tu cara o emoji dentro del casco</h3>
+                  <p>
+                    Pellizca y encuadra una foto tuya, la de tu mascota o cualquier emoji de tu teclado. Tu astronauta reacciona a tu racha, te celebra y te avisa antes de perder oxígeno.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Tarjeta 3: Narrar historia + Chispa + Clima + Audio -->
+              <article class="deck-card">
+                <div class="deck-card__media">
+                  <img class="deck-shot" data-zoom src="./assets/capturas/registro-historia.jpg" alt="Pantalla Narra la historia con botón Chispa, Clima Espacial y audio ambiental" loading="lazy">
+                </div>
+                <div class="deck-card__body">
+                  <h3 class="rynk-h3">Chispa, Clima Espacial y audio de 10 segundos</h3>
+                  <p>
+                    Si no sabes cómo empezar a escribir, toca Chispa para recibir una pregunta del astronauta. Suma el Clima Espacial del día y graba hasta 10 segundos del sonido real del lugar.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Tarjeta 4: Revelado Espacial Sorpresa -->
+              <article class="deck-card">
+                <div class="deck-card__media">
+                  <img class="deck-shot" data-zoom src="./assets/capturas/momento.jpg" alt="Momento guardado en corazón con sello Momento en vivo e historia" loading="lazy">
+                </div>
+                <div class="deck-card__body">
+                  <h3 class="rynk-h3">Revelado Espacial Sorpresa</h3>
+                  <p>
+                    Sin avisarte, Rynk sella algunas fotos con neblina espacial por los días que elijas. Cuando llega la hora, recibes una notificación y las revelas con doble toque sobre el sello.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Tarjeta 5: Rynkear + Timelapse + Compartir -->
+              <article class="deck-card">
+                <div class="deck-card__media">
+                  <div class="deck-pair">
+                    <img class="deck-shot" data-zoom src="./assets/capturas/rynkear.jpg" alt="Resumen Rynkear con Timelapse y Clima Espacial dominante" loading="lazy">
+                    <img class="deck-shot" data-zoom src="./assets/capturas/compartir.jpg" alt="Exportación de historia en 6 formatos de relación de aspecto" loading="lazy">
+                  </div>
+                </div>
+                <div class="deck-card__body">
+                  <h3 class="rynk-h3">RynkWeek, RynkMonth, Rynkear y Timelapse</h3>
+                  <p>
+                    Mira tu vida pasar en segundos con el reproductor Timelapse y comparte cualquier recuerdo o resumen en 6 formatos nativos: 9:16, 16:9, 21:9, 4:3, 3:4 y 1:1.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Tarjeta 6: 10 Widgets -->
+              <article class="deck-card">
+                <div class="deck-card__media">
+                  <img class="deck-shot" data-zoom src="./assets/capturas/widgets.jpg" alt="Widgets oficiales de Rynk funcionando en pantalla de inicio de Android" loading="lazy">
+                </div>
+                <div class="deck-card__body">
+                  <h3 class="rynk-h3">10 widgets vivos en tu pantalla de inicio</h3>
+                  <p>
+                    Fíjalos con un solo toque: Racha con Tanque de Oxígeno, Semana en Corazones, Carrusel de recuerdos, Mini Universo, Frase del Astronauta, Misión Semanal y Revelado Espacial.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR GRAVEDAD: AZUL PROFUNDO -> PLATA SÓLIDA -->
+    <div class="gravity-divider" style="background-color: #D8DFEC;" aria-hidden="true">
+      <svg class="gravity-divider__svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="gravity-divider__drop" fill="#0F1B42" d="M0,0 L1440,0 L1440,34 C1350,34 1290,98 1180,98 C1070,98 1020,28 900,28 C780,28 740,110 620,110 C500,110 450,26 330,26 C210,26 160,90 70,90 C30,90 12,56 0,42 Z"></path>
+      </svg>
+    </div>
+
+    <!-- BANDA 4: LÍNEA DEL TIEMPO EN PLATA SÓLIDA -->
+    <section class="band band--silver" aria-label="Cómo se guarda un recuerdo en Rynk">
+      <div class="rynk-wrap">
+        <h2 class="rynk-h2">Cómo se sella un día.</h2>
+        <p class="rynk-lead rynk-lead--ink" style="margin-top: 12px; max-width: 580px;">
+          Cuatro pasos rápidos y un gesto secreto para viajar al pasado cuando menos te lo esperas.
+        </p>
+
+        <div class="timeline" data-timeline>
+          <div class="timeline__rail" aria-hidden="true">
+            <div class="timeline__fill"></div>
+          </div>
+
+          <article class="timeline__item">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <img class="timeline-card__img" data-zoom src="./assets/capturas/registro-quien.jpg" alt="Paso ¿Con quién estás? en Rynk" loading="lazy">
+              <div>
+                <h3 class="rynk-h3">Etiquetas con quién vas</h3>
+                <p>Marca a tus amistades o confiesa que vas en plan solitario para desbloquear respuestas únicas del astronauta.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline__item">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <img class="timeline-card__img" data-zoom src="./assets/capturas/registro-donde.jpg" alt="Paso ¿Dónde estás? con ubicación GPS en Rynk" loading="lazy">
+              <div>
+                <h3 class="rynk-h3">Marcas el punto exacto</h3>
+                <p>Un toque en GPS guarda colonia y ciudad en tu bitácora sin compartir tu ubicación con nadie.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline__item">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <img class="timeline-card__img" data-zoom src="./assets/capturas/registro-fotos.jpg" alt="Paso final antes de sellar el corazón en Rynk" loading="lazy">
+              <div>
+                <h3 class="rynk-h3">Sellas el corazón para siempre</h3>
+                <p>Agrega fotos extra sin perder tu insignia Momento en vivo. Una vez guardado, el recuerdo no se borra.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline__item">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <img class="timeline-card__img" data-zoom src="./assets/capturas/galeria.jpg" alt="Galería de corazones lista para agitar y viajar en el tiempo" loading="lazy">
+              <div>
+                <h3 class="rynk-h3">Agitas para viajar en el tiempo</h3>
+                <p>Desde Inicio o Galería, agita tu teléfono para abrir un recuerdo revelado al azar con vibración y sonido espacial.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR GRAVEDAD: PLATA SÓLIDA -> MORADO EFÍMERO -->
+    <div class="gravity-divider" style="background-color: #261052;" aria-hidden="true">
+      <svg class="gravity-divider__svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="gravity-divider__drop" fill="#D8DFEC" d="M0,0 L1440,0 L1440,30 C1340,30 1280,104 1170,104 C1060,104 1010,20 890,20 C770,20 710,92 590,92 C470,92 430,28 310,28 C190,28 140,100 50,100 C22,100 8,66 0,44 Z"></path>
+      </svg>
+    </div>
+
+    <!-- BANDA 5: PRIVACIDAD Y CONTROL LOCAL -->
+    <section class="band band--purple-ephemeral" aria-label="Privacidad y control total">
+      <div class="rynk-wrap">
+        <h2 class="rynk-h2">Privada de verdad.</h2>
+
+        <div class="privacy-grid">
+          <div class="privacy-list">
+            <article class="privacy-box">
+              <h3 class="rynk-h3">Sin cuentas ni servidores</h3>
+              <p>Tus fotos, audios e historias viven en la memoria local de tu Android. Puedes respaldar todo en un archivo .zip dentro de tu propio Google Drive cuando tú decidas.</p>
+            </article>
+
+            <article class="privacy-box">
+              <h3 class="rynk-h3">Candado biométrico nativo</h3>
+              <p>Bloquea tu bitácora con huella, rostro o PIN desde Configuración y mantén tu calendario validado contra cambios de reloj con NTP.</p>
+            </article>
+
+            <article class="privacy-box">
+              <h3 class="rynk-h3">Sin anuncios ni suscripciones</h3>
+              <p>Hecha para durar años sin algoritmos ni distracciones. Creada de forma independiente por ShaMynKet.</p>
+            </article>
+          </div>
+
+          <div>
+            <img
+              class="privacy-shot"
+              data-zoom
+              src="./assets/capturas/configuracion.jpg"
+              alt="Pantalla de Configuración de Rynk con privacidad, widgets y respaldo"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR GRAVEDAD: MORADO EFÍMERO -> AZUL PROFUNDO -->
+    <div class="gravity-divider" style="background-color: #0F1B42;" aria-hidden="true">
+      <svg class="gravity-divider__svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="gravity-divider__drop" fill="#261052" d="M0,0 L1440,0 L1440,36 C1330,36 1280,104 1160,104 C1040,104 990,22 870,22 C750,22 700,98 580,98 C460,98 410,28 290,28 C170,28 120,96 40,96 C18,96 8,62 0,44 Z"></path>
+      </svg>
+    </div>
+
+    <!-- BANDA 6: HISTORIA DE DIEGO Y ORIGEN DE RYNK -->
+    <section class="band band--blue-deep" aria-label="Historia de Diego y origen de Rynk">
+      <div class="rynk-wrap">
+        <h2 class="rynk-h2">Por qué existe Rynk.</h2>
+
+        <div class="origin-grid">
+          <article class="origin-card">
+            <blockquote class="origin-quote">
+              “Esta idea nació porque buscaba un lugar realmente seguro y mío para guardar mis recuerdos, pero nunca encontré la app perfecta. Así que, a mis 15 años, decidí programarla desde cero y compartirla con el mundo.”
+            </blockquote>
+
+            <p>
+              <strong>Rynk</strong> es el nombre del astronauta que te acompaña todos los días en la pantalla principal, cuida tus rachas y te reta a guardar lo que vale la pena; de él nació el nombre de todo el proyecto.
+            </p>
+
+            <p>
+              Es un proyecto independiente creado bajo <a class="inline-link" href="https://shaminket.com" target="_blank" rel="noopener noreferrer">ShaMynKet</a>, hecho sin inversionistas ni prisa por vender tus datos.
+            </p>
+
+            <div class="origin-links">
+              <a class="origin-link" href="https://diego.shaminket.com" target="_blank" rel="noopener noreferrer">
+                Conoce más sobre mí o escríbeme en diego.shaminket.com
+              </a>
+              <a class="origin-link origin-link--secondary" href="https://shaminket.com" target="_blank" rel="noopener noreferrer">
+                Explorar ShaMynKet
+              </a>
+            </div>
+          </article>
+
+          <figure class="origin-figure" style="margin: 0;">
+            <img
+              class="astronaut-float"
+              src="./assets/astronauta/normal.png"
+              alt="Rynk, el astronauta que le da nombre a la aplicación"
+              width="210"
+              height="210"
+              loading="lazy"
+            >
+            <p>Rynk, el astronauta que cuida tu bitácora todos los días.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR GRAVEDAD: AZUL PROFUNDO -> MORADO EFÍMERO -->
+    <div class="gravity-divider" style="background-color: #261052;" aria-hidden="true">
+      <svg class="gravity-divider__svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="gravity-divider__drop" fill="#0F1B42" d="M0,0 L1440,0 L1440,32 C1340,32 1280,100 1170,100 C1060,100 1010,24 890,24 C770,24 720,106 600,106 C480,106 430,28 310,28 C190,28 140,94 50,94 C22,94 8,60 0,42 Z"></path>
+      </svg>
+    </div>
+
+    <!-- BANDA 7: PREGUNTAS FRECUENTES REALES -->
+    <section class="band band--purple-ephemeral" aria-label="Preguntas frecuentes de Rynk">
+      <div class="rynk-wrap">
+        <h2 class="rynk-h2">Dudas directas, respuestas claras.</h2>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Quién es Rynk?</summary>
+            <div class="faq-item__body">
+              <p>Rynk es el astronauta que vive en tu pantalla principal, cuida tus rachas, te lanza misiones y guarda tus recuerdos. La app lleva su nombre porque él es el centro de la experiencia.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Es completamente gratis o tiene anuncios?</summary>
+            <div class="faq-item__body">
+              <p>100% gratis, sin anuncios y sin suscripciones ocultas. Todo lo que ves en la app está desbloqueado para todos.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Por qué no está en Google Play Store?</summary>
+            <div class="faq-item__body">
+              <p>Porque tengo 15 años y, al ser menor de edad y no contar con recursos para una cuenta de desarrollador, todavía no puedo publicarla en Play Store. Por eso se descarga directamente desde esta página oficial.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Es seguro instalar el APK si sale el aviso de Play Protect?</summary>
+            <div class="faq-item__body">
+              <p>Sí. Android muestra ese aviso automáticamente con cualquier app independiente que no venga de Play Store. No tienes que desactivar Play Protect: solo toca <strong>"Más detalles"</strong> y luego <strong>"Instalar de todos modos"</strong>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Funciona en iPhone (iOS)?</summary>
+            <div class="faq-item__body">
+              <p>Por ahora Rynk es exclusiva para teléfonos y tablets Android.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué pasa si cambio de celular o borro la app?</summary>
+            <div class="faq-item__body">
+              <p>Como no usamos servidores ni cuentas, tus recuerdos viven únicamente en tu dispositivo. Antes de cambiar de equipo o desinstalarla, exporta tu copia de seguridad desde Configuración dentro de la app.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cada cuándo se actualiza la app?</summary>
+            <div class="faq-item__body">
+              <p>Rynk recibe actualizaciones grandes cada 4 meses (enero, mayo y septiembre, entre los días 1 y 5). La propia app te avisará cuando haya una nueva versión disponible.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDA 8: CIERRE BLANCO CIRCULAR SORPRESA -->
+    <section class="closing-track" data-closing-track aria-label="Descargar Rynk">
+      <div class="closing-stage">
+        <div class="closing-circle" aria-hidden="true"></div>
+
+        <div class="closing-content">
+          <img
+            class="closing-astronaut astronaut-float"
+            src="./assets/astronauta/celebrando.png"
+            alt="Astronauta de Rynk celebrando"
+            width="175"
+            height="175"
+            loading="lazy"
+          >
+          <h2 class="rynk-h2">Empieza tu racha hoy.</h2>
+          <p class="closing-phrase" data-closing-phrase>
+            Un corazón al día basta para no olvidar cómo se sintió este año.
+          </p>
+
+          <div class="closing-actions">
+            <a class="rynk-btn rynk-btn--dark" href="./instalar.html">Instalar Rynk en Android</a>
+            <a class="rynk-back-link" href="#inicio">Volver arriba</a>
+          </div>
+
+          <div class="closing-links">
+            <a href="./privacidad.html">Privacidad y Términos</a>
+            <a href="./ideas.html">Buzón de ideas</a>
+            <a href="https://diego.shaminket.com" target="_blank" rel="noopener noreferrer">diego.shaminket.com</a>
+            <a href="https://shaminket.com" target="_blank" rel="noopener noreferrer">ShaMynKet</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX SÓLIDO PARA VER CAPTURAS EN DETALLE -->
+  <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-label="Vista ampliada de captura">
+    <img class="lightbox__img" data-lightbox-img src="" alt="">
+    <button type="button" class="lightbox__close" data-lightbox-close>Cerrar</button>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/scroll-engine.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

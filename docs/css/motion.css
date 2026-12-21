@@ -1,0 +1,341 @@
+/* ==========================================================================
+   RYNK — Dinamismo y Animaciones Firma Controladas por Scroll
+   1. Transiciones verticales por gravedad (SVG orgánico en scaleY)
+   2. Mazo pegajoso (sticky scroll)
+   3. Línea del tiempo progresiva con scroll
+   4. Cierre blanco circular sorpresa
+   ========================================================================== */
+
+/* 1. Divisores SVG por gravedad (sin movimiento lateral que maree) */
+.gravity-divider {
+  position: relative;
+  width: 100%;
+  height: clamp(56px, 9vw, 112px);
+  overflow: hidden;
+  line-height: 0;
+  margin-top: -1px;
+  pointer-events: none;
+}
+
+.gravity-divider__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: scaleY(var(--drip-scale, 0.72));
+  will-change: transform;
+}
+
+.gravity-divider__drop {
+  transform-origin: top center;
+  transform: scaleY(var(--drop-stretch, 1));
+  will-change: transform;
+}
+
+/* Flote suave vertical del astronauta */
+@keyframes astronautFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.astronaut-float {
+  animation: astronautFloat 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 2. Mazo pegajoso (Sticky Scroll Deck) — mismo dinamismo en móvil y desktop */
+.deck-track {
+  position: relative;
+  height: 520vh;
+}
+
+.deck-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 24px;
+  overflow: hidden;
+}
+
+.deck-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(18px, 3vw, 28px);
+}
+
+.deck-progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: var(--rynk-black);
+  border: 2px solid var(--rynk-white);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: clamp(16px, 3vw, 26px);
+}
+
+.deck-progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--rynk-purple-vivid);
+  transform-origin: left center;
+  transform: scaleX(var(--deck-progress, 0.16));
+  will-change: transform;
+}
+
+.deck-stack {
+  position: relative;
+  width: 100%;
+  min-height: clamp(420px, 64svh, 560px);
+}
+
+.deck-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: clamp(18px, 4vw, 32px);
+  background-color: var(--rynk-black);
+  color: var(--rynk-white);
+  border: var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-white);
+  opacity: 0;
+  transform: translateY(48px) scale(0.95);
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+  will-change: transform, opacity;
+}
+
+.deck-card.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  z-index: 3;
+}
+
+.deck-card.is-past {
+  opacity: 0;
+  transform: translateY(-28px) scale(0.94);
+  z-index: 1;
+}
+
+.deck-card.is-next {
+  opacity: 0.28;
+  transform: translateY(18px) scale(0.97);
+  z-index: 2;
+}
+
+@media (min-width: 760px) {
+  .deck-card {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+  }
+}
+
+/* 3. Línea del tiempo revelada con scroll */
+.timeline {
+  position: relative;
+  margin-top: clamp(32px, 6vw, 56px);
+  padding-left: 34px;
+}
+
+.timeline__rail {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 11px;
+  width: 4px;
+  background-color: var(--rynk-white);
+  border-radius: var(--radius-pill);
+}
+
+.timeline__fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--rynk-purple-vivid);
+  transform-origin: top center;
+  transform: scaleY(var(--timeline-progress, 0));
+  border-radius: var(--radius-pill);
+  will-change: transform;
+}
+
+.timeline__item {
+  position: relative;
+  padding-bottom: clamp(32px, 6vw, 52px);
+  opacity: 0.32;
+  transform: translateY(18px);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item.is-reached {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline__dot {
+  position: absolute;
+  left: -34px;
+  top: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--rynk-white);
+  border: 3px solid var(--rynk-black);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.timeline__item.is-reached .timeline__dot {
+  background-color: var(--rynk-purple-vivid);
+  transform: scale(1.12);
+}
+
+@media (min-width: 820px) {
+  .timeline {
+    padding-left: 0;
+  }
+
+  .timeline__rail {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline__item {
+    width: calc(50% - 36px);
+  }
+
+  .timeline__item:nth-child(odd) {
+    margin-right: auto;
+  }
+
+  .timeline__item:nth-child(even) {
+    margin-left: auto;
+  }
+
+  .timeline__item:nth-child(odd) .timeline__dot {
+    left: auto;
+    right: -49px;
+  }
+
+  .timeline__item:nth-child(even) .timeline__dot {
+    left: -49px;
+  }
+}
+
+/* 4. Cierre blanco circular sorpresa */
+.closing-track {
+  position: relative;
+  height: 190vh;
+  background-color: var(--rynk-purple-ephemeral);
+}
+
+.closing-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.closing-circle {
+  position: absolute;
+  inset: 0;
+  background-color: var(--rynk-white);
+  clip-path: circle(var(--circle-radius, 0%) at 50% 50%);
+  will-change: clip-path;
+}
+
+.closing-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
+  padding: 28px var(--gutter);
+  text-align: center;
+  color: var(--rynk-black);
+  opacity: var(--closing-opacity, 0);
+  transform: translateY(var(--closing-shift, 22px));
+  will-change: opacity, transform;
+}
+
+/* Accesibilidad: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .astronaut-float {
+    animation: none;
+  }
+
+  .gravity-divider__svg,
+  .gravity-divider__drop {
+    transform: none;
+  }
+
+  .deck-track {
+    height: auto;
+  }
+
+  .deck-stage {
+    position: static;
+    min-height: auto;
+  }
+
+  .deck-stack {
+    min-height: auto;
+    display: grid;
+    gap: 24px;
+  }
+
+  .deck-card {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .timeline__fill {
+    transform: scaleY(1);
+  }
+
+  .timeline__item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .closing-track {
+    height: auto;
+    background-color: var(--rynk-white);
+  }
+
+  .closing-stage {
+    position: static;
+    min-height: 70svh;
+  }
+
+  .closing-circle {
+    clip-path: none;
+  }
+
+  .closing-content {
+    opacity: 1;
+    transform: none;
+  }
+}

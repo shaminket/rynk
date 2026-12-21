@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rynk_carousel_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rynk_widget_space_bg"
+    android:padding="4dp">
+
+    <!-- Foto recortada en corazón llenando casi todo el ancho y alto del widget -->
+    <ImageView
+        android:id="@+id/iv_carousel_heart_photo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Recuerdo en forma de corazón"
+        android:scaleType="fitCenter" />
+
+    <!-- Fecha flotante translúcida en la esquina inferior izquierda -->
+    <TextView
+        android:id="@+id/tv_carousel_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="6dp"
+        android:layout_marginBottom="6dp"
+        android:background="#A60B0914"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingLeft="8dp"
+        android:paddingTop="3dp"
+        android:paddingRight="8dp"
+        android:paddingBottom="3dp"
+        android:text="Tu bitácora"
+        android:textColor="#E9D5FF"
+        android:textSize="10.5sp"
+        android:textStyle="bold" />
+
+    <!-- Flecha flotante translúcida en la esquina inferior derecha -->
+    <TextView
+        android:id="@+id/btn_carousel_next"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="6dp"
+        android:background="#A60B0914"
+        android:gravity="center"
+        android:text="›"
+        android:textColor="#93C5FD"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+</FrameLayout>

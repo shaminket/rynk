@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Estrella de 4 picos protagonista de Rynk -->
+    <path
+        android:fillColor="#8B4CF6"
+        android:strokeColor="#E9DDFF"
+        android:strokeWidth="2.5"
+        android:pathData="M54,18 C56,42 66,52 90,54 C66,56 56,66 54,90 C52,66 42,56 18,54 C42,52 52,42 54,18 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.85"
+        android:pathData="M54,44 C55,50 58,53 64,54 C58,55 55,58 54,64 C53,58 50,55 44,54 C50,53 53,50 54,44 Z" />
+</vector>

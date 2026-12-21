@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rynk</string>
+    <string name="rynk_widget_description">Muestra tu racha diaria, constelación y un recordatorio sarcástico de Rynk.</string>
+    <string name="rynk_capture_widget_label">Capturar instante</string>
+    <string name="rynk_capture_widget_description">Acceso directo a la cámara en vivo de Rynk (1x1, 1x2, 2x1, 4x4 o cualquier tamaño).</string>
+    <string name="rynk_streak_oxygen_widget_label">Rynk — Racha y Oxígeno</string>
+    <string name="rynk_streak_oxygen_widget_description">Tu racha diaria con corazón morado metálico y el estado en vivo de tu Tanque de Oxígeno.</string>
+    <string name="rynk_carousel_widget_label">Rynk — Carrusel de Recuerdos</string>
+    <string name="rynk_carousel_widget_description">Recuerdos en forma de corazón con rotación automática, flecha manual y acceso directo al momento.</string>
+    <string name="rynk_week_hearts_widget_label">Rynk — Semana en Corazones</string>
+    <string name="rynk_week_hearts_widget_description">Los 7 días de tu semana (L a D) encendidos en corazones metálicos con destello en fechas festivas.</string>
+    <string name="rynk_countdown_widget_label">Rynk — Cuenta Regresiva</string>
+    <string name="rynk_countdown_widget_description">Días restantes para abrir tu Cápsula del Tiempo (1 ene) o iniciar el Regalo Navideño (25 dic).</string>
+    <string name="rynk_mission_widget_label">Rynk — Misión Semanal</string>
+    <string name="rynk_mission_widget_description">Tu astronauta personalizado con la Misión Semanal activa y su progreso hacia el impulso de oxígeno.</string>
+    <string name="rynk_quote_widget_label">Rynk — Frase del Astronauta</string>
+    <string name="rynk_quote_widget_description">Tu astronauta con frases dinámicas que rotan cada 2 horas y cambian al tocar el widget.</string>
+    <string name="rynk_mini_universe_widget_label">Rynk — Mini Universo</string>
+    <string name="rynk_mini_universe_widget_description">Tarjeta puramente estética con tus planetas-corazón flotando en el espacio, sin texto ni botones.</string>
+    <string name="rynk_sealed_widget_label">Rynk — Revelado Espacial</string>
+    <string name="rynk_sealed_widget_description">Muestra cuántas fotos selladas quedan por revelar y el tiempo restante para la próxima sorpresa.</string>
+</resources>
