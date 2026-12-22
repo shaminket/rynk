@@ -35,7 +35,7 @@ const PALETTE_COLORS = [
   { hex: '#FFFFFF', name: 'Blanco puro',     img: './assets/paleta/paleta_corazon_blanco.png' }
 ];
 
-const TOPPERS = ['Estrella', 'Luna', 'Cometa', 'Corona', 'Mini Rynk'];
+const TOPPERS = ['Estrella', 'Luna', 'Cometa', 'Corona', 'Planeta'];
 const CHARM_STYLES = ['Corazones sólidos', 'Cartas selladas', 'Cristales'];
 
 const state = {
@@ -113,6 +113,12 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove('is-visible'), 2600);
 }
 
+function isWriteWindow(now = new Date()) {
+  const m = now.getMonth(); // 1 = febrero
+  const d = now.getDate();
+  return m === 1 && d >= 1 && d <= 13;
+}
+
 function isUnlockWindow(now = new Date()) {
   const m = now.getMonth(); // 1 = febrero
   const d = now.getDate();
@@ -152,23 +158,21 @@ function renderTopperIndicator(topperName) {
   const host = $('[data-topper-stage]');
   if (!host) return;
 
-  if (topperName === 'Mini Rynk') {
-    host.innerHTML = `<img class="topper-mini-img" src="./assets/paleta/rynk_astronauta_3d.png" alt="Detalle Mini Rynk">`;
-    return;
-  }
-
+  const label = topperName === 'Mini Rynk' ? 'Planeta' : topperName;
   let iconSvg = '';
-  if (topperName === 'Luna') {
+  if (label === 'Luna') {
     iconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.6A7.5 7.5 0 0 1 15 3z" fill="#FFFFFF"/></svg>`;
-  } else if (topperName === 'Cometa') {
+  } else if (label === 'Cometa') {
     iconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="20,4 12,13 15,15 4,20 9,9 11,12" fill="#D8DFEC" stroke="#FFFFFF" stroke-width="1.5"/></svg>`;
-  } else if (topperName === 'Corona') {
+  } else if (label === 'Corona') {
     iconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3,18 5,7 10,12 12,5 14,12 19,7 21,18" fill="#FFFFFF"/></svg>`;
+  } else if (label === 'Planeta') {
+    iconSvg = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="#7A3DF2" stroke="#FFFFFF" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="3.2" transform="rotate(-22 12 12)" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>`;
   } else {
     iconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" fill="#FFFFFF"/></svg>`;
   }
 
-  host.innerHTML = `<span class="topper-badge">${iconSvg}<span>${topperName}</span></span>`;
+  host.innerHTML = `<span class="topper-badge">${iconSvg}<span>${label}</span></span>`;
 }
 
 // Ícono sólido del mensaje según estilo elegido
@@ -611,6 +615,11 @@ function init() {
     const nombre = ($('#owner-name').value || '').trim();
     if (!nombre) return;
 
+    if (!isWriteWindow()) {
+      showToast('La Paleta de Corazón abre el 1 de febrero.');
+      return;
+    }
+
     const submitBtn = $('[data-create-submit]');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Creando paleta...';
@@ -643,8 +652,12 @@ function init() {
       window.history.replaceState({}, '', `${getCleanPath()}?id=${id}`);
       renderPaletteView();
       populateCodeModal(id, code);
-    } catch (_) {
-      showToast('No se pudo crear la paleta. Revisa tu conexión e intenta de nuevo.');
+    } catch (err) {
+      if (err?.code === 'permission-denied' || !isWriteWindow()) {
+        showToast('La Paleta de Corazón abre el 1 de febrero.');
+      } else {
+        showToast('No se pudo crear la paleta. Revisa tu conexión e intenta de nuevo.');
+      }
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Crear mi paleta';
@@ -658,6 +671,11 @@ function init() {
     const de = ($('#sender-name').value || '').trim();
     const texto = ($('#sender-message').value || '').trim();
     if (!de || !texto) return;
+
+    if (!isWriteWindow()) {
+      showToast('La Paleta de Corazón abre el 1 de febrero.');
+      return;
+    }
 
     const sendBtn = $('[data-send-submit]');
     sendBtn.disabled = true;
@@ -682,8 +700,12 @@ function init() {
       renderPaletteView();
       showPanel('sent');
       showToast('¡Mensaje sellado para el 14 de febrero!');
-    } catch (_) {
-      showToast('No se pudo enviar el mensaje. Intenta de nuevo.');
+    } catch (err) {
+      if (err?.code === 'permission-denied' || !isWriteWindow()) {
+        showToast('La Paleta de Corazón abre el 1 de febrero.');
+      } else {
+        showToast('No se pudo enviar el mensaje. Intenta de nuevo.');
+      }
     } finally {
       sendBtn.disabled = false;
       sendBtn.textContent = 'Enviar mensaje secreto';

@@ -59,7 +59,7 @@ img {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 20px 20px 56px;
+  padding: 20px 20px 96px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -164,22 +164,23 @@ img {
   position: relative;
   width: 100%;
   max-width: 520px;
-  padding: 46px 12px 12px;
+  padding: 18px 12px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-/* Indicador del Detalle Superior (posicionado limpio arriba del corazón) */
+/* Indicador del Detalle Superior (justo encima del borde superior del corazón) */
 .topper-stage {
   position: relative;
   z-index: 4;
-  height: 54px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: -14px;
+  margin-bottom: -44px;
+  transform: translateX(-18px);
   animation: floatSlow 3.6s ease-in-out infinite;
 }
 
@@ -208,7 +209,7 @@ img {
 .stage-composition {
   position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 490px;
   aspect-ratio: 1 / 0.92;
   display: flex;
   align-items: center;
@@ -216,21 +217,22 @@ img {
 }
 
 .lollipop-img {
-  width: 78%;
-  max-width: 390px;
+  width: 76%;
+  max-width: 380px;
   max-height: 100%;
   object-fit: contain;
   position: relative;
   z-index: 2;
+  transform: translateX(-6%);
   transition: opacity 0.16s ease, transform 0.2s ease;
 }
 
 .astro-img {
   position: absolute;
-  right: 0;
-  bottom: 4%;
-  width: 37%;
-  max-width: 178px;
+  right: -2%;
+  bottom: 2%;
+  width: 44%;
+  max-width: 214px;
   object-fit: contain;
   z-index: 3;
   pointer-events: none;
@@ -387,15 +389,18 @@ img {
 .text-input,
 .text-area {
   width: 100%;
+  appearance: none;
+  color-scheme: dark;
   background-color: var(--bg);
   color: var(--white);
-  border: 1.5px solid var(--silver);
+  caret-color: var(--white);
+  border: 1.5px solid var(--white);
   border-radius: 12px;
   padding: 12px 14px;
   font-family: var(--font-body);
   font-size: 0.95rem;
   outline: none;
-  transition: border-color 0.14s ease;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .text-area {
@@ -407,13 +412,22 @@ img {
 .text-input::placeholder,
 .text-area::placeholder {
   color: var(--silver);
-  opacity: 0.65;
+  opacity: 0.58;
 }
 
 .text-input:focus,
 .text-area:focus {
   border-color: var(--white);
   box-shadow: 0 0 0 2px var(--purple);
+}
+
+.text-input:-webkit-autofill,
+.text-input:-webkit-autofill:hover,
+.text-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--white);
+  box-shadow: 0 0 0 1000px var(--bg) inset;
+  border: 1.5px solid var(--white);
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 /* 6 botones circulares de color */
@@ -612,7 +626,8 @@ img {
 
 /* Aviso de privacidad discreto al pie */
 .page-footer {
-  margin-top: 32px;
+  margin-top: 36px;
+  padding-bottom: 18px;
   text-align: center;
   font-size: 0.82rem;
   line-height: 1.55;
@@ -783,8 +798,8 @@ img {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 22px;
-  z-index: 80;
+  bottom: 24px;
+  z-index: 9999;
   transform: translate(-50%, 24px);
   opacity: 0;
   pointer-events: none;
@@ -809,7 +824,7 @@ img {
 /* ---------- RESPONSIVE MÓVIL (< 900px, PROBADO EN 375px) ---------- */
 @media (max-width: 899px) {
   .page-shell {
-    padding: 16px 16px 44px;
+    padding: 16px 16px 88px;
   }
 
   .site-header {
@@ -822,23 +837,30 @@ img {
   }
 
   .stage-box {
-    max-width: 340px;
-    padding: 20px 4px 4px;
+    max-width: 350px;
+    padding: 12px 4px 4px;
+  }
+
+  .topper-stage {
+    margin-bottom: -34px;
+    transform: translateX(-14px);
   }
 
   .stage-composition {
-    max-width: 332px;
+    max-width: 342px;
     aspect-ratio: 1 / 0.9;
   }
 
   .lollipop-img {
-    width: 76%;
+    width: 74%;
+    transform: translateX(-7%);
   }
 
   .astro-img {
-    width: 36%;
+    width: 43%;
+    max-width: 152px;
     right: 0;
-    bottom: 2%;
+    bottom: 0;
   }
 
   .control-card {
