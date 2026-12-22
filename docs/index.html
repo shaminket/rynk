@@ -90,7 +90,7 @@
             </p>
 
             <div class="hero__actions">
-              <a class="rynk-btn" href="./instalar.html">Descargar para Android</a>
+              <a class="rynk-btn" href="/instalar">Descargar para Android</a>
             </div>
           </div>
 
@@ -113,10 +113,108 @@
       </div>
     </section>
 
-    <!-- DIVISOR GRAVEDAD: NEGRO -> MORADO PROFUNDO -->
-    <div class="gravity-divider" style="background-color: #1F0D40;" aria-hidden="true">
+    <!-- DIVISOR GRAVEDAD: NEGRO -> AZUL PROFUNDO -->
+    <div class="gravity-divider" style="background-color: #0F1B42;" aria-hidden="true">
       <svg class="gravity-divider__svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path class="gravity-divider__drop" fill="#09090E" d="M0,0 L1440,0 L1440,26 C1330,26 1280,96 1170,96 C1060,96 1010,24 900,24 C790,24 750,112 640,112 C530,112 490,32 370,32 C250,32 210,94 110,94 C50,94 20,46 0,34 Z"></path>
+      </svg>
+    </div>
+
+    <!-- BANDA: PRÓXIMAS ACTUALIZACIONES (ENERO – ABRIL 2027) -->
+    <section class="band band--blue-deep roadmap-section" data-roadmap-section aria-label="Próximas actualizaciones de Rynk de enero a abril 2027">
+      <div class="rynk-wrap">
+        <div class="roadmap-head">
+          <button
+            type="button"
+            class="gift-trigger"
+            data-gift-trigger
+            aria-expanded="false"
+            aria-controls="roadmap-timeline"
+            aria-label="Destapar el regalo de próximas actualizaciones"
+          >
+            <svg class="gift-svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+              <g class="gift-svg__lid">
+                <rect x="8" y="18" width="48" height="12" rx="4" fill="#7A3DF2" stroke="#FFFFFF" stroke-width="2.5"></rect>
+                <rect x="27" y="18" width="10" height="12" fill="#2457E5" stroke="#FFFFFF" stroke-width="2.5"></rect>
+                <path d="M32 18 C24 8 15 10 18 17 C20 20 27 19 32 18 Z" fill="#FFFFFF"></path>
+                <path d="M32 18 C40 8 49 10 46 17 C44 20 37 19 32 18 Z" fill="#FFFFFF"></path>
+              </g>
+              <rect x="12" y="30" width="40" height="26" rx="4" fill="#09090E" stroke="#FFFFFF" stroke-width="2.5"></rect>
+              <rect x="27" y="30" width="10" height="26" fill="#2457E5" stroke="#FFFFFF" stroke-width="2.5"></rect>
+            </svg>
+          </button>
+
+          <div class="roadmap-head__copy">
+            <h2 class="rynk-h2">Próximas actualizaciones (enero – abril 2027).</h2>
+            <p class="rynk-lead">
+              Todas estas funciones llegan incluidas desde la actualización de enero (del 1 al 5), protegidas con candado por fecha para irse desbloqueando poco a poco.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-body" id="roadmap-timeline" data-roadmap-body>
+          <div class="timeline timeline--dark" data-timeline>
+            <div class="timeline__rail" aria-hidden="true">
+              <div class="timeline__fill"></div>
+            </div>
+
+            <article class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="roadmap-card">
+                <span class="roadmap-date">Enero · Actualización base (1 al 5 de enero)</span>
+                <ul class="roadmap-points">
+                  <li><strong>Videos de hasta 8 segundos:</strong> Mantén presionado el botón de cámara para grabar y suelta para terminar automáticamente (solo grabados al momento, sin cargar de galería). Podrás elegir si la portada de tu recuerdo es el video, un clip o una foto.</li>
+                  <li><strong>Zoom en la cámara.</strong></li>
+                  <li><strong>Carta a los Reyes Magos (1 al 5 de enero):</strong> Escribe tu carta, déjala en tu árbol y el 6 de enero Rynk te preguntará si recibiste todo.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="roadmap-card">
+                <span class="roadmap-date">Febrero · Reto Paleta de Corazón (1 al 15 de febrero)</span>
+                <p>
+                  Crea tu paleta de corazón sin cuenta y comparte tu enlace para que tus amigos te dejen mensajes del 1 al 13 de febrero. El <strong>14 de febrero</strong> se rompe el candado para leerlos, compartirlos en tus historias y guardarlos para siempre en Rynk antes de que el servidor se limpie el 15 de febrero.
+                </p>
+                <p class="roadmap-note">
+                  Tus fotos y tu diario siguen siendo 100% locales; únicamente esta paleta opcional usa servidor temporal.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="roadmap-card">
+                <span class="roadmap-date">Marzo · 8 de marzo</span>
+                <p>
+                  <strong>Sello conmemorativo opcional:</strong> Reconocimiento de ShaMynKet al movimiento del 8M. Activarlo es completamente opcional y desbloquea un detalle simbólico especial dentro de la app.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="roadmap-card">
+                <span class="roadmap-date">Abril · 30 de abril (Tu niño interior)</span>
+                <p>
+                  Escribe un mensaje para el niño que dejaste atrás y suéltalo al universo: quedará orbitando junto a Rynk <em>"viajando en el tiempo"</em> durante unos días hasta que el astronauta te avise que el mensaje fue entregado.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <p class="roadmap-closing">
+            Después viene la segunda gran actualización en <strong>mayo</strong>: <a class="inline-link" href="/ideas">propón en el buzón qué quieres ver ahí</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR GRAVEDAD: AZUL PROFUNDO -> MORADO PROFUNDO -->
+    <div class="gravity-divider" style="background-color: #1F0D40;" aria-hidden="true">
+      <svg class="gravity-divider__svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="gravity-divider__drop" fill="#0F1B42" d="M0,0 L1440,0 L1440,32 C1340,32 1280,100 1170,100 C1060,100 1010,24 890,24 C770,24 720,106 600,106 C480,106 430,28 310,28 C190,28 140,94 50,94 C22,94 8,60 0,42 Z"></path>
       </svg>
     </div>
 
@@ -521,13 +619,13 @@
           </p>
 
           <div class="closing-actions">
-            <a class="rynk-btn rynk-btn--dark" href="./instalar.html">Instalar Rynk en Android</a>
+            <a class="rynk-btn rynk-btn--dark" href="/instalar">Instalar Rynk en Android</a>
             <a class="rynk-back-link" href="#inicio">Volver arriba</a>
           </div>
 
           <div class="closing-links">
-            <a href="./privacidad.html">Privacidad y Términos</a>
-            <a href="./ideas.html">Buzón de ideas</a>
+            <a href="/privacidad">Privacidad y Términos</a>
+            <a href="/ideas">Buzón de ideas</a>
             <a href="https://diego.shaminket.com" target="_blank" rel="noopener noreferrer">diego.shaminket.com</a>
             <a href="https://shaminket.com" target="_blank" rel="noopener noreferrer">ShaMynKet</a>
           </div>

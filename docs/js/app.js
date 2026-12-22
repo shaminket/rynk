@@ -178,4 +178,46 @@
       }
     });
   }
+
+  // 4. Regalo interactivo de Próximas actualizaciones (enero – abril 2027)
+  const roadmapSection = document.querySelector('[data-roadmap-section]');
+  const giftTrigger = document.querySelector('[data-gift-trigger]');
+
+  if (roadmapSection && giftTrigger) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let userToggled = false;
+
+    function setUnwrapped(open) {
+      roadmapSection.classList.toggle('is-unwrapped', open);
+      giftTrigger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        window.dispatchEvent(new Event('resize'));
+      }
+    }
+
+    if (reducedMotion) {
+      setUnwrapped(true);
+    } else if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !userToggled) {
+              setUnwrapped(true);
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(roadmapSection);
+    } else {
+      setUnwrapped(true);
+    }
+
+    giftTrigger.addEventListener('click', () => {
+      userToggled = true;
+      const isOpen = roadmapSection.classList.contains('is-unwrapped');
+      setUnwrapped(!isOpen);
+    });
+  }
 })();

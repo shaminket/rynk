@@ -12,7 +12,7 @@ window.RYNK_CONFIG = Object.freeze({
   apkDownloadUrl: './rynk.apk',
   fallbackVersion: {
     latest_version: '1.0.0',
-    download_url: 'https://rynk.shaminket.com/instalar.html',
+    download_url: 'https://rynk.shaminket.com/instalar',
     notes: 'Lanzamiento oficial de Rynk v1.0.'
   },
   // Módulo escalable para futuras donaciones voluntarias con Clip (inactivo por defecto)
