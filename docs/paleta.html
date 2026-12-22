@@ -37,38 +37,41 @@
   <div class="starfield" aria-hidden="true"></div>
 
   <div class="page-shell">
-    <!-- Header minimalista -->
+    <!-- Header integrado a la web principal -->
     <header class="site-header">
-      <a class="brand-link" href="/">
-        <img class="brand-link__icon" src="./assets/icono.jpeg" alt="Rynk App">
-        <span>RYNK · PALETA DE CORAZÓN</span>
-      </a>
+      <div class="header-left">
+        <a class="back-rynk" href="/">← Volver a Rynk</a>
+        <span class="header-sep" aria-hidden="true">·</span>
+        <span class="header-section-title">Paleta de Corazón</span>
+      </div>
       <nav class="header-actions" aria-label="Accesos rápidos">
-        <a class="header-link" href="/instalar">Descargar App</a>
-        <button type="button" class="header-btn" data-open-code-login>Entrar con código</button>
+        <button type="button" class="header-action-btn" data-open-code-login>Entrar con código</button>
+        <a class="header-action-link" href="/instalar">Descargar App</a>
       </nav>
     </header>
 
-    <!-- Grid principal: Izquierda Escena 3D | Derecha Panel de control -->
+    <!-- Grid principal: Izquierda Paleta mate + Rynk | Derecha Panel -->
     <main class="workspace-grid">
-      <!-- COLUMNA IZQUIERDA: ESCENA 3D INTERACTIVA -->
-      <section class="scene-col" aria-label="Escena 3D de la Paleta de Corazón">
-        <div class="stage-box">
-          <!-- Indicador del Detalle superior -->
-          <div class="topper-stage" data-topper-stage></div>
+      <!-- COLUMNA IZQUIERDA: RYNK COMO PROTAGONISTA REAL -->
+      <section class="scene-col" aria-label="Tu Paleta de Corazón con el astronauta Rynk">
+        <div class="stage-duo">
+          <div class="stage-orbit-base" aria-hidden="true"></div>
 
-          <!-- Paleta 3D real + Astronauta Rynk 3D real -->
-          <div class="stage-composition">
+          <div class="stage-figure">
             <img
               class="lollipop-img"
-              src="./assets/paleta/paleta_corazon_morado.png"
-              alt="Paleta de Corazón 3D de Rynk"
+              src="./assets/paleta/paleta_mate_morado.png"
+              alt="Paleta de Corazón mate de Rynk"
               data-lollipop-img
             >
+          </div>
+
+          <div class="stage-figure">
             <img
               class="astro-img"
-              src="./assets/paleta/rynk_astronauta_3d.png"
-              alt="Astronauta Rynk flotando junto a la paleta"
+              src="./assets/paleta/rynk_celebrando.png"
+              alt="Astronauta Rynk celebrando junto a la paleta"
+              data-astro-img
             >
           </div>
         </div>
@@ -121,16 +124,16 @@
 
             <div class="field-block">
               <div class="field-head">
-                <span class="field-label">Detalle superior</span>
+                <span class="field-label">Actitud de Rynk</span>
               </div>
-              <div class="pill-group" role="radiogroup" aria-label="Detalle superior" data-topper-pills></div>
+              <div class="option-row" role="radiogroup" aria-label="Actitud de Rynk" data-pose-options></div>
             </div>
 
             <div class="field-block">
               <div class="field-head">
                 <span class="field-label">Estilo de los mensajes</span>
               </div>
-              <div class="pill-group" role="radiogroup" aria-label="Estilo de los mensajes" data-style-pills></div>
+              <div class="option-row" role="radiogroup" aria-label="Estilo de los mensajes" data-style-options></div>
             </div>
 
             <button type="submit" class="btn-primary" data-create-submit>
@@ -195,7 +198,7 @@
 
         <!-- VISTA 3: POST-ENVÍO VISITANTE -->
         <div data-panel="sent" hidden>
-          <img class="panel-astro" src="./assets/paleta/rynk_astronauta_3d.png" alt="Rynk celebrando">
+          <img class="panel-astro" src="./assets/paleta/rynk_celebrando.png" alt="Rynk celebrando">
           <h2 class="card-title centered-title">¡Mensaje sellado!</h2>
           <p class="card-subtitle centered-title">
             Tu mensaje ya está guardado en esta paleta y se abrirá el 14 de febrero.
@@ -225,7 +228,7 @@
 
         <!-- VISTA 5: ERROR / NO ENCONTRADA -->
         <div data-panel="error" hidden>
-          <img class="panel-astro" src="./assets/astronauta/panico.png" alt="Rynk buscando">
+          <img class="panel-astro" src="./assets/paleta/rynk_asustado.png" alt="Rynk asustado">
           <h2 class="card-title centered-title" data-error-title>Paleta no encontrada</h2>
           <p class="card-subtitle centered-title" data-error-text>
             El enlace no es válido o esta paleta ya fue eliminada después del 15 de febrero.

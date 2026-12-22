@@ -26,17 +26,45 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 // 6 colores oficiales con su asset PNG 3D transparente real en docs/assets/paleta/
+
+// 6 paletas en acabado mate (docs/assets/paleta/)
 const PALETTE_COLORS = [
-  { hex: '#7A3DF2', name: 'Morado vibrante', img: './assets/paleta/paleta_corazon_morado.png' },
-  { hex: '#2457E5', name: 'Azul vibrante',   img: './assets/paleta/paleta_corazon_azul.png' },
-  { hex: '#1F0D40', name: 'Morado profundo', img: './assets/paleta/paleta_corazon_morado_profundo.png' },
-  { hex: '#0F1B42', name: 'Azul profundo',   img: './assets/paleta/paleta_corazon_azul_profundo.png' },
-  { hex: '#D8DFEC', name: 'Plata sólida',    img: './assets/paleta/paleta_corazon_plata.png' },
-  { hex: '#FFFFFF', name: 'Blanco puro',     img: './assets/paleta/paleta_corazon_blanco.png' }
+  { hex: '#7A3DF2', name: 'Morado vibrante', img: './assets/paleta/paleta_mate_morado.png' },
+  { hex: '#2457E5', name: 'Azul vibrante',   img: './assets/paleta/paleta_mate_azul.png' },
+  { hex: '#1F0D40', name: 'Morado oscuro',   img: './assets/paleta/paleta_mate_morado_oscuro.png' },
+  { hex: '#0F1B42', name: 'Azul oscuro',     img: './assets/paleta/paleta_mate_azul_oscuro.png' },
+  { hex: '#D8DFEC', name: 'Plata sólida',    img: './assets/paleta/paleta_mate_plata.png' },
+  { hex: '#FFFFFF', name: 'Blanco puro',     img: './assets/paleta/paleta_mate_blanco.png' }
 ];
 
-const TOPPERS = ['Estrella', 'Luna', 'Cometa', 'Corona', 'Planeta'];
-const CHARM_STYLES = ['Corazones sólidos', 'Cartas selladas', 'Cristales'];
+// 4 actitudes reales del astronauta Rynk
+const RYNK_POSES = [
+  { id: 'Celebrando', img: './assets/paleta/rynk_celebrando.png' },
+  { id: 'Esperando',  img: './assets/paleta/rynk_esperando.png' },
+  { id: 'Cansado',    img: './assets/paleta/rynk_cansado.png' },
+  { id: 'Asustado',   img: './assets/paleta/rynk_asustado.png' }
+];
+
+const CHARM_STYLES = ['Corazones', 'Cartas', 'Cristales'];
+
+const PREF_KEY = 'rynk_paleta_prefs';
+
+function loadSavedPrefs() {
+  try {
+    return JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+  } catch (_) {
+    return {};
+  }
+}
+
+function savePrefs(partial) {
+  try {
+    const next = { ...loadSavedPrefs(), ...partial };
+    localStorage.setItem(PREF_KEY, JSON.stringify(next));
+  } catch (_) {}
+}
+
+const initialPrefs = loadSavedPrefs();
 
 const state = {
   paletteId: null,
@@ -44,8 +72,8 @@ const state = {
   isOwner: false,
   ownerCode: null,
   selectedColor: PALETTE_COLORS[0].hex,
-  selectedTopper: TOPPERS[0],
-  selectedStyle: CHARM_STYLES[0],
+  selectedPose: RYNK_POSES.some((p) => p.id === initialPrefs.pose) ? initialPrefs.pose : RYNK_POSES[0].id,
+  selectedStyle: CHARM_STYLES.includes(initialPrefs.style) ? initialPrefs.style : CHARM_STYLES[0],
   msgColor: PALETTE_COLORS[1].hex,
   activeMessage: null
 };
@@ -55,6 +83,10 @@ const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 function getColorMeta(hex) {
   return PALETTE_COLORS.find((c) => c.hex.toUpperCase() === (hex || '').toUpperCase()) || PALETTE_COLORS[0];
+}
+
+function getPoseMeta(poseId) {
+  return RYNK_POSES.find((p) => p.id === poseId) || RYNK_POSES[0];
 }
 
 function getCleanPath() {
@@ -110,7 +142,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('is-visible');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('is-visible'), 2600);
+  showToast._t = setTimeout(() => el.classList.remove('is-visible'), 2800);
 }
 
 function isWriteWindow(now = new Date()) {
@@ -145,40 +177,26 @@ function closeModal(sel) {
   m.setAttribute('aria-hidden', 'true');
 }
 
-// Precarga de los 6 PNG para cambio instantáneo
-function preloadPaletteImages() {
-  PALETTE_COLORS.forEach((c) => {
+function preloadAssets() {
+  [...PALETTE_COLORS, ...RYNK_POSES].forEach((item) => {
     const img = new Image();
-    img.src = c.img;
+    img.src = item.img;
   });
 }
 
-// Indicador limpio del Detalle superior
-function renderTopperIndicator(topperName) {
-  const host = $('[data-topper-stage]');
-  if (!host) return;
-
-  const label = topperName === 'Mini Rynk' ? 'Planeta' : topperName;
-  let iconSvg = '';
-  if (label === 'Luna') {
-    iconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15.6A7.5 7.5 0 0 1 15 3z" fill="#FFFFFF"/></svg>`;
-  } else if (label === 'Cometa') {
-    iconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="20,4 12,13 15,15 4,20 9,9 11,12" fill="#D8DFEC" stroke="#FFFFFF" stroke-width="1.5"/></svg>`;
-  } else if (label === 'Corona') {
-    iconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3,18 5,7 10,12 12,5 14,12 19,7 21,18" fill="#FFFFFF"/></svg>`;
-  } else if (label === 'Planeta') {
-    iconSvg = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="#7A3DF2" stroke="#FFFFFF" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="3.2" transform="rotate(-22 12 12)" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></svg>`;
-  } else {
-    iconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" fill="#FFFFFF"/></svg>`;
-  }
-
-  host.innerHTML = `<span class="topper-badge">${iconSvg}<span>${label}</span></span>`;
+function swapImageSmooth(imgEl, nextSrc, nextAlt) {
+  if (!imgEl || imgEl.getAttribute('src') === nextSrc) return;
+  imgEl.classList.add('is-swapping');
+  setTimeout(() => {
+    imgEl.setAttribute('src', nextSrc);
+    if (nextAlt) imgEl.setAttribute('alt', nextAlt);
+    imgEl.classList.remove('is-swapping');
+  }, 110);
 }
 
-// Ícono sólido del mensaje según estilo elegido
 function renderCharmSvg(colorHex, styleName) {
   const stroke = (colorHex === '#FFFFFF' || colorHex === '#D8DFEC') ? '#09090E' : '#FFFFFF';
-  if (styleName === 'Cartas selladas') {
+  if (styleName === 'Cartas' || styleName === 'Cartas selladas') {
     return `<svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4" fill="${colorHex}" stroke="${stroke}" stroke-width="2"/><path d="M4 9 L16 18 L28 9" fill="none" stroke="${stroke}" stroke-width="2"/></svg>`;
   }
   if (styleName === 'Cristales') {
@@ -187,15 +205,20 @@ function renderCharmSvg(colorHex, styleName) {
   return `<svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-10-6.4-12.6-12.2C1.4 11.2 4.2 6.6 8.8 6.6c2.7 0 5 1.5 7.2 4 2.2-2.5 4.5-4 7.2-4 4.6 0 7.4 4.6 5.4 9.2C26 21.6 16 28 16 28z" fill="${colorHex}" stroke="${stroke}" stroke-width="2"/></svg>`;
 }
 
-function updateScene({ colorHex, topperName, styleName, ownerName, messages, unlocked, isPreview }) {
-  const meta = getColorMeta(colorHex);
-  const imgEl = $('[data-lollipop-img]');
-  if (imgEl && imgEl.getAttribute('src') !== meta.img) {
-    imgEl.setAttribute('src', meta.img);
-    imgEl.setAttribute('alt', `Paleta de Corazón 3D color ${meta.name}`);
-  }
+function updateScene({ colorHex, poseId, styleName, ownerName, messages, unlocked, isPreview }) {
+  const colorMeta = getColorMeta(colorHex);
+  const poseMeta = getPoseMeta(poseId);
 
-  renderTopperIndicator(topperName);
+  swapImageSmooth(
+    $('[data-lollipop-img]'),
+    colorMeta.img,
+    `Paleta de Corazón mate color ${colorMeta.name}`
+  );
+  swapImageSmooth(
+    $('[data-astro-img]'),
+    poseMeta.img,
+    `Astronauta Rynk en actitud ${poseMeta.id}`
+  );
 
   const cleanName = (ownerName || '').trim();
   $('[data-stage-title]').textContent = cleanName ? `La paleta de ${cleanName}` : 'La paleta de tu nombre';
@@ -264,17 +287,17 @@ function mountSwatches(container, activeHex, onSelect) {
   });
 }
 
-function mountPills(container, items, activeLabel, onSelect) {
+function mountOptions(container, items, activeLabel, onSelect) {
   if (!container) return;
   container.innerHTML = '';
   items.forEach((label) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'pill-btn' + (label === activeLabel ? ' is-active' : '');
+    btn.className = 'option-btn' + (label === activeLabel ? ' is-active' : '');
     btn.textContent = label;
     btn.setAttribute('aria-checked', String(label === activeLabel));
     btn.addEventListener('click', () => {
-      container.querySelectorAll('.pill-btn').forEach((b) => {
+      container.querySelectorAll('.option-btn').forEach((b) => {
         b.classList.remove('is-active');
         b.setAttribute('aria-checked', 'false');
       });
@@ -289,7 +312,7 @@ function mountPills(container, items, activeLabel, onSelect) {
 function refreshBuilderScene() {
   updateScene({
     colorHex: state.selectedColor,
-    topperName: state.selectedTopper,
+    poseId: state.selectedPose,
     styleName: state.selectedStyle,
     ownerName: $('#owner-name')?.value || '',
     messages: [],
@@ -512,15 +535,15 @@ function renderPaletteView() {
 
   const ownerInfo = getOwnerLocal(state.paletteId);
   const prefs = ownerInfo?.prefs || {};
-  const topperName = data.detalle_superior || prefs.topper || 'Estrella';
-  const styleName = data.estilo_mensajes || prefs.style || 'Corazones sólidos';
+  const poseId = data.actitud_rynk || prefs.pose || state.selectedPose || 'Celebrando';
+  const styleName = data.estilo_mensajes || prefs.style || 'Corazones';
   const unlocked = state.isOwner && isUnlockWindow();
   const messages = Array.isArray(data.mensajes) ? data.mensajes : [];
   const total = typeof data.total_mensajes === 'number' ? data.total_mensajes : messages.length;
 
   updateScene({
     colorHex: data.color_paleta || PALETTE_COLORS[0].hex,
-    topperName,
+    poseId,
     styleName,
     ownerName: data.nombre_dueno,
     messages,
@@ -576,20 +599,22 @@ async function loadPaletteById(id) {
 }
 
 function init() {
-  preloadPaletteImages();
+  preloadAssets();
 
   mountSwatches($('[data-color-swatches]'), state.selectedColor, (hex) => {
     state.selectedColor = hex;
     refreshBuilderScene();
   });
 
-  mountPills($('[data-topper-pills]'), TOPPERS, state.selectedTopper, (label) => {
-    state.selectedTopper = label;
+  mountOptions($('[data-pose-options]'), RYNK_POSES.map((p) => p.id), state.selectedPose, (poseId) => {
+    state.selectedPose = poseId;
+    savePrefs({ pose: poseId });
     refreshBuilderScene();
   });
 
-  mountPills($('[data-style-pills]'), CHARM_STYLES, state.selectedStyle, (label) => {
-    state.selectedStyle = label;
+  mountOptions($('[data-style-options]'), CHARM_STYLES, state.selectedStyle, (styleName) => {
+    state.selectedStyle = styleName;
+    savePrefs({ style: styleName });
     refreshBuilderScene();
   });
 
@@ -630,7 +655,7 @@ function init() {
       const payload = {
         nombre_dueno: nombre,
         color_paleta: state.selectedColor,
-        detalle_superior: state.selectedTopper,
+        actitud_rynk: state.selectedPose,
         estilo_mensajes: state.selectedStyle,
         llave_dueno: code,
         creada_en: new Date().toISOString(),
@@ -640,7 +665,7 @@ function init() {
 
       await setDoc(doc(db, 'paletas', id), payload);
       saveOwnerLocal(id, code, {
-        topper: state.selectedTopper,
+        pose: state.selectedPose,
         style: state.selectedStyle
       });
 
