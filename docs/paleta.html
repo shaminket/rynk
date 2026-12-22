@@ -4,16 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paleta de Corazón — Rynk App | ShaMynKet</title>
-  <meta name="description" content="Crea tu Paleta de Corazón con el astronauta Rynk. Tus amigos te dejan mensajes secretos del 1 al 13 de febrero y los desbloqueas el 14 de febrero.">
+  <meta name="description" content="Crea tu Paleta de Corazón en Rynk. Tus amigos te dejan mensajes secretos del 1 al 13 de febrero y los abres el 14 de febrero.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://rynk.shaminket.com/paleta">
 
-  <!-- Open Graph / Redes Sociales -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="Rynk App — ShaMynKet">
   <meta property="og:title" content="Paleta de Corazón — Rynk App">
-  <meta property="og:description" content="Deja que tus amigos llenen tu paleta con mensajes secretos. Los abres el 14 de febrero.">
+  <meta property="og:description" content="Deja que tus amigos llenen tu paleta con mensajes secretos del 1 al 13 de febrero. Los abres el 14.">
   <meta property="og:url" content="https://rynk.shaminket.com/paleta">
   <meta property="og:image" content="https://rynk.shaminket.com/assets/icono.jpeg">
   <meta name="twitter:card" content="summary_large_image">
@@ -35,317 +34,281 @@
   </script>
 </head>
 <body>
-  <!-- Fondo espacial con estrellas parpadeantes y polvo cósmico -->
-  <div class="space-backdrop" aria-hidden="true">
-    <div class="space-dust space-dust--purple"></div>
-    <div class="space-dust space-dust--blue"></div>
-    <div class="space-stars space-stars--a"></div>
-    <div class="space-stars space-stars--b"></div>
-  </div>
+  <div class="starfield" aria-hidden="true"></div>
 
-  <div class="paleta-shell">
-    <!-- Cabecera mínima -->
-    <header class="paleta-top">
-      <a class="paleta-brand" href="/">
-        <img src="./assets/icono.jpeg" alt="Ícono oficial de Rynk App">
-        <span>Rynk · Paleta de Corazón</span>
+  <div class="page-shell">
+    <!-- Header minimalista -->
+    <header class="site-header">
+      <a class="brand-link" href="/">
+        <img class="brand-link__icon" src="./assets/icono.jpeg" alt="Rynk App">
+        <span>RYNK · PALETA DE CORAZÓN</span>
       </a>
-      <button type="button" class="paleta-top__btn" data-open-code-login>
-        Entrar con mi código
-      </button>
+      <nav class="header-actions" aria-label="Accesos rápidos">
+        <a class="header-link" href="/instalar">Descargar App</a>
+        <button type="button" class="header-btn" data-open-code-login>Entrar con código</button>
+      </nav>
     </header>
 
-    <!-- Espacio principal dividido: Escena 3D de Rynk (Izquierda) + Panel (Derecha) -->
-    <main class="paleta-workspace">
-      <!-- LADO IZQUIERDO: ESCENA 3D DE RYNK -->
-      <section class="scene-column" aria-label="Escena 3D de la Paleta de Corazón de Rynk">
-        <div class="scene-stage">
-          <div class="scene-aura" data-scene-aura></div>
+    <!-- Grid principal: Izquierda Escena 3D | Derecha Panel de control -->
+    <main class="workspace-grid">
+      <!-- COLUMNA IZQUIERDA: ESCENA 3D INTERACTIVA -->
+      <section class="scene-col" aria-label="Escena 3D de la Paleta de Corazón">
+        <div class="stage-box">
+          <!-- Indicador del Detalle superior -->
+          <div class="topper-stage" data-topper-stage></div>
 
-          <div class="lunar-rig">
-            <div class="scene-svg-wrap" data-scene-svg></div>
-
-            <!-- Mini Rynk flotante cuando se elige como detalle superior -->
+          <!-- Paleta 3D real + Astronauta Rynk 3D real -->
+          <div class="stage-composition">
             <img
-              class="mini-rynk-topper"
-              src="./assets/astronauta/normal.png"
-              alt="Mini astronauta Rynk"
-              data-mini-rynk-topper
-              hidden
+              class="lollipop-img"
+              src="./assets/paleta/paleta_corazon_morado.png"
+              alt="Paleta de Corazón 3D de Rynk"
+              data-lollipop-img
             >
-
-            <!-- Corazones, estrellas y cartas flotantes en órbita -->
-            <div class="orbit-charms-layer" data-orbit-charms></div>
-          </div>
-
-          <!-- Astronauta Rynk protagonista en 3D -->
-          <div class="rynk-astro-wrap">
             <img
-              class="rynk-astro-img"
-              src="./assets/astronauta/celebrando.png"
-              alt="Astronauta Rynk flotando junto a tu Paleta de Corazón"
-              data-rynk-astro
+              class="astro-img"
+              src="./assets/paleta/rynk_astronauta_3d.png"
+              alt="Astronauta Rynk flotando junto a la paleta"
             >
           </div>
         </div>
 
-        <!-- Pie dinámico de la paleta -->
+        <!-- Texto dinámico inferior -->
         <div class="scene-caption">
           <p class="scene-caption__text">
             <span data-stage-title>La paleta de tu nombre</span>
-            <span class="scene-caption__dot" aria-hidden="true">•</span>
+            <span class="scene-caption__sep" aria-hidden="true">•</span>
             <span class="scene-caption__count" data-stage-count>0 mensajes recibidos</span>
           </p>
         </div>
 
-        <!-- Bandeja clicable de mensajes en vista ?id= -->
-        <div class="charms-tray" data-charms-tray hidden></div>
+        <!-- Fichas clicables de mensajes en vista ?id= -->
+        <div class="charms-grid" data-charms-grid hidden></div>
       </section>
 
-      <!-- LADO DERECHO: PANEL INTERACTIVO (#0F1B42 con borde blanco fino) -->
-      <section class="panel-card" aria-live="polite">
-        <!-- MODO 1: PERSONALIZADOR EN VIVO (SIN ?id=) -->
+      <!-- COLUMNA DERECHA: PANEL DE CONTROL -->
+      <section class="control-card" aria-live="polite">
+        <!-- VISTA 1: PERSONALIZADOR EN VIVO (SIN ?id=) -->
         <div data-panel="builder">
-          <h1 class="panel-card__title">Deja que tus amigos llenen tu paleta.</h1>
-          <p class="panel-card__subtitle">
-            Te dejan mensajes secretos en forma de corazones. Los abres el 14 de febrero.
+          <h1 class="card-title">Deja que tus amigos llenen tu paleta.</h1>
+          <p class="card-subtitle">
+            Te dejan mensajes secretos del 1 al 13 de febrero. Los abres el 14.
           </p>
 
           <form data-builder-form>
-            <div class="field-group">
-              <div class="field-label-row">
+            <div class="field-block">
+              <div class="field-head">
                 <label class="field-label" for="owner-name">Tu nombre</label>
                 <span class="field-counter" data-owner-counter>0 / 40</span>
               </div>
-              <div class="input-icon-wrap">
-                <span class="input-icon" aria-hidden="true">💜</span>
-                <input
-                  id="owner-name"
-                  class="paleta-input paleta-input--with-icon"
-                  type="text"
-                  maxlength="40"
-                  required
-                  autocomplete="given-name"
-                  placeholder="Ej. Diego, Sofía, Leo..."
-                >
-              </div>
+              <input
+                id="owner-name"
+                class="text-input"
+                type="text"
+                maxlength="40"
+                required
+                autocomplete="given-name"
+                placeholder="Ej. Diego, Sofía, Leo..."
+              >
             </div>
 
-            <div class="field-group">
-              <div class="field-label-row">
+            <div class="field-block">
+              <div class="field-head">
                 <span class="field-label">Color de la paleta</span>
               </div>
               <div class="swatch-row" role="radiogroup" aria-label="Color de la paleta" data-color-swatches></div>
             </div>
 
-            <div class="field-group">
-              <div class="field-label-row">
+            <div class="field-block">
+              <div class="field-head">
                 <span class="field-label">Detalle superior</span>
               </div>
-              <div class="pill-row" role="radiogroup" aria-label="Detalle superior" data-topper-pills></div>
+              <div class="pill-group" role="radiogroup" aria-label="Detalle superior" data-topper-pills></div>
             </div>
 
-            <div class="field-group">
-              <div class="field-label-row">
+            <div class="field-block">
+              <div class="field-head">
                 <span class="field-label">Estilo de los mensajes</span>
               </div>
-              <div class="pill-row" role="radiogroup" aria-label="Estilo de los mensajes" data-style-pills></div>
+              <div class="pill-group" role="radiogroup" aria-label="Estilo de los mensajes" data-style-pills></div>
             </div>
 
-            <button type="submit" class="cta-btn" data-create-submit>
-              💜 Crear mi paleta
+            <button type="submit" class="btn-primary" data-create-submit>
+              Crear mi paleta
             </button>
 
-            <p class="panel-footnote">
+            <p class="card-footnote">
               Gratis, sin crear cuenta • 100% privado en tu celular con la app Rynk
             </p>
-
-            <button type="button" class="panel-code-link" data-open-code-login>
-              ¿Ya tienes una paleta? Entra con tu código
-            </button>
           </form>
         </div>
 
-        <!-- MODO 2: VISITANTE (?id=XXXXXX) -->
+        <!-- VISTA 2: VISITANTE (?id=XXXXXX, 1–13 FEB) -->
         <div data-panel="visitor" hidden>
-          <h1 class="panel-card__title" data-visitor-heading>Deja un mensaje secreto</h1>
-          <p class="panel-card__subtitle">
-            Tu mensaje se sellará en un corazón espacial y solo podrá abrirse el 14 de febrero.
+          <h1 class="card-title" data-visitor-heading>Deja un mensaje secreto</h1>
+          <p class="card-subtitle">
+            Se guarda sellado hasta el 14 de febrero. Nadie más podrá leerlo antes.
           </p>
 
           <form data-message-form>
-            <div class="field-group">
-              <div class="field-label-row">
+            <div class="field-block">
+              <div class="field-head">
                 <label class="field-label" for="sender-name">Tu nombre</label>
                 <span class="field-counter" data-sender-counter>0 / 40</span>
               </div>
-              <div class="input-icon-wrap">
-                <span class="input-icon" aria-hidden="true">✦</span>
-                <input
-                  id="sender-name"
-                  class="paleta-input paleta-input--with-icon"
-                  type="text"
-                  maxlength="40"
-                  required
-                  placeholder="¿Quién escribe?"
-                >
-              </div>
+              <input
+                id="sender-name"
+                class="text-input"
+                type="text"
+                maxlength="40"
+                required
+                placeholder="¿Quién escribe?"
+              >
             </div>
 
-            <div class="field-group">
-              <div class="field-label-row">
-                <label class="field-label" for="sender-message">Tu mensaje secreto</label>
+            <div class="field-block">
+              <div class="field-head">
+                <label class="field-label" for="sender-message">Tu mensaje</label>
                 <span class="field-counter" data-msg-counter>0 / 400</span>
               </div>
               <textarea
                 id="sender-message"
-                class="paleta-textarea"
+                class="text-area"
                 maxlength="400"
                 required
-                placeholder="Escribe algo bonito para el 14 de febrero..."
+                placeholder="Escribe algo especial para el 14 de febrero..."
               ></textarea>
             </div>
 
-            <div class="field-group">
-              <div class="field-label-row">
+            <div class="field-block">
+              <div class="field-head">
                 <span class="field-label">Color de tu corazón</span>
               </div>
               <div class="swatch-row" role="radiogroup" aria-label="Color de tu corazón" data-msg-color-swatches></div>
             </div>
 
-            <button type="submit" class="cta-btn" data-send-submit>
-              💜 Sellar mensaje secreto
+            <button type="submit" class="btn-primary" data-send-submit>
+              Enviar mensaje secreto
             </button>
           </form>
         </div>
 
-        <!-- MODO 3: POST-ENVÍO VISITANTE -->
+        <!-- VISTA 3: POST-ENVÍO VISITANTE -->
         <div data-panel="sent" hidden>
-          <img class="sent-astro" src="./assets/astronauta/celebrando.png" alt="Rynk celebrando tu mensaje">
-          <h2 class="panel-card__title" style="text-align:center;">¡Mensaje sellado en órbita!</h2>
-          <p class="panel-card__subtitle" style="text-align:center;">
-            Tu corazón ya flota alrededor de esta paleta y se abrirá el 14 de febrero.
+          <img class="panel-astro" src="./assets/paleta/rynk_astronauta_3d.png" alt="Rynk celebrando">
+          <h2 class="card-title centered-title">¡Mensaje sellado!</h2>
+          <p class="card-subtitle centered-title">
+            Tu mensaje ya está guardado en esta paleta y se abrirá el 14 de febrero.
           </p>
-          <div class="cta-stack">
-            <a class="cta-btn" href="/paleta">💜 Crear mi propia paleta</a>
-            <a class="cta-btn cta-btn--secondary" href="/instalar">Descargar Rynk para Android</a>
+          <div class="btn-stack">
+            <a class="btn-primary" href="/paleta">Crear mi propia paleta</a>
+            <a class="btn-secondary" href="/instalar">Descargar Rynk para Android</a>
           </div>
         </div>
 
-        <!-- MODO 4: DUEÑO (?id=XXXXXX VALIDADO) -->
+        <!-- VISTA 4: DUEÑO (?id=XXXXXX VALIDADO) -->
         <div data-panel="owner" hidden>
-          <h1 class="panel-card__title" data-owner-heading>Tu Paleta de Corazón</h1>
-          <div class="status-box" data-owner-status></div>
+          <h1 class="card-title" data-owner-heading>Tu Paleta de Corazón</h1>
+          <div class="status-panel" data-owner-status></div>
 
-          <div class="cta-stack">
-            <button type="button" class="cta-btn" data-share-palette>
-              💜 Compartir mi paleta
-            </button>
-            <button type="button" class="cta-btn cta-btn--secondary" data-show-my-code>
-              Ver mi código de acceso
-            </button>
+          <div class="btn-stack">
+            <button type="button" class="btn-primary" data-share-palette>Compartir mi paleta</button>
+            <button type="button" class="btn-secondary" data-show-my-code>Ver mi código de acceso</button>
           </div>
 
-          <!-- Banner exclusivo 14 y 15 de febrero -->
-          <div class="unlock-box" data-unlock-banner hidden>
-            <h2 class="unlock-box__title">Guarda tus mensajes en Rynk</h2>
-            <p class="unlock-box__countdown" data-feb15-countdown></p>
-            <a class="cta-btn cta-btn--blue" href="/instalar">
-              Guardar en Rynk antes del 15 de febrero
-            </a>
+          <div class="unlock-panel" data-unlock-banner hidden>
+            <h2 class="unlock-panel__title">Guarda tus mensajes en Rynk</h2>
+            <p class="unlock-panel__countdown" data-feb15-countdown></p>
+            <a class="btn-blue" href="/instalar">Guardar en Rynk antes del 15 de febrero</a>
           </div>
         </div>
 
-        <!-- MODO 5: ERROR / NO ENCONTRADA -->
+        <!-- VISTA 5: ERROR / NO ENCONTRADA -->
         <div data-panel="error" hidden>
-          <img class="sent-astro" src="./assets/astronauta/panico.png" alt="Rynk buscando la paleta">
-          <h2 class="panel-card__title" style="text-align:center;" data-error-title>No encontramos esta paleta</h2>
-          <p class="panel-card__subtitle" style="text-align:center;" data-error-text>
-            El enlace puede estar incompleto o esta paleta ya fue eliminada tras el 15 de febrero.
+          <img class="panel-astro" src="./assets/astronauta/panico.png" alt="Rynk buscando">
+          <h2 class="card-title centered-title" data-error-title>Paleta no encontrada</h2>
+          <p class="card-subtitle centered-title" data-error-text>
+            El enlace no es válido o esta paleta ya fue eliminada después del 15 de febrero.
           </p>
-          <div class="cta-stack">
-            <a class="cta-btn" href="/paleta">💜 Crear mi paleta</a>
-            <a class="cta-btn cta-btn--secondary" href="/">Volver a Rynk</a>
+          <div class="btn-stack">
+            <a class="btn-primary" href="/paleta">Crear mi paleta</a>
+            <a class="btn-secondary" href="/">Volver a Rynk</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="paleta-footer-note">
-      Tu diario en la app Rynk vive 100% en tu celular. Esta dinámica usa un servidor temporal únicamente para guardar los mensajes de tus amigos hasta el <strong>15 de febrero</strong>, día en que se borran automáticamente. · <a href="/">rynk.shaminket.com</a>
+    <footer class="page-footer">
+      Tu diario en la app Rynk vive 100% en tu celular. Esta dinámica usa un servidor temporal únicamente para los mensajes de tus amigos hasta el <strong>15 de febrero</strong>, día en que se borran automáticamente. · <a href="/">rynk.shaminket.com</a>
     </footer>
   </div>
 
-  <!-- MODAL 1: CÓDIGO SECRETO DE ACCESO -->
-  <div class="paleta-modal" data-code-modal aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="paleta-modal__card">
-      <button type="button" class="paleta-modal__close" data-close-code-modal aria-label="Cerrar">×</button>
-      <h2 class="paleta-modal__title">Guarda tu código secreto</h2>
-      <p class="paleta-modal__desc">
-        <strong>No lo compartas con nadie.</strong> Lo necesitarás el 14 de febrero para desbloquear los mensajes de tu paleta.
+  <!-- MODAL 1: CÓDIGO DE ACCESO -->
+  <div class="modal-backdrop" data-code-modal aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-code-modal aria-label="Cerrar">×</button>
+      <h2 class="modal-title">Guarda tu código de acceso</h2>
+      <p class="modal-desc">
+        <strong>No lo compartas.</strong> Lo necesitarás el 14 de febrero para abrir los mensajes de tu paleta.
       </p>
 
-      <div class="secret-code-box">
-        <span class="secret-code-box__label">Código de acceso</span>
-        <span class="secret-code-box__value" data-modal-secret-code>XXXX-XXXX</span>
+      <div class="code-box">
+        <span class="code-box__label">Código secreto</span>
+        <span class="code-box__value" data-modal-secret-code>XXXX-XXXX</span>
       </div>
 
-      <div class="public-link-box" data-modal-public-link>https://rynk.shaminket.com/paleta</div>
+      <div class="link-box" data-modal-public-link>https://rynk.shaminket.com/paleta</div>
 
-      <div class="modal-btn-grid">
-        <button type="button" class="cta-btn cta-btn--secondary" data-copy-code>Copiar código</button>
-        <button type="button" class="cta-btn cta-btn--secondary" data-copy-link>Copiar enlace</button>
+      <div class="modal-two-col">
+        <button type="button" class="btn-secondary" data-copy-code>Copiar código</button>
+        <button type="button" class="btn-secondary" data-copy-link>Copiar enlace</button>
       </div>
-      <button type="button" class="cta-btn" data-save-code-png>Guardar imagen del código</button>
+      <button type="button" class="btn-primary" data-save-code-png>Guardar como imagen</button>
     </div>
   </div>
 
-  <!-- MODAL 2: ENTRAR CON CÓDIGO DE DUEÑO -->
-  <div class="paleta-modal" data-login-modal aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="paleta-modal__card">
-      <button type="button" class="paleta-modal__close" data-close-login-modal aria-label="Cerrar">×</button>
-      <h2 class="paleta-modal__title">Entra a tu paleta</h2>
-      <p class="paleta-modal__desc">
-        Escribe tu código secreto de 8 caracteres (ejemplo: <code>AB12-CD34</code>) para ver tu paleta como dueño.
+  <!-- MODAL 2: ENTRAR CON CÓDIGO -->
+  <div class="modal-backdrop" data-login-modal aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-login-modal aria-label="Cerrar">×</button>
+      <h2 class="modal-title">Entrar con tu código</h2>
+      <p class="modal-desc">
+        Escribe tu código secreto de 8 caracteres (ejemplo: <code>AB12-CD34</code>) para abrir tu paleta como dueño.
       </p>
 
       <form data-login-form>
-        <div class="field-group">
+        <div class="field-block">
           <input
             type="text"
-            class="paleta-input"
+            class="text-input code-input"
             data-login-input
             maxlength="9"
             required
             placeholder="XXXX-XXXX"
-            style="text-align:center;font-family:var(--font-display);font-size:1.3rem;letter-spacing:0.12em;text-transform:uppercase;"
           >
         </div>
-        <button type="submit" class="cta-btn" data-login-submit>Entrar a mi paleta</button>
+        <button type="submit" class="btn-primary" data-login-submit>Entrar a mi paleta</button>
       </form>
     </div>
   </div>
 
   <!-- MODAL 3: LECTURA DE MENSAJE DESBLOQUEADO (14–15 FEB) -->
-  <div class="paleta-modal" data-msg-modal aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="paleta-modal__card">
-      <button type="button" class="paleta-modal__close" data-close-msg-modal aria-label="Cerrar">×</button>
-      <h2 class="paleta-modal__title">Mensaje desbloqueado</h2>
+  <div class="modal-backdrop" data-msg-modal aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-msg-modal aria-label="Cerrar">×</button>
+      <h2 class="modal-title">Mensaje desbloqueado</h2>
 
-      <div class="opened-msg-card">
-        <span class="opened-msg-card__badge" data-opened-badge>De la paleta de ...</span>
-        <p class="opened-msg-card__text" data-opened-text></p>
-        <p class="opened-msg-card__from" data-opened-from></p>
+      <div class="opened-card">
+        <span class="opened-card__badge" data-opened-badge>De la paleta de ...</span>
+        <p class="opened-card__text" data-opened-text></p>
+        <p class="opened-card__from" data-opened-from></p>
       </div>
 
-      <button type="button" class="cta-btn" data-export-story>
-        Compartir en historias (9:16)
-      </button>
+      <button type="button" class="btn-primary" data-export-story>Compartir en historias</button>
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div class="paleta-toast" data-toast role="status" aria-live="polite"></div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
 
   <script type="module" src="./js/paleta.js"></script>
 </body>
