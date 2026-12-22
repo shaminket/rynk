@@ -221,7 +221,15 @@ function updateScene({ colorHex, poseId, styleName, ownerName, messages, unlocke
   );
 
   const cleanName = (ownerName || '').trim();
-  $('[data-stage-title]').textContent = cleanName ? `La paleta de ${cleanName}` : 'La paleta de tu nombre';
+  $('[data-stage-title]').textContent = cleanName ? `La paleta de ${cleanName}` : 'Tu paleta';
+
+  const previewHost = $('[data-orbit-preview]');
+  if (previewHost) {
+    const previewColors = ['#7A3DF2', '#2457E5', '#FFFFFF'];
+    previewHost.innerHTML = previewColors
+      .map((col, i) => `<span class="orbit-chip orbit-chip--${i + 1}">${renderCharmSvg(col, styleName)}</span>`)
+      .join('');
+  }
 
   const list = Array.isArray(messages) ? messages : [];
   const total = list.length;
