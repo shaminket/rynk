@@ -4,11 +4,282 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Buzón de ideas y comentarios — Rynk App | ShaMynKet</title>
-  <meta name="description" content="Envía ideas, sugerencias de mejoras o reportes de errores para Rynk App, el diario de recuerdos 100% local para Android de ShaMynKet.">
+  <meta name="description" content="Envía ideas, sugerencias de mejoras o reportes de errores para Rynk App acompañado del astronauta Rynk.">
   <meta name="theme-color" content="#170E33">
   <link rel="icon" type="image/jpeg" href="./assets/icono.jpeg">
   <link rel="apple-touch-icon" href="./assets/icono.jpeg">
-  <link rel="stylesheet" href="./css/rynk-web.css">
+  <link rel="stylesheet" href="./css/rynk-web.css?v=2">
+  <style>
+    .ideas-shell {
+      max-width: 680px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Compañero Rynk flotando con burbuja de diálogo (estilo app) */
+    .rynk-companion {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .rynk-buddy-stage {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 48%, rgba(122, 61, 242, 0.38) 0%, rgba(36, 87, 229, 0.16) 52%, transparent 74%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .rynk-buddy-stage img {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 24px rgba(9, 9, 14, 0.55));
+      animation: rynkFloat 4.8s ease-in-out infinite;
+    }
+
+    .rynk-bubble {
+      position: relative;
+      background-color: rgba(49, 27, 110, 0.92);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-soft);
+      width: 100%;
+    }
+
+    .rynk-bubble-name {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .rynk-bubble-text {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Barra de progreso por pasos */
+    .step-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background-color: rgba(216, 223, 236, 0.16);
+      overflow: hidden;
+    }
+
+    .step-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .step-bar.is-active .step-bar-fill,
+    .step-bar.is-done .step-bar-fill {
+      width: 100%;
+    }
+
+    .step-bar.is-done .step-bar-fill {
+      background-color: var(--secondary);
+    }
+
+    .step-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Paneles paso a paso */
+    .wizard-card {
+      background-color: rgba(38, 21, 87, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: clamp(22px, 5vw, 34px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .wizard-step {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      animation: stepFade 0.26s ease;
+    }
+
+    .wizard-step.is-active {
+      display: flex;
+    }
+
+    @keyframes stepFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background-color: rgba(20, 34, 84, 0.72);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background-color: rgba(49, 27, 110, 0.95);
+    }
+
+    .choice-btn.is-selected {
+      border-color: var(--primary);
+      background-color: rgba(122, 61, 242, 0.24);
+    }
+
+    .choice-title {
+      font-family: var(--font-heading);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .choice-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .wizard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--border-subtle);
+      background-color: rgba(216, 223, 236, 0.06);
+      touch-action: manipulation;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .char-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    .summary-box {
+      background-color: rgba(15, 10, 36, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(122, 61, 242, 0.28);
+      border: 1px solid var(--border-accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .summary-msg {
+      font-size: 0.97rem;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .summary-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .success-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      padding-block: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .rynk-companion {
+        flex-direction: row;
+        text-align: left;
+      }
+
+      .choice-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rynk-buddy-stage img,
+      .wizard-step {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
@@ -31,53 +302,123 @@
 
   <main id="contenido" class="legal-main">
     <div class="wrap">
-      <article class="legal-card">
-        <div class="section-header" style="margin-bottom: 4px;">
-          <h1 class="t-section">Buzón de ideas y comentarios</h1>
-          <span class="accent-line" aria-hidden="true"></span>
-          <p class="t-lead">¿Tienes una idea para la próxima actualización cuatrimestral o encontraste algún detalle en tu Android? Cuéntanos directo aquí.</p>
+      <div class="ideas-shell">
+        <!-- Compañero Rynk interactivo -->
+        <section class="rynk-companion" aria-live="polite">
+          <div class="rynk-buddy-stage">
+            <img id="rynkAvatar" src="./assets/astronauta/normal.png" alt="Astronauta Rynk acompañándote" width="108" height="108">
+          </div>
+          <div class="rynk-bubble">
+            <span class="rynk-bubble-name">Rynk te acompaña</span>
+            <p id="rynkMessage" class="rynk-bubble-text">¡Hola! Soy Rynk. Vamos paso a paso: ¿qué te gustaría contarle a Diego hoy?</p>
+          </div>
+        </section>
+
+        <!-- Barra de progreso -->
+        <div class="step-progress" aria-label="Progreso del formulario">
+          <div class="step-bar is-active" data-bar="1"><div class="step-bar-fill"></div></div>
+          <div class="step-bar" data-bar="2"><div class="step-bar-fill"></div></div>
+          <div class="step-bar" data-bar="3"><div class="step-bar-fill"></div></div>
+          <div class="step-bar" data-bar="4"><div class="step-bar-fill"></div></div>
+          <span id="stepCounter" class="step-counter">Paso 1 de 4</span>
         </div>
 
-        <form id="ideasForm" class="notify-form" novalidate>
-          <div>
-            <label class="field-label" for="ideaTipo">Tipo de mensaje</label>
-            <select id="ideaTipo" name="tipo" class="field-input">
-              <option value="Idea para nueva función">Idea para nueva función</option>
-              <option value="Mejora visual o de uso">Mejora visual o de uso</option>
-              <option value="Reporte de error en Android">Reporte de error en Android</option>
-              <option value="Comentario general">Comentario general</option>
-            </select>
+        <!-- Formulario paso a paso -->
+        <form id="ideasWizard" class="wizard-card" novalidate>
+          <!-- PASO 1: Tipo de mensaje -->
+          <div class="wizard-step is-active" data-step="1">
+            <h1 class="t-card">Elige de qué trata tu mensaje</h1>
+            <div class="choice-grid">
+              <button type="button" class="choice-btn" data-choice="Idea para nueva función">
+                <span class="choice-title">Idea para nueva función</span>
+                <span class="choice-desc">Algo nuevo que te gustaría ver en una actualización.</span>
+              </button>
+              <button type="button" class="choice-btn" data-choice="Mejora visual o de uso">
+                <span class="choice-title">Mejora visual o de uso</span>
+                <span class="choice-desc">Un detalle que podríamos pulir para hacerlo más cómodo.</span>
+              </button>
+              <button type="button" class="choice-btn" data-choice="Reporte de error en Android">
+                <span class="choice-title">Reporte de error en Android</span>
+                <span class="choice-desc">Algo falló o no se vio bien en tu celular o tablet.</span>
+              </button>
+              <button type="button" class="choice-btn" data-choice="Comentario general">
+                <span class="choice-title">Comentario general</span>
+                <span class="choice-desc">Una opinión, saludo o duda sobre Rynk.</span>
+              </button>
+            </div>
           </div>
 
-          <div>
-            <label class="field-label" for="ideaNombre">Tu nombre o apodo (opcional)</label>
-            <input id="ideaNombre" name="nombre" type="text" class="field-input" placeholder="Ej. Alex" maxlength="80">
+          <!-- PASO 2: Escribe tu historia / idea -->
+          <div class="wizard-step" data-step="2">
+            <div>
+              <label class="field-label" for="ideaMensaje">Tu idea o comentario</label>
+              <textarea id="ideaMensaje" name="mensaje" class="field-input" rows="5" placeholder="Escríbelo con tus palabras..." required maxlength="2000" style="resize: vertical; min-height: 140px;"></textarea>
+              <p id="charHint" class="char-hint">0 / 2000</p>
+            </div>
+            <p id="step2Error" class="form-feedback" aria-live="polite"></p>
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" data-prev="1">← Atrás</button>
+              <button type="button" id="toStep3" class="btn btn-primary">Continuar →</button>
+            </div>
           </div>
 
-          <div>
-            <label class="field-label" for="ideaEquipo">Modelo de celular o tablet (opcional)</label>
-            <input id="ideaEquipo" name="equipo" type="text" class="field-input" placeholder="Ej. Samsung Galaxy A55, Pixel 8, Honor Pad..." maxlength="100">
+          <!-- PASO 3: Datos opcionales -->
+          <div class="wizard-step" data-step="3">
+            <h2 class="t-card">¿Quieres agregar algo más? (Todo es opcional)</h2>
+            <div>
+              <label class="field-label" for="ideaNombre">Tu nombre o apodo (opcional)</label>
+              <input id="ideaNombre" name="nombre" type="text" class="field-input" placeholder="Ej. Alex" maxlength="80">
+            </div>
+            <div>
+              <label class="field-label" for="ideaEquipo">Modelo de celular o tablet (opcional)</label>
+              <input id="ideaEquipo" name="equipo" type="text" class="field-input" placeholder="Ej. Samsung Galaxy A55, Pixel 8, Honor Pad..." maxlength="100">
+            </div>
+            <div>
+              <label class="field-label" for="ideaCorreo">Tu correo (opcional, solo si quieres respuesta)</label>
+              <input id="ideaCorreo" name="correo" type="email" class="field-input" placeholder="tu@correo.com" autocomplete="email" maxlength="120">
+            </div>
+            <p id="step3Error" class="form-feedback" aria-live="polite"></p>
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" data-prev="2">← Atrás</button>
+              <button type="button" id="toStep4" class="btn btn-primary">Revisar y enviar →</button>
+            </div>
           </div>
 
-          <div>
-            <label class="field-label" for="ideaCorreo">Tu correo electrónico (opcional)</label>
-            <input id="ideaCorreo" name="correo" type="email" class="field-input" placeholder="Solo si quieres que podamos responderte" autocomplete="email" maxlength="120">
+          <!-- PASO 4: Resumen + Aceptación obligatoria del Aviso de Privacidad Web -->
+          <div class="wizard-step" data-step="4">
+            <h2 class="t-card">Revisa tu mensaje antes de despegar</h2>
+            <div class="summary-box">
+              <span id="sumTipo" class="summary-pill">Idea</span>
+              <p id="sumMensaje" class="summary-msg"></p>
+              <p id="sumMeta" class="summary-meta"></p>
+            </div>
+
+            <label class="consent-row" for="ideaConsent">
+              <input id="ideaConsent" name="consent" type="checkbox" required>
+              <span>Acepto el <a href="./legal/privacidad-web.html" target="_blank" rel="noopener">Aviso de Privacidad de la Web</a> y los <a href="./legal/terminos.html" target="_blank" rel="noopener">Términos de Uso</a> para enviar este mensaje a la hoja de ideas de Rynk. (La <a href="./privacidad.html" target="_blank" rel="noopener">Privacidad de la App de Google Play</a> es independiente).</span>
+            </label>
+
+            <p id="ideaFeedback" class="form-feedback" aria-live="polite"></p>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" data-prev="3">← Atrás</button>
+              <button type="submit" id="ideaSubmit" class="btn btn-primary">Enviar a Rynk</button>
+            </div>
           </div>
 
-          <div>
-            <label class="field-label" for="ideaMensaje">Tu idea o comentario</label>
-            <textarea id="ideaMensaje" name="mensaje" class="field-input" rows="5" placeholder="Describe tu idea, qué te gustaría ver en Rynk o qué pasó en la app..." required maxlength="2000" style="resize: vertical; min-height: 130px;"></textarea>
+          <!-- PASO 5: Confirmación enviada -->
+          <div class="wizard-step" data-step="5">
+            <div class="success-box">
+              <h2 class="t-section">¡Mensaje recibido!</h2>
+              <p class="t-lead">Tu idea ya quedó guardada en el buzón oficial de Rynk para revisarla en la próxima actualización.</p>
+              <div class="store-actions" style="justify-content:center;">
+                <button type="button" id="sendAnother" class="btn btn-primary">Enviar otra idea</button>
+                <a class="btn-ghost" href="./">Volver a Rynk</a>
+              </div>
+            </div>
           </div>
-
-          <label class="consent-row" for="ideaConsent">
-            <input id="ideaConsent" name="consent" type="checkbox" required>
-            <span>Acepto el <a href="./legal/privacidad-web.html" target="_blank" rel="noopener">Aviso de Privacidad de la Web</a> y los <a href="./legal/terminos.html" target="_blank" rel="noopener">Términos de Uso</a> para enviar este mensaje.</span>
-          </label>
-
-          <button type="submit" id="ideaSubmit" class="btn btn-primary">Enviar a Rynk</button>
-          <p id="ideaFeedback" class="form-feedback" aria-live="polite"></p>
         </form>
-      </article>
+      </div>
     </div>
   </main>
 
@@ -102,68 +443,181 @@
     </div>
   </footer>
 
-  <script src="./config/site-config.js" defer></script>
+  <script src="./config/site-config.js?v=2" defer></script>
   <script>
     (() => {
       'use strict';
-      const form = document.getElementById('ideasForm');
-      const submitBtn = document.getElementById('ideaSubmit');
-      const feedback = document.getElementById('ideaFeedback');
+
+      const wizard = document.getElementById('ideasWizard');
+      const steps = Array.from(document.querySelectorAll('.wizard-step'));
+      const bars = Array.from(document.querySelectorAll('.step-bar'));
+      const counterEl = document.getElementById('stepCounter');
+      const avatarEl = document.getElementById('rynkAvatar');
+      const bubbleEl = document.getElementById('rynkMessage');
+
       const mensajeEl = document.getElementById('ideaMensaje');
+      const charHintEl = document.getElementById('charHint');
+      const nombreEl = document.getElementById('ideaNombre');
+      const equipoEl = document.getElementById('ideaEquipo');
       const correoEl = document.getElementById('ideaCorreo');
       const consentEl = document.getElementById('ideaConsent');
 
-      if (!form) return;
+      const step2Error = document.getElementById('step2Error');
+      const step3Error = document.getElementById('step3Error');
+      const feedbackEl = document.getElementById('ideaFeedback');
+      const submitBtn = document.getElementById('ideaSubmit');
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        feedback.className = 'form-feedback';
-        feedback.textContent = '';
+      const sumTipo = document.getElementById('sumTipo');
+      const sumMensaje = document.getElementById('sumMensaje');
+      const sumMeta = document.getElementById('sumMeta');
 
-        const mensaje = mensajeEl.value.trim();
-        const correo = correoEl.value.trim();
+      let selectedTipo = 'Idea para nueva función';
 
-        if (!mensaje) {
-          feedback.className = 'form-feedback is-error';
-          feedback.textContent = 'Escribe tu idea o comentario antes de enviar.';
+      const step2Prompts = {
+        'Idea para nueva función': {
+          pose: './assets/astronauta/celebrando.png',
+          text: '¡Me encantan las ideas nuevas! Cuéntamela como se te ocurra, aquí ninguna idea es demasiado loca.'
+        },
+        'Mejora visual o de uso': {
+          pose: './assets/astronauta/normal.png',
+          text: 'Buen ojo. Dime qué detalle podemos pulir para que usar Rynk se sienta todavía mejor.'
+        },
+        'Reporte de error en Android': {
+          pose: './assets/astronauta/juzgando.png',
+          text: 'Ups… vamos a atrapar ese error. Cuéntame qué pasó en tu Android para avisarle de volada a Diego.'
+        },
+        'Comentario general': {
+          pose: './assets/astronauta/normal.png',
+          text: 'Te escucho con toda la calma. Escribe lo que quieras compartir sobre Rynk.'
+        }
+      };
+
+      function goToStep(n) {
+        steps.forEach((s) => s.classList.toggle('is-active', Number(s.dataset.step) === n));
+        bars.forEach((b) => {
+          const idx = Number(b.dataset.bar);
+          b.classList.toggle('is-done', idx < n);
+          b.classList.toggle('is-active', idx === n);
+        });
+
+        if (n <= 4) {
+          counterEl.textContent = `Paso ${n} de 4`;
+        } else {
+          counterEl.textContent = 'Enviado';
+        }
+
+        if (n === 1) {
+          avatarEl.src = './assets/astronauta/normal.png';
+          bubbleEl.textContent = '¡Hola! Soy Rynk. Vamos paso a paso: ¿qué te gustaría contarle a Diego hoy?';
+        } else if (n === 2) {
+          const mood = step2Prompts[selectedTipo] || step2Prompts['Comentario general'];
+          avatarEl.src = mood.pose;
+          bubbleEl.textContent = mood.text;
+          setTimeout(() => mensajeEl.focus(), 60);
+        } else if (n === 3) {
+          avatarEl.src = './assets/astronauta/normal.png';
+          bubbleEl.textContent = 'Si quieres, dime cómo te llamas o qué teléfono usas. Si prefieres ir de incógnito, puedes darle directo a continuar.';
+          setTimeout(() => nombreEl.focus(), 60);
+        } else if (n === 4) {
+          avatarEl.src = './assets/astronauta/celebrando.png';
+          bubbleEl.textContent = '¡Ya casi despega! Revisa tu mensaje, acepta el aviso de privacidad de la web y lo mando directo al buzón de Diego.';
+          sumTipo.textContent = selectedTipo;
+          sumMensaje.textContent = mensajeEl.value.trim();
+          const extras = [];
+          if (nombreEl.value.trim()) extras.push(`Nombre: ${nombreEl.value.trim()}`);
+          if (equipoEl.value.trim()) extras.push(`Equipo: ${equipoEl.value.trim()}`);
+          if (correoEl.value.trim()) extras.push(`Correo: ${correoEl.value.trim()}`);
+          sumMeta.textContent = extras.length ? extras.join(' · ') : 'Envío anónimo (sin datos extra).';
+        } else if (n === 5) {
+          avatarEl.src = './assets/astronauta/celebrando.png';
+          bubbleEl.textContent = '¡Misión cumplida! Tu mensaje ya aterrizó en el buzón de Diego. Gracias por ayudar a mejorar Rynk.';
+        }
+      }
+
+      document.querySelectorAll('.choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTipo = btn.dataset.choice || 'Comentario general';
+          document.querySelectorAll('.choice-btn').forEach((b) => b.classList.toggle('is-selected', b === btn));
+          goToStep(2);
+        });
+      });
+
+      mensajeEl.addEventListener('input', () => {
+        charHintEl.textContent = `${mensajeEl.value.length} / 2000`;
+        if (mensajeEl.value.trim().length >= 20 && selectedTipo === 'Idea para nueva función') {
+          bubbleEl.textContent = 'Eso suena súper interesante… sigue contándome, te leo.';
+        }
+      });
+
+      document.getElementById('toStep3').addEventListener('click', () => {
+        step2Error.className = 'form-feedback';
+        step2Error.textContent = '';
+        if (!mensajeEl.value.trim()) {
+          step2Error.className = 'form-feedback is-error';
+          step2Error.textContent = 'Escribe al menos unas palabras para que Rynk pueda llevar tu mensaje.';
           mensajeEl.focus();
           return;
         }
+        goToStep(3);
+      });
 
+      document.getElementById('toStep4').addEventListener('click', () => {
+        step3Error.className = 'form-feedback';
+        step3Error.textContent = '';
+        const correo = correoEl.value.trim();
         if (correo && !correoEl.checkValidity()) {
-          feedback.className = 'form-feedback is-error';
-          feedback.textContent = 'El correo opcional no parece válido. Corrígelo o déjalo vacío.';
+          step3Error.className = 'form-feedback is-error';
+          step3Error.textContent = 'Ese correo no parece válido. Corrígelo o déjalo en blanco.';
           correoEl.focus();
           return;
         }
+        goToStep(4);
+      });
+
+      document.querySelectorAll('[data-prev]').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.prev)));
+      });
+
+      document.getElementById('sendAnother').addEventListener('click', () => {
+        wizard.reset();
+        charHintEl.textContent = '0 / 2000';
+        feedbackEl.className = 'form-feedback';
+        feedbackEl.textContent = '';
+        goToStep(1);
+      });
+
+      wizard.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        feedbackEl.className = 'form-feedback';
+        feedbackEl.textContent = '';
 
         if (!consentEl.checked) {
-          feedback.className = 'form-feedback is-error';
-          feedback.textContent = 'Debes aceptar el Aviso de Privacidad de la Web y los Términos de Uso.';
+          feedbackEl.className = 'form-feedback is-error';
+          feedbackEl.textContent = 'Marca la casilla del Aviso de Privacidad de la Web y Términos de Uso para poder enviarlo.';
           consentEl.focus();
           return;
         }
 
         const cfg = window.RYNK_CONFIG || {};
         const endpoint = cfg.ideasEndpoint;
-
         if (!endpoint) {
-          feedback.className = 'form-feedback is-error';
-          feedback.textContent = 'El buzón todavía no tiene conectada su hoja de Google Sheets.';
+          feedbackEl.className = 'form-feedback is-error';
+          feedbackEl.textContent = 'Falta configurar el enlace de Google Sheets en site-config.js.';
           return;
         }
 
-        const originalText = submitBtn.textContent;
+        const orig = submitBtn.textContent;
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando idea…';
+        submitBtn.textContent = 'Enviando a órbita…';
+        bubbleEl.textContent = 'Transmitiendo tu mensaje al buzón de Diego…';
 
         try {
           const payload = new URLSearchParams({
-            tipo: document.getElementById('ideaTipo').value,
-            nombre: document.getElementById('ideaNombre').value.trim(),
-            equipo: document.getElementById('ideaEquipo').value.trim(),
-            correo,
-            mensaje,
+            tipo: selectedTipo,
+            nombre: nombreEl.value.trim(),
+            equipo: equipoEl.value.trim(),
+            correo: correoEl.value.trim(),
+            mensaje: mensajeEl.value.trim(),
             origen: 'rynk.shaminket.com/ideas',
             consent: 'true'
           });
@@ -175,21 +629,17 @@
             body: payload.toString()
           });
 
-          feedback.className = 'form-feedback is-ok';
-          feedback.textContent = '¡Recibido! Gracias por compartir tu idea, ya quedó guardada para la próxima revisión de Rynk.';
-          form.reset();
-
           if (typeof window.gtag === 'function') {
-            window.gtag('event', 'enviar_idea_rynk', {
-              tipo: payload.get('tipo')
-            });
+            window.gtag('event', 'enviar_idea_rynk', { tipo: selectedTipo });
           }
+          goToStep(5);
         } catch {
-          feedback.className = 'form-feedback is-error';
-          feedback.textContent = 'No se pudo enviar en este momento. Intenta de nuevo en unos segundos.';
+          feedbackEl.className = 'form-feedback is-error';
+          feedbackEl.textContent = 'Hubo un problema de conexión. Intenta enviarlo de nuevo.';
+          bubbleEl.textContent = 'Ups, falló la señal espacial. Dale otro intento en un segundo.';
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = originalText;
+          submitBtn.textContent = orig;
         }
       });
     })();
