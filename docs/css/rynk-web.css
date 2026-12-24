@@ -1,0 +1,963 @@
+/* ==========================================================================
+   RYNK — Sistema Web ShaMynKet + Identidad Espacial @rynk
+   Mobile-first (375px -> 680px -> 1024px) · Paleta @rynk estricta
+   Radios suaves (16px-22px) · Sombras difusas sutiles · Cero colores prohibidos
+   ========================================================================== */
+
+:root {
+  --bg-space: #09090E;
+  --bg-deep-purple: #1F0D40;
+  --bg-deep-blue: #0F1B42;
+  --surface-card: #141127;
+  --surface-elevated: #261052;
+  --primary: #7A3DF2;
+  --secondary: #2457E5;
+  --text-main: #FFFFFF;
+  --text-muted: #D8DFEC;
+
+  --border-subtle: rgba(216, 223, 236, 0.14);
+  --border-strong: rgba(216, 223, 236, 0.28);
+  --border-accent: rgba(122, 61, 242, 0.52);
+
+  --shadow-soft: 0 14px 36px rgba(9, 9, 14, 0.55);
+  --shadow-hover: 0 20px 48px rgba(122, 61, 242, 0.22);
+  --shadow-glow-blue: 0 12px 32px rgba(36, 87, 229, 0.28);
+
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --font-heading: "Space Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --container-max: 1140px;
+  --pad-x: clamp(18px, 4.5vw, 28px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 999;
+  padding: 10px 16px;
+  background: var(--text-main);
+  color: var(--bg-space);
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+/* ==========================================================================
+   MODO ANIVERSARIO AUTOMÁTICO (20 de mayo / ?aniversario=1)
+   ========================================================================== */
+.anniversary-bar {
+  display: none;
+  background-color: var(--bg-deep-purple);
+  border-bottom: 1px solid var(--border-accent);
+  color: var(--text-main);
+  padding: 10px var(--pad-x);
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.anniversary-bar.is-active {
+  display: block;
+}
+
+.anniversary-bar-inner {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+}
+
+.anniversary-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.anniversary-bar a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   CABECERA COMPACTA DEL ECOSISTEMA SHAMYNKET
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(9, 9, 14, 0.92);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.brand-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-accent);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.site-nav a:hover {
+  color: var(--text-main);
+  background-color: rgba(122, 61, 242, 0.14);
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA Y BOTONES MODERNOS
+   ========================================================================== */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+}
+
+.t-hero {
+  font-size: clamp(2.1rem, 7.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.07;
+}
+
+.t-section {
+  font-size: clamp(1.65rem, 5.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.t-card {
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.24;
+}
+
+.t-lead {
+  font-size: clamp(1rem, 3vw, 1.14rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: clamp(24px, 5vw, 40px);
+  max-width: 640px;
+}
+
+.section-header-center {
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
+}
+
+.accent-line {
+  width: 52px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 13px 22px;
+  border-radius: 14px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--text-main);
+  box-shadow: 0 10px 26px rgba(122, 61, 242, 0.34);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(122, 61, 242, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-store-soon {
+  background-color: rgba(216, 223, 236, 0.08);
+  color: var(--text-muted);
+  border: 1.5px dashed rgba(216, 223, 236, 0.32);
+  filter: grayscale(0.85);
+}
+
+.btn-store-soon:hover {
+  filter: grayscale(0.35);
+  border-color: var(--border-strong);
+  background-color: rgba(216, 223, 236, 0.13);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+.store-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(216, 223, 236, 0.14);
+  color: var(--text-muted);
+}
+
+.btn-secondary {
+  background-color: var(--bg-deep-blue);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.btn-secondary:hover {
+  background-color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   HERO MOBILE-FIRST
+   ========================================================================== */
+.hero {
+  padding-top: clamp(32px, 7vw, 68px);
+  padding-bottom: clamp(44px, 9vw, 84px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 6vw, 48px);
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-deep-purple);
+  border: 1px solid var(--border-accent);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.hero-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+
+.store-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.store-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  opacity: 0.86;
+}
+
+.hero-media {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-stage {
+  width: min(76vw, 340px);
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  background-color: var(--bg-deep-purple);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  padding: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.hero-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   SECCIONES Y TARJETAS MODERNAS DEL ECOSISTEMA
+   ========================================================================== */
+.section {
+  padding-block: clamp(48px, 9vw, 88px);
+}
+
+.section-alt {
+  background-color: #0D0C18;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.feature-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.feature-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-deep-blue);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.feature-thumb img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(9, 9, 14, 0.5);
+}
+
+.feature-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.feature-body p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Pilares de privacidad */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.pillar-card {
+  background-color: var(--bg-deep-blue);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-accent);
+  color: var(--text-main);
+  display: grid;
+  place-items: center;
+}
+
+.pillar-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pillar-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SECCIÓN «QUIÉN ESTÁ DETRÁS» (Firma de ShaMynKet / Encardomy)
+   ========================================================================== */
+.founder-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 5vw, 44px);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 5vw, 44px);
+  align-items: center;
+}
+
+.founder-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.founder-list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.founder-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+
+.founder-list strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.founder-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.founder-avatar {
+  width: min(62vw, 240px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--primary);
+  box-shadow: 0 16px 40px rgba(122, 61, 242, 0.28);
+  background-color: var(--bg-deep-purple);
+}
+
+.founder-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.founder-caption {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.founder-caption a {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-decoration-color: var(--secondary);
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   BLOQUE FINAL DE DESCARGA Y PIE DE PÁGINA UNIFICADO
+   ========================================================================== */
+.download-banner {
+  background-color: var(--bg-deep-purple);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-xl);
+  padding: clamp(28px, 6vw, 48px);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 36px 44px;
+  background-color: var(--bg-space);
+}
+
+.footer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-seal {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.footer-seal a {
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 4px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 0.9rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--text-muted);
+  transition: color 0.16s ease;
+}
+
+.footer-links a:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-decoration-color: var(--secondary);
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   MODAL DE AVISO POR CORREO (HUAWEI APPGALLERY)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(9, 9, 14, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-xl);
+  padding: clamp(22px, 5vw, 30px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: rgba(216, 223, 236, 0.08);
+  color: var(--text-main);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  background-color: rgba(122, 61, 242, 0.25);
+}
+
+.modal-desc {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.notify-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--bg-space);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.consent-row input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.consent-row a {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.form-feedback {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  min-height: 1.3em;
+  color: var(--text-muted);
+}
+
+.form-feedback.is-ok {
+  color: var(--text-main);
+  background-color: var(--bg-deep-blue);
+  border: 1px solid var(--secondary);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.form-feedback.is-error {
+  color: var(--text-main);
+  background-color: var(--bg-deep-purple);
+  border: 1px solid var(--primary);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   PÁGINAS LEGALES Y 404
+   ========================================================================== */
+.legal-main {
+  padding-block: clamp(36px, 8vw, 72px);
+}
+
+.legal-card {
+  max-width: 780px;
+  margin-inline: auto;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 5vw, 44px);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.legal-meta {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.legal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legal-section h2 {
+  font-size: 1.25rem;
+}
+
+.legal-section p,
+.legal-section li {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+}
+
+.legal-section ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legal-section a {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 4px;
+}
+
+.legal-notice-box {
+  background-color: var(--bg-deep-blue);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   BREAKPOINTS TABLET (>= 680px) Y ESCRITORIO (>= 1024px)
+   ========================================================================== */
+@media (min-width: 680px) {
+  .store-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .founder-card {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+
+  .footer-grid {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .hero-stage {
+    width: 390px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .feature-card {
+    transition: none;
+  }
+
+  .btn:hover,
+  .feature-card:hover {
+    transform: none;
+  }
+}
