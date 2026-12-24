@@ -2,116 +2,195 @@
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPWVFZ3T12"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-VPWVFZ3T12');
-  </script>
-  <title>Buzón de ideas y mejoras — Rynk App | ShaMynKet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Buzón de ideas y comentarios — Rynk App | ShaMynKet</title>
   <meta name="description" content="Envía ideas, sugerencias de mejoras o reportes de errores para Rynk App, el diario de recuerdos 100% local para Android de ShaMynKet.">
-  <link rel="canonical" href="https://rynk.shaminket.com/ideas">
-  <meta property="og:url" content="https://rynk.shaminket.com/ideas">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#09090E">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Rynk App · ShaMynKet">
-  <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Buzón de ideas y mejoras — Rynk App | ShaMynKet">
-  <meta property="og:description" content="Comparte nuevas ideas o reporta errores en tu Android para la siguiente actualización de Rynk App.">
-  <meta property="og:image" content="https://rynk.shaminket.com/assets/icono.jpeg">
-  <meta property="og:image:alt" content="Ícono oficial del astronauta de Rynk App">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Buzón de ideas y mejoras — Rynk App | ShaMynKet">
-  <meta name="twitter:description" content="Envía sugerencias y reportes directos a Diego para mejorar Rynk App en Android.">
-  <meta name="twitter:image" content="https://rynk.shaminket.com/assets/icono.jpeg">
+  <meta name="theme-color" content="#170E33">
   <link rel="icon" type="image/jpeg" href="./assets/icono.jpeg">
   <link rel="apple-touch-icon" href="./assets/icono.jpeg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/motion.css">
-  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/rynk-web.css">
 </head>
 <body>
-  <main>
-    <section class="band band--black install-hero" aria-label="Buzón oficial de Rynk">
-      <div class="rynk-wrap">
-        <div class="hero__brand">
-          <img class="hero__icon" src="./assets/icono.jpeg" alt="Ícono oficial de Rynk" width="56" height="56">
-          <div class="hero__wordmark">
-            <span class="hero__title-tag">RYNK</span>
-            <span class="hero__studio">by ShaMynKet</span>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="./">
+        <span class="brand-icon-box">
+          <img src="./assets/icono.jpeg" alt="Ícono oficial de Rynk" width="38" height="38">
+        </span>
+        <span class="brand-name">Rynk</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./">Inicio</a>
+        <a href="./googleplay">Descargar</a>
+        <a href="./privacidad.html">Privacidad App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="legal-main">
+    <div class="wrap">
+      <article class="legal-card">
+        <div class="section-header" style="margin-bottom: 4px;">
+          <h1 class="t-section">Buzón de ideas y comentarios</h1>
+          <span class="accent-line" aria-hidden="true"></span>
+          <p class="t-lead">¿Tienes una idea para la próxima actualización cuatrimestral o encontraste algún detalle en tu Android? Cuéntanos directo aquí.</p>
+        </div>
+
+        <form id="ideasForm" class="notify-form" novalidate>
+          <div>
+            <label class="field-label" for="ideaTipo">Tipo de mensaje</label>
+            <select id="ideaTipo" name="tipo" class="field-input">
+              <option value="Idea para nueva función">Idea para nueva función</option>
+              <option value="Mejora visual o de uso">Mejora visual o de uso</option>
+              <option value="Reporte de error en Android">Reporte de error en Android</option>
+              <option value="Comentario general">Comentario general</option>
+            </select>
           </div>
-        </div>
 
-        <h1 class="rynk-h1">Buzón de Rynk.</h1>
-        <p class="rynk-lead" style="margin-top: 14px; max-width: 600px;">
-          Si encontraste un error en tu Android o tienes una idea para la próxima actualización cuatrimestral, escríbeme directo.
-        </p>
+          <div>
+            <label class="field-label" for="ideaNombre">Tu nombre o apodo (opcional)</label>
+            <input id="ideaNombre" name="nombre" type="text" class="field-input" placeholder="Ej. Alex" maxlength="80">
+          </div>
 
-        <div class="ideas-card">
-          <form class="ideas-form" data-ideas-form>
-            <div class="ideas-field">
-              <label for="idea-tipo">Tipo de mensaje</label>
-              <select class="ideas-select" id="idea-tipo" name="tipo">
-                <option value="Idea para Rynk">Idea para una nueva función</option>
-                <option value="Reporte de error">Reporte de error en Android</option>
-                <option value="Duda sobre Rynk">Duda sobre la app o instalación</option>
-              </select>
-            </div>
+          <div>
+            <label class="field-label" for="ideaEquipo">Modelo de celular o tablet (opcional)</label>
+            <input id="ideaEquipo" name="equipo" type="text" class="field-input" placeholder="Ej. Samsung Galaxy A55, Pixel 8, Honor Pad..." maxlength="100">
+          </div>
 
-            <div class="ideas-field">
-              <label for="idea-equipo">Modelo de celular o tablet (opcional)</label>
-              <input class="ideas-input" id="idea-equipo" name="equipo" type="text" placeholder="Ej. Samsung Galaxy A55, Honor Pad, Pixel 8...">
-            </div>
+          <div>
+            <label class="field-label" for="ideaCorreo">Tu correo electrónico (opcional)</label>
+            <input id="ideaCorreo" name="correo" type="email" class="field-input" placeholder="Solo si quieres que podamos responderte" autocomplete="email" maxlength="120">
+          </div>
 
-            <div class="ideas-field">
-              <label for="idea-mensaje">Cuéntame</label>
-              <textarea class="ideas-textarea" id="idea-mensaje" name="mensaje" required placeholder="Describe tu idea o qué pasó en la app..."></textarea>
-            </div>
+          <div>
+            <label class="field-label" for="ideaMensaje">Tu idea o comentario</label>
+            <textarea id="ideaMensaje" name="mensaje" class="field-input" rows="5" placeholder="Describe tu idea, qué te gustaría ver en Rynk o qué pasó en la app..." required maxlength="2000" style="resize: vertical; min-height: 130px;"></textarea>
+          </div>
 
-            <div class="hero__actions">
-              <button type="submit" class="rynk-btn">Copiar mensaje y abrir página de Diego</button>
-            </div>
+          <label class="consent-row" for="ideaConsent">
+            <input id="ideaConsent" name="consent" type="checkbox" required>
+            <span>Acepto el <a href="./legal/privacidad-web.html" target="_blank" rel="noopener">Aviso de Privacidad de la Web</a> y los <a href="./legal/terminos.html" target="_blank" rel="noopener">Términos de Uso</a> para enviar este mensaje.</span>
+          </label>
 
-            <p class="ideas-note" data-ideas-status>
-              También puedes platicar conmigo directamente desde <a class="inline-link" href="https://diego.shaminket.com" target="_blank" rel="noopener noreferrer">diego.shaminket.com</a> o revisar las dudas frecuentes en <a class="inline-link" href="/instalar">rynk.shaminket.com/instalar</a>.
-            </p>
-          </form>
-        </div>
-
-        <div class="install-return" style="text-align: left;">
-          <a class="rynk-back-link" href="/">Volver a Rynk</a>
-        </div>
-      </div>
-    </section>
+          <button type="submit" id="ideaSubmit" class="btn btn-primary">Enviar a Rynk</button>
+          <p id="ideaFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </article>
+    </div>
   </main>
 
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand-link" href="./">
+          <span class="brand-icon-box">
+            <img src="./assets/icono.jpeg" alt="Ícono de Rynk" width="38" height="38" loading="lazy">
+          </span>
+          <span class="brand-name">Rynk</span>
+        </a>
+        <p class="footer-seal">Un proyecto de <strong>ShaMynKet</strong></p>
+      </div>
+
+      <div class="footer-links">
+        <a href="./privacidad.html">Privacidad de la App (Google Play)</a>
+        <a href="./legal/privacidad-web.html">Privacidad de la Web</a>
+        <a href="./legal/terminos.html">Términos de Uso</a>
+        <a href="./">Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config/site-config.js" defer></script>
   <script>
-    (function () {
+    (() => {
       'use strict';
-      const form = document.querySelector('[data-ideas-form]');
-      const status = document.querySelector('[data-ideas-status]');
-      if (!form || !status) return;
+      const form = document.getElementById('ideasForm');
+      const submitBtn = document.getElementById('ideaSubmit');
+      const feedback = document.getElementById('ideaFeedback');
+      const mensajeEl = document.getElementById('ideaMensaje');
+      const correoEl = document.getElementById('ideaCorreo');
+      const consentEl = document.getElementById('ideaConsent');
 
-      form.addEventListener('submit', (e) => {
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const tipo = document.getElementById('idea-tipo').value;
-        const equipo = document.getElementById('idea-equipo').value.trim();
-        const mensaje = document.getElementById('idea-mensaje').value.trim();
-        if (!mensaje) return;
+        feedback.className = 'form-feedback';
+        feedback.textContent = '';
 
-        const resumen = `[${tipo}]${equipo ? ' (' + equipo + ')' : ''}\n${mensaje}`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(resumen).catch(() => {});
+        const mensaje = mensajeEl.value.trim();
+        const correo = correoEl.value.trim();
+
+        if (!mensaje) {
+          feedback.className = 'form-feedback is-error';
+          feedback.textContent = 'Escribe tu idea o comentario antes de enviar.';
+          mensajeEl.focus();
+          return;
         }
-        status.textContent = 'Mensaje copiado al portapapeles. Abriendo diego.shaminket.com para que puedas enviarlo directo.';
-        window.open('https://diego.shaminket.com', '_blank', 'noopener,noreferrer');
+
+        if (correo && !correoEl.checkValidity()) {
+          feedback.className = 'form-feedback is-error';
+          feedback.textContent = 'El correo opcional no parece válido. Corrígelo o déjalo vacío.';
+          correoEl.focus();
+          return;
+        }
+
+        if (!consentEl.checked) {
+          feedback.className = 'form-feedback is-error';
+          feedback.textContent = 'Debes aceptar el Aviso de Privacidad de la Web y los Términos de Uso.';
+          consentEl.focus();
+          return;
+        }
+
+        const cfg = window.RYNK_CONFIG || {};
+        const endpoint = cfg.ideasEndpoint;
+
+        if (!endpoint) {
+          feedback.className = 'form-feedback is-error';
+          feedback.textContent = 'El buzón todavía no tiene conectada su hoja de Google Sheets.';
+          return;
+        }
+
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando idea…';
+
+        try {
+          const payload = new URLSearchParams({
+            tipo: document.getElementById('ideaTipo').value,
+            nombre: document.getElementById('ideaNombre').value.trim(),
+            equipo: document.getElementById('ideaEquipo').value.trim(),
+            correo,
+            mensaje,
+            origen: 'rynk.shaminket.com/ideas',
+            consent: 'true'
+          });
+
+          await fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: payload.toString()
+          });
+
+          feedback.className = 'form-feedback is-ok';
+          feedback.textContent = '¡Recibido! Gracias por compartir tu idea, ya quedó guardada para la próxima revisión de Rynk.';
+          form.reset();
+
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'enviar_idea_rynk', {
+              tipo: payload.get('tipo')
+            });
+          }
+        } catch {
+          feedback.className = 'form-feedback is-error';
+          feedback.textContent = 'No se pudo enviar en este momento. Intenta de nuevo en unos segundos.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
       });
     })();
   </script>
