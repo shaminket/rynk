@@ -1020,3 +1020,22 @@ button {
     transform: none !important;
   }
 }
+
+/* Micro-línea de acceso anticipado bajo botones secundarios */
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cta-stack-center {
+  align-items: center;
+  width: 100%;
+}
+
+.cta-note-dark {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--negro-espacial);
+}
