@@ -4,84 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Buzón de ideas y comentarios — Rynk App | ShaMynKet</title>
-  <meta name="description" content="Envía ideas, sugerencias de mejoras o reportes de errores para Rynk App acompañado del astronauta Rynk.">
+  <meta name="description" content="Cuéntale tu idea, mejora o reporte al astronauta Rynk paso a paso, igual que dentro de la aplicación.">
   <meta name="theme-color" content="#170E33">
   <link rel="icon" type="image/jpeg" href="./assets/icono.jpeg">
   <link rel="apple-touch-icon" href="./assets/icono.jpeg">
-  <link rel="stylesheet" href="./css/rynk-web.css?v=2">
+  <link rel="stylesheet" href="./css/rynk-web.css?v=3">
   <style>
-    .ideas-shell {
+    /* Layout idéntico al flujo post-foto dentro de la app Rynk */
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flow-top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(23, 14, 51, 0.86);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px var(--pad-x);
+    }
+
+    .flow-top-inner {
       max-width: 680px;
       margin-inline: auto;
       display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Compañero Rynk flotando con burbuja de diálogo (estilo app) */
-    .rynk-companion {
-      display: flex;
-      flex-direction: column;
       align-items: center;
       gap: 14px;
-      text-align: center;
     }
 
-    .rynk-buddy-stage {
-      position: relative;
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 48%, rgba(122, 61, 242, 0.38) 0%, rgba(36, 87, 229, 0.16) 52%, transparent 74%);
+    .flow-back {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      flex-shrink: 0;
-    }
-
-    .rynk-buddy-stage img {
-      width: 108px;
-      height: 108px;
-      object-fit: contain;
-      filter: drop-shadow(0 14px 24px rgba(9, 9, 14, 0.55));
-      animation: rynkFloat 4.8s ease-in-out infinite;
-    }
-
-    .rynk-bubble {
-      position: relative;
-      background-color: rgba(49, 27, 110, 0.92);
-      border: 1px solid var(--border-accent);
-      border-radius: 20px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow-soft);
-      width: 100%;
-    }
-
-    .rynk-bubble-name {
-      display: inline-block;
-      font-family: var(--font-heading);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .rynk-bubble-text {
-      font-size: 1.02rem;
-      line-height: 1.5;
       color: var(--text-main);
-      font-weight: 500;
+      background-color: rgba(216, 223, 236, 0.08);
+      flex-shrink: 0;
+      transition: background-color 0.16s ease;
     }
 
-    /* Barra de progreso por pasos */
-    .step-progress {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .flow-back:hover {
+      background-color: rgba(122, 61, 242, 0.28);
     }
 
-    .step-bar {
+    .flow-progress-track {
       flex: 1;
       height: 6px;
       border-radius: 999px;
@@ -89,511 +59,579 @@
       overflow: hidden;
     }
 
-    .step-bar-fill {
+    .flow-progress-fill {
       height: 100%;
-      width: 0%;
-      background-color: var(--primary);
+      width: 20%;
       border-radius: 999px;
-      transition: width 0.28s ease;
+      background-color: var(--primary);
+      box-shadow: 0 0 12px rgba(122, 61, 242, 0.8);
+      transition: width 0.3s ease;
     }
 
-    .step-bar.is-active .step-bar-fill,
-    .step-bar.is-done .step-bar-fill {
-      width: 100%;
-    }
-
-    .step-bar.is-done .step-bar-fill {
-      background-color: var(--secondary);
-    }
-
-    .step-counter {
-      font-size: 0.82rem;
+    .flow-step-num {
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
     }
 
-    /* Paneles paso a paso */
-    .wizard-card {
-      background-color: rgba(38, 21, 87, 0.88);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: clamp(22px, 5vw, 34px);
-      box-shadow: var(--shadow-soft);
+    .flow-heart {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(122, 61, 242, 0.7));
     }
 
-    .wizard-step {
+    .flow-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 680px;
+      margin-inline: auto;
+      padding: clamp(22px, 5vw, 40px) var(--pad-x) 28px;
+      gap: 24px;
+    }
+
+    /* Astronauta Rynk protagonista + burbuja luminosa estilo app */
+    .rynk-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .rynk-float-wrap {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 50%, rgba(122, 61, 242, 0.34) 0%, rgba(36, 87, 229, 0.14) 50%, transparent 72%);
+      border-radius: 50%;
+    }
+
+    .rynk-float-wrap img {
+      width: 138px;
+      height: 138px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(9, 9, 14, 0.58));
+      animation: rynkFloat 4.8s ease-in-out infinite;
+    }
+
+    .rynk-pill-speech {
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 18px;
+      background-color: rgba(34, 18, 77, 0.82);
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 0 26px rgba(122, 61, 242, 0.28);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.48;
+      text-align: center;
+    }
+
+    /* Paso activo (una sola pregunta a la vez) */
+    .step-pane {
       display: none;
       flex-direction: column;
-      gap: 18px;
-      animation: stepFade 0.26s ease;
+      gap: 16px;
+      animation: stepIn 0.24s ease;
     }
 
-    .wizard-step.is-active {
+    .step-pane.is-active {
       display: flex;
     }
 
-    @keyframes stepFade {
+    @keyframes stepIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .choice-grid {
+    .step-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(1.38rem, 5vw, 1.78rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--text-main);
+    }
+
+    .step-sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-top: -8px;
+    }
+
+    .app-input {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background-color: rgba(15, 10, 36, 0.72);
+      border: 1.5px solid rgba(122, 61, 242, 0.58);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 1rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .app-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(122, 61, 242, 0.24);
+    }
+
+    .app-textarea {
+      min-height: 148px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .choice-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .choice-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      width: 100%;
-      text-align: left;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background-color: rgba(20, 34, 84, 0.72);
-      border: 1.5px solid var(--border-subtle);
-      color: var(--text-main);
-      touch-action: manipulation;
-      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .choice-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      background-color: rgba(49, 27, 110, 0.95);
-    }
-
-    .choice-btn.is-selected {
-      border-color: var(--primary);
-      background-color: rgba(122, 61, 242, 0.24);
-    }
-
-    .choice-title {
-      font-family: var(--font-heading);
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .choice-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .wizard-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.94rem;
-      border: 1px solid var(--border-subtle);
-      background-color: rgba(216, 223, 236, 0.06);
-      touch-action: manipulation;
-    }
-
-    .btn-ghost:hover {
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
-
-    .char-hint {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      text-align: right;
-      margin-top: 6px;
-    }
-
-    .summary-box {
-      background-color: rgba(15, 10, 36, 0.72);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
       gap: 10px;
     }
 
-    .summary-pill {
-      display: inline-flex;
-      align-self: flex-start;
-      padding: 4px 10px;
-      border-radius: 999px;
+    .choice-pill {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background-color: rgba(20, 34, 84, 0.64);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      touch-action: manipulation;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .choice-pill:hover {
+      border-color: var(--primary);
+      background-color: rgba(49, 27, 110, 0.85);
+      transform: translateY(-1px);
+    }
+
+    .choice-pill.is-selected {
+      border-color: var(--primary);
       background-color: rgba(122, 61, 242, 0.28);
-      border: 1px solid var(--border-accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-main);
+      box-shadow: 0 0 18px rgba(122, 61, 242, 0.28);
     }
 
-    .summary-msg {
-      font-size: 0.97rem;
-      color: var(--text-main);
-      white-space: pre-wrap;
-      word-break: break-word;
+    .choice-pill strong {
+      font-family: var(--font-heading);
+      font-size: 1rem;
     }
 
-    .summary-meta {
-      font-size: 0.85rem;
+    .choice-pill span {
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
-    .success-box {
+    .flow-bottom {
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-app-next {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 16px;
+      background-color: var(--primary);
+      color: var(--text-main);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(122, 61, 242, 0.42);
+      touch-action: manipulation;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-app-next:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(122, 61, 242, 0.54);
+    }
+
+    .btn-app-next:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-skip {
+      align-self: center;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+
+    .btn-skip:hover {
+      color: var(--text-main);
+      background-color: rgba(216, 223, 236, 0.08);
+    }
+
+    .char-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: -8px;
+    }
+
+    .done-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .mini-legal-bar {
       text-align: center;
-      gap: 16px;
-      padding-block: 10px;
+      padding: 16px var(--pad-x) 24px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+    }
+
+    .mini-legal-bar a {
+      text-decoration: underline;
+      text-decoration-color: var(--primary);
+      text-underline-offset: 4px;
     }
 
     @media (min-width: 680px) {
-      .rynk-companion {
-        flex-direction: row;
-        text-align: left;
-      }
-
-      .choice-grid {
+      .choice-list {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .rynk-buddy-stage img,
-      .wizard-step {
+      .rynk-float-wrap img,
+      .step-pane {
         animation: none;
       }
     }
   </style>
 </head>
 <body>
-  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+  <!-- Barra superior igual que al registrar un recuerdo en la app -->
+  <header class="flow-top">
+    <div class="flow-top-inner">
+      <button type="button" id="flowBack" class="flow-back" aria-label="Volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5m0 0 6 6m-6-6 6-6"/>
+        </svg>
+      </button>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand-link" href="./">
-        <span class="brand-icon-box">
-          <img src="./assets/icono.jpeg" alt="Ícono oficial de Rynk" width="38" height="38">
-        </span>
-        <span class="brand-name">Rynk</span>
-      </a>
-      <nav class="site-nav" aria-label="Navegación principal">
-        <a href="./">Inicio</a>
-        <a href="./googleplay">Descargar</a>
-        <a href="./privacidad.html">Privacidad App</a>
-      </nav>
+      <div class="flow-progress-track" aria-hidden="true">
+        <div id="flowProgressFill" class="flow-progress-fill"></div>
+      </div>
+
+      <span id="flowStepNum" class="flow-step-num">1/5</span>
+
+      <svg class="flow-heart" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M14 24S4 17.8 4 10.2C4 6.7 6.6 4 9.9 4c1.9 0 3.3.9 4.1 2.2.8-1.3 2.2-2.2 4.1-2.2C21.4 4 24 6.7 24 10.2 24 17.8 14 24 14 24Z" fill="none" stroke="#7A3DF2" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
     </div>
   </header>
 
-  <main id="contenido" class="legal-main">
-    <div class="wrap">
-      <div class="ideas-shell">
-        <!-- Compañero Rynk interactivo -->
-        <section class="rynk-companion" aria-live="polite">
-          <div class="rynk-buddy-stage">
-            <img id="rynkAvatar" src="./assets/astronauta/normal.png" alt="Astronauta Rynk acompañándote" width="108" height="108">
-          </div>
-          <div class="rynk-bubble">
-            <span class="rynk-bubble-name">Rynk te acompaña</span>
-            <p id="rynkMessage" class="rynk-bubble-text">¡Hola! Soy Rynk. Vamos paso a paso: ¿qué te gustaría contarle a Diego hoy?</p>
-          </div>
-        </section>
+  <main class="flow-main">
+    <!-- Astronauta Rynk flotando con su globo luminoso -->
+    <section class="rynk-stage" aria-live="polite">
+      <div class="rynk-float-wrap">
+        <img id="rynkPose" src="./assets/astronauta/normal.png" alt="Astronauta Rynk acompañándote" width="138" height="138">
+      </div>
+      <div id="rynkSpeech" class="rynk-pill-speech">
+        ¿Qué traes hoy para Rynk? Elige una opción o sáltatelo si prefieres.
+      </div>
+    </section>
 
-        <!-- Barra de progreso -->
-        <div class="step-progress" aria-label="Progreso del formulario">
-          <div class="step-bar is-active" data-bar="1"><div class="step-bar-fill"></div></div>
-          <div class="step-bar" data-bar="2"><div class="step-bar-fill"></div></div>
-          <div class="step-bar" data-bar="3"><div class="step-bar-fill"></div></div>
-          <div class="step-bar" data-bar="4"><div class="step-bar-fill"></div></div>
-          <span id="stepCounter" class="step-counter">Paso 1 de 4</span>
+    <form id="ideasFlow" novalidate>
+      <!-- PASO 1/5: Tipo de mensaje -->
+      <section class="step-pane is-active" data-step="1">
+        <h1 class="step-heading">¿De qué trata tu mensaje?</h1>
+        <div class="choice-list">
+          <button type="button" class="choice-pill is-selected" data-tipo="Idea para nueva función">
+            <strong>Idea para nueva función</strong>
+            <span>Algo nuevo que te gustaría ver en Rynk.</span>
+          </button>
+          <button type="button" class="choice-pill" data-tipo="Mejora visual o de uso">
+            <strong>Mejora visual o de uso</strong>
+            <span>Un detalle para que se sienta aún mejor.</span>
+          </button>
+          <button type="button" class="choice-pill" data-tipo="Reporte de error en Android">
+            <strong>Reporte de error</strong>
+            <span>Algo falló o se vio raro en tu Android.</span>
+          </button>
+          <button type="button" class="choice-pill" data-tipo="Comentario general">
+            <strong>Comentario general</strong>
+            <span>Una opinión, duda o saludo para Diego.</span>
+          </button>
         </div>
 
-        <!-- Formulario paso a paso -->
-        <form id="ideasWizard" class="wizard-card" novalidate>
-          <!-- PASO 1: Tipo de mensaje -->
-          <div class="wizard-step is-active" data-step="1">
-            <h1 class="t-card">Elige de qué trata tu mensaje</h1>
-            <div class="choice-grid">
-              <button type="button" class="choice-btn" data-choice="Idea para nueva función">
-                <span class="choice-title">Idea para nueva función</span>
-                <span class="choice-desc">Algo nuevo que te gustaría ver en una actualización.</span>
-              </button>
-              <button type="button" class="choice-btn" data-choice="Mejora visual o de uso">
-                <span class="choice-title">Mejora visual o de uso</span>
-                <span class="choice-desc">Un detalle que podríamos pulir para hacerlo más cómodo.</span>
-              </button>
-              <button type="button" class="choice-btn" data-choice="Reporte de error en Android">
-                <span class="choice-title">Reporte de error en Android</span>
-                <span class="choice-desc">Algo falló o no se vio bien en tu celular o tablet.</span>
-              </button>
-              <button type="button" class="choice-btn" data-choice="Comentario general">
-                <span class="choice-title">Comentario general</span>
-                <span class="choice-desc">Una opinión, saludo o duda sobre Rynk.</span>
-              </button>
-            </div>
-          </div>
+        <div class="flow-bottom">
+          <button type="button" class="btn-app-next" data-next="2">→ Siguiente: ¿Cómo te llamas?</button>
+          <button type="button" class="btn-skip" data-skip="2">Omitir este paso</button>
+        </div>
+      </section>
 
-          <!-- PASO 2: Escribe tu historia / idea -->
-          <div class="wizard-step" data-step="2">
-            <div>
-              <label class="field-label" for="ideaMensaje">Tu idea o comentario</label>
-              <textarea id="ideaMensaje" name="mensaje" class="field-input" rows="5" placeholder="Escríbelo con tus palabras..." required maxlength="2000" style="resize: vertical; min-height: 140px;"></textarea>
-              <p id="charHint" class="char-hint">0 / 2000</p>
-            </div>
-            <p id="step2Error" class="form-feedback" aria-live="polite"></p>
-            <div class="wizard-actions">
-              <button type="button" class="btn-ghost" data-prev="1">← Atrás</button>
-              <button type="button" id="toStep3" class="btn btn-primary">Continuar →</button>
-            </div>
-          </div>
+      <!-- PASO 2/5: Nombre o apodo (opcional) -->
+      <section class="step-pane" data-step="2">
+        <h2 class="step-heading">¿Cómo te llamas?</h2>
+        <p class="step-sub">Puedes poner tu nombre, un apodo o dejarlo en blanco.</p>
+        <input id="ideaNombre" name="nombre" type="text" class="app-input" placeholder="Ej. Alex (opcional)" maxlength="80" autocomplete="name">
 
-          <!-- PASO 3: Datos opcionales -->
-          <div class="wizard-step" data-step="3">
-            <h2 class="t-card">¿Quieres agregar algo más? (Todo es opcional)</h2>
-            <div>
-              <label class="field-label" for="ideaNombre">Tu nombre o apodo (opcional)</label>
-              <input id="ideaNombre" name="nombre" type="text" class="field-input" placeholder="Ej. Alex" maxlength="80">
-            </div>
-            <div>
-              <label class="field-label" for="ideaEquipo">Modelo de celular o tablet (opcional)</label>
-              <input id="ideaEquipo" name="equipo" type="text" class="field-input" placeholder="Ej. Samsung Galaxy A55, Pixel 8, Honor Pad..." maxlength="100">
-            </div>
-            <div>
-              <label class="field-label" for="ideaCorreo">Tu correo (opcional, solo si quieres respuesta)</label>
-              <input id="ideaCorreo" name="correo" type="email" class="field-input" placeholder="tu@correo.com" autocomplete="email" maxlength="120">
-            </div>
-            <p id="step3Error" class="form-feedback" aria-live="polite"></p>
-            <div class="wizard-actions">
-              <button type="button" class="btn-ghost" data-prev="2">← Atrás</button>
-              <button type="button" id="toStep4" class="btn btn-primary">Revisar y enviar →</button>
-            </div>
-          </div>
+        <div class="flow-bottom">
+          <button type="button" class="btn-app-next" data-next="3">→ Siguiente: ¿Qué teléfono usas?</button>
+          <button type="button" class="btn-skip" data-skip="3">Omitir</button>
+        </div>
+      </section>
 
-          <!-- PASO 4: Resumen + Aceptación obligatoria del Aviso de Privacidad Web -->
-          <div class="wizard-step" data-step="4">
-            <h2 class="t-card">Revisa tu mensaje antes de despegar</h2>
-            <div class="summary-box">
-              <span id="sumTipo" class="summary-pill">Idea</span>
-              <p id="sumMensaje" class="summary-msg"></p>
-              <p id="sumMeta" class="summary-meta"></p>
-            </div>
+      <!-- PASO 3/5: Equipo Android (opcional) -->
+      <section class="step-pane" data-step="3">
+        <h2 class="step-heading">¿Qué celular o tablet usas?</h2>
+        <p class="step-sub">Nos sirve mucho si estás reportando un detalle de pantalla o rendimiento.</p>
+        <input id="ideaEquipo" name="equipo" type="text" class="app-input" placeholder="Ej. Galaxy A55, Pixel 8, Honor Pad... (opcional)" maxlength="100">
 
-            <label class="consent-row" for="ideaConsent">
-              <input id="ideaConsent" name="consent" type="checkbox" required>
-              <span>Acepto el <a href="./legal/privacidad-web.html" target="_blank" rel="noopener">Aviso de Privacidad de la Web</a> y los <a href="./legal/terminos.html" target="_blank" rel="noopener">Términos de Uso</a> para enviar este mensaje a la hoja de ideas de Rynk. (La <a href="./privacidad.html" target="_blank" rel="noopener">Privacidad de la App de Google Play</a> es independiente).</span>
-            </label>
+        <div class="flow-bottom">
+          <button type="button" class="btn-app-next" data-next="4">→ Siguiente: ¿Quieres respuesta?</button>
+          <button type="button" class="btn-skip" data-skip="4">Omitir</button>
+        </div>
+      </section>
 
-            <p id="ideaFeedback" class="form-feedback" aria-live="polite"></p>
+      <!-- PASO 4/5: Correo opcional -->
+      <section class="step-pane" data-step="4">
+        <h2 class="step-heading">¿Dejas tu correo?</h2>
+        <p class="step-sub">Totalmente opcional. Solo lo usaríamos si hace falta responderte.</p>
+        <input id="ideaCorreo" name="correo" type="email" class="app-input" placeholder="tu@correo.com (opcional)" maxlength="120" autocomplete="email">
+        <p id="correoError" class="form-feedback" aria-live="polite"></p>
 
-            <div class="wizard-actions">
-              <button type="button" class="btn-ghost" data-prev="3">← Atrás</button>
-              <button type="submit" id="ideaSubmit" class="btn btn-primary">Enviar a Rynk</button>
-            </div>
-          </div>
+        <div class="flow-bottom">
+          <button type="button" id="nextFromEmail" class="btn-app-next">→ Siguiente: Escribe tu mensaje</button>
+          <button type="button" class="btn-skip" data-skip="5">Omitir e ir al mensaje</button>
+        </div>
+      </section>
 
-          <!-- PASO 5: Confirmación enviada -->
-          <div class="wizard-step" data-step="5">
-            <div class="success-box">
-              <h2 class="t-section">¡Mensaje recibido!</h2>
-              <p class="t-lead">Tu idea ya quedó guardada en el buzón oficial de Rynk para revisarla en la próxima actualización.</p>
-              <div class="store-actions" style="justify-content:center;">
-                <button type="button" id="sendAnother" class="btn btn-primary">Enviar otra idea</button>
-                <a class="btn-ghost" href="./">Volver a Rynk</a>
-              </div>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
+      <!-- PASO 5/5: Mensaje obligatorio + Aviso de Privacidad Web -->
+      <section class="step-pane" data-step="5">
+        <h2 class="step-heading">Narra tu idea o comentario</h2>
+        <p class="step-sub">Si dejas esto vacío, no se enviará nada a los servidores de ShaMynKet.</p>
+        <textarea id="ideaMensaje" name="mensaje" class="app-input app-textarea" placeholder="Escribe tu idea, sugerencia o qué pasó en la app..." maxlength="2000" required></textarea>
+        <div class="char-row">
+          <span>Obligatorio para enviar</span>
+          <span id="charCount">0 / 2000</span>
+        </div>
+
+        <label class="consent-row" for="ideaConsent">
+          <input id="ideaConsent" name="consent" type="checkbox" required>
+          <span>Acepto el <a href="./legal/privacidad-web.html" target="_blank" rel="noopener">Aviso de Privacidad de la Web</a> y los <a href="./legal/terminos.html" target="_blank" rel="noopener">Términos de Uso</a>. (La <a href="./privacidad.html" target="_blank" rel="noopener">Privacidad de la App de Google Play</a> es independiente).</span>
+        </label>
+
+        <p id="sendFeedback" class="form-feedback" aria-live="polite"></p>
+
+        <div class="flow-bottom">
+          <button type="submit" id="sendBtn" class="btn-app-next">→ Enviar mensaje a Rynk</button>
+        </div>
+      </section>
+
+      <!-- PANTALLA FINAL: Enviado -->
+      <section class="step-pane" data-step="6">
+        <h2 class="step-heading" style="text-align:center;">¡Aterrizó en el buzón!</h2>
+        <p class="step-sub" style="text-align:center;">Gracias por tomarte el tiempo de ayudar a mejorar Rynk. Diego lo leerá para la próxima actualización.</p>
+        <div class="done-actions">
+          <button type="button" id="restartFlow" class="btn-app-next">Enviar otra idea</button>
+          <a class="btn-skip" href="./">Volver a Rynk</a>
+        </div>
+      </section>
+    </form>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <a class="brand-link" href="./">
-          <span class="brand-icon-box">
-            <img src="./assets/icono.jpeg" alt="Ícono de Rynk" width="38" height="38" loading="lazy">
-          </span>
-          <span class="brand-name">Rynk</span>
-        </a>
-        <p class="footer-seal">Un proyecto de <strong>ShaMynKet</strong></p>
-      </div>
-
-      <div class="footer-links">
-        <a href="./privacidad.html">Privacidad de la App (Google Play)</a>
-        <a href="./legal/privacidad-web.html">Privacidad de la Web</a>
-        <a href="./legal/terminos.html">Términos de Uso</a>
-        <a href="./">Volver al inicio</a>
-      </div>
-    </div>
+  <footer class="mini-legal-bar">
+    <span>Un proyecto de ShaMynKet</span>
+    <a href="./privacidad.html">Privacidad de la App (Google Play)</a>
+    <a href="./legal/privacidad-web.html">Privacidad de la Web</a>
+    <a href="./legal/terminos.html">Términos de Uso</a>
   </footer>
 
-  <script src="./config/site-config.js?v=2" defer></script>
+  <script src="./config/site-config.js?v=3" defer></script>
   <script>
     (() => {
       'use strict';
 
-      const wizard = document.getElementById('ideasWizard');
-      const steps = Array.from(document.querySelectorAll('.wizard-step'));
-      const bars = Array.from(document.querySelectorAll('.step-bar'));
-      const counterEl = document.getElementById('stepCounter');
-      const avatarEl = document.getElementById('rynkAvatar');
-      const bubbleEl = document.getElementById('rynkMessage');
+      const form = document.getElementById('ideasFlow');
+      const panes = Array.from(document.querySelectorAll('.step-pane'));
+      const progressFill = document.getElementById('flowProgressFill');
+      const stepNumEl = document.getElementById('flowStepNum');
+      const backBtn = document.getElementById('flowBack');
+      const poseEl = document.getElementById('rynkPose');
+      const speechEl = document.getElementById('rynkSpeech');
 
-      const mensajeEl = document.getElementById('ideaMensaje');
-      const charHintEl = document.getElementById('charHint');
       const nombreEl = document.getElementById('ideaNombre');
       const equipoEl = document.getElementById('ideaEquipo');
       const correoEl = document.getElementById('ideaCorreo');
+      const correoErrorEl = document.getElementById('correoError');
+      const mensajeEl = document.getElementById('ideaMensaje');
+      const charCountEl = document.getElementById('charCount');
       const consentEl = document.getElementById('ideaConsent');
+      const feedbackEl = document.getElementById('sendFeedback');
+      const sendBtn = document.getElementById('sendBtn');
 
-      const step2Error = document.getElementById('step2Error');
-      const step3Error = document.getElementById('step3Error');
-      const feedbackEl = document.getElementById('ideaFeedback');
-      const submitBtn = document.getElementById('ideaSubmit');
-
-      const sumTipo = document.getElementById('sumTipo');
-      const sumMensaje = document.getElementById('sumMensaje');
-      const sumMeta = document.getElementById('sumMeta');
-
+      let currentStep = 1;
       let selectedTipo = 'Idea para nueva función';
 
-      const step2Prompts = {
+      const step5Copy = {
         'Idea para nueva función': {
           pose: './assets/astronauta/celebrando.png',
-          text: '¡Me encantan las ideas nuevas! Cuéntamela como se te ocurra, aquí ninguna idea es demasiado loca.'
+          text: 'Narra tu idea sin pena: las mejores funciones de Rynk nacen justo así.'
         },
         'Mejora visual o de uso': {
           pose: './assets/astronauta/normal.png',
-          text: 'Buen ojo. Dime qué detalle podemos pulir para que usar Rynk se sienta todavía mejor.'
+          text: 'Cuéntame qué detalle pulirías. Si lo dejas vacío, no mando nada a ShaMynKet.'
         },
         'Reporte de error en Android': {
           pose: './assets/astronauta/juzgando.png',
-          text: 'Ups… vamos a atrapar ese error. Cuéntame qué pasó en tu Android para avisarle de volada a Diego.'
+          text: 'Dime exactamente qué pasó en tu Android para atrapar ese error rápido.'
         },
         'Comentario general': {
           pose: './assets/astronauta/normal.png',
-          text: 'Te escucho con toda la calma. Escribe lo que quieras compartir sobre Rynk.'
+          text: 'Escribe tu mensaje con calma: recuerda que si no dices nada, no se envía.'
         }
       };
 
-      function goToStep(n) {
-        steps.forEach((s) => s.classList.toggle('is-active', Number(s.dataset.step) === n));
-        bars.forEach((b) => {
-          const idx = Number(b.dataset.bar);
-          b.classList.toggle('is-done', idx < n);
-          b.classList.toggle('is-active', idx === n);
-        });
+      function showStep(step) {
+        currentStep = step;
+        panes.forEach((p) => p.classList.toggle('is-active', Number(p.dataset.step) === step));
 
-        if (n <= 4) {
-          counterEl.textContent = `Paso ${n} de 4`;
-        } else {
-          counterEl.textContent = 'Enviado';
-        }
+        const capped = Math.min(step, 5);
+        progressFill.style.width = `${(capped / 5) * 100}%`;
+        stepNumEl.textContent = step <= 5 ? `${step}/5` : '5/5';
 
-        if (n === 1) {
-          avatarEl.src = './assets/astronauta/normal.png';
-          bubbleEl.textContent = '¡Hola! Soy Rynk. Vamos paso a paso: ¿qué te gustaría contarle a Diego hoy?';
-        } else if (n === 2) {
-          const mood = step2Prompts[selectedTipo] || step2Prompts['Comentario general'];
-          avatarEl.src = mood.pose;
-          bubbleEl.textContent = mood.text;
-          setTimeout(() => mensajeEl.focus(), 60);
-        } else if (n === 3) {
-          avatarEl.src = './assets/astronauta/normal.png';
-          bubbleEl.textContent = 'Si quieres, dime cómo te llamas o qué teléfono usas. Si prefieres ir de incógnito, puedes darle directo a continuar.';
+        if (step === 1) {
+          poseEl.src = './assets/astronauta/normal.png';
+          speechEl.textContent = '¿Qué traes hoy para Rynk? Elige una opción o sáltatelo si prefieres.';
+        } else if (step === 2) {
+          poseEl.src = './assets/astronauta/normal.png';
+          speechEl.textContent = '¿Quién está detrás de esta transmisión? Pon tu nombre o ve de incógnito.';
           setTimeout(() => nombreEl.focus(), 60);
-        } else if (n === 4) {
-          avatarEl.src = './assets/astronauta/celebrando.png';
-          bubbleEl.textContent = '¡Ya casi despega! Revisa tu mensaje, acepta el aviso de privacidad de la web y lo mando directo al buzón de Diego.';
-          sumTipo.textContent = selectedTipo;
-          sumMensaje.textContent = mensajeEl.value.trim();
-          const extras = [];
-          if (nombreEl.value.trim()) extras.push(`Nombre: ${nombreEl.value.trim()}`);
-          if (equipoEl.value.trim()) extras.push(`Equipo: ${equipoEl.value.trim()}`);
-          if (correoEl.value.trim()) extras.push(`Correo: ${correoEl.value.trim()}`);
-          sumMeta.textContent = extras.length ? extras.join(' · ') : 'Envío anónimo (sin datos extra).';
-        } else if (n === 5) {
-          avatarEl.src = './assets/astronauta/celebrando.png';
-          bubbleEl.textContent = '¡Misión cumplida! Tu mensaje ya aterrizó en el buzón de Diego. Gracias por ayudar a mejorar Rynk.';
+        } else if (step === 3) {
+          poseEl.src = './assets/astronauta/normal.png';
+          speechEl.textContent = '¿En qué nave Android usas Rynk? Si no te acuerdas del modelo, omítelo.';
+          setTimeout(() => equipoEl.focus(), 60);
+        } else if (step === 4) {
+          poseEl.src = './assets/astronauta/normal.png';
+          speechEl.textContent = '¿Quieres que Diego pueda responderte? Si prefieres, salta directo al mensaje.';
+          setTimeout(() => correoEl.focus(), 60);
+        } else if (step === 5) {
+          const mood = step5Copy[selectedTipo] || step5Copy['Comentario general'];
+          poseEl.src = mood.pose;
+          speechEl.textContent = mood.text;
+          setTimeout(() => mensajeEl.focus(), 60);
+        } else if (step === 6) {
+          poseEl.src = './assets/astronauta/celebrando.png';
+          speechEl.textContent = '¡Misión cumplida! Tu mensaje ya aterrizó en el buzón de Diego.';
         }
       }
 
-      document.querySelectorAll('.choice-btn').forEach((btn) => {
+      // Flecha atrás arriba a la izquierda (igual que en la app)
+      backBtn.addEventListener('click', () => {
+        if (currentStep <= 1 || currentStep === 6) {
+          window.location.href = './';
+        } else {
+          showStep(currentStep - 1);
+        }
+      });
+
+      // Selección de tipo en Paso 1
+      document.querySelectorAll('.choice-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
-          selectedTipo = btn.dataset.choice || 'Comentario general';
-          document.querySelectorAll('.choice-btn').forEach((b) => b.classList.toggle('is-selected', b === btn));
-          goToStep(2);
+          selectedTipo = btn.dataset.tipo || 'Comentario general';
+          document.querySelectorAll('.choice-pill').forEach((b) => b.classList.toggle('is-selected', b === btn));
+          showStep(2);
         });
       });
 
-      mensajeEl.addEventListener('input', () => {
-        charHintEl.textContent = `${mensajeEl.value.length} / 2000`;
-        if (mensajeEl.value.trim().length >= 20 && selectedTipo === 'Idea para nueva función') {
-          bubbleEl.textContent = 'Eso suena súper interesante… sigue contándome, te leo.';
-        }
+      // Botones Siguiente y Omitir
+      document.querySelectorAll('[data-next]').forEach((btn) => {
+        btn.addEventListener('click', () => showStep(Number(btn.dataset.next)));
       });
 
-      document.getElementById('toStep3').addEventListener('click', () => {
-        step2Error.className = 'form-feedback';
-        step2Error.textContent = '';
-        if (!mensajeEl.value.trim()) {
-          step2Error.className = 'form-feedback is-error';
-          step2Error.textContent = 'Escribe al menos unas palabras para que Rynk pueda llevar tu mensaje.';
-          mensajeEl.focus();
-          return;
-        }
-        goToStep(3);
+      document.querySelectorAll('[data-skip]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.skip);
+          if (currentStep === 2) nombreEl.value = '';
+          if (currentStep === 3) equipoEl.value = '';
+          if (currentStep === 4) {
+            correoEl.value = '';
+            correoErrorEl.className = 'form-feedback';
+            correoErrorEl.textContent = '';
+          }
+          showStep(target);
+        });
       });
 
-      document.getElementById('toStep4').addEventListener('click', () => {
-        step3Error.className = 'form-feedback';
-        step3Error.textContent = '';
-        const correo = correoEl.value.trim();
-        if (correo && !correoEl.checkValidity()) {
-          step3Error.className = 'form-feedback is-error';
-          step3Error.textContent = 'Ese correo no parece válido. Corrígelo o déjalo en blanco.';
+      // Validar correo opcional en Paso 4
+      document.getElementById('nextFromEmail').addEventListener('click', () => {
+        correoErrorEl.className = 'form-feedback';
+        correoErrorEl.textContent = '';
+        const val = correoEl.value.trim();
+        if (val && !correoEl.checkValidity()) {
+          correoErrorEl.className = 'form-feedback is-error';
+          correoErrorEl.textContent = 'Ese correo no parece válido. Corrígelo o toca «Omitir».';
           correoEl.focus();
           return;
         }
-        goToStep(4);
+        showStep(5);
       });
 
-      document.querySelectorAll('[data-prev]').forEach((btn) => {
-        btn.addEventListener('click', () => goToStep(Number(btn.dataset.prev)));
+      // Reacción viva de Rynk al escribir
+      mensajeEl.addEventListener('input', () => {
+        const len = mensajeEl.value.length;
+        charCountEl.textContent = `${len} / 2000`;
+        if (mensajeEl.value.trim().length >= 25) {
+          poseEl.src = './assets/astronauta/celebrando.png';
+          speechEl.textContent = '¡Me gusta cómo va eso! Cuando termines, marca la casilla y lo enviamos.';
+        }
       });
 
-      document.getElementById('sendAnother').addEventListener('click', () => {
-        wizard.reset();
-        charHintEl.textContent = '0 / 2000';
-        feedbackEl.className = 'form-feedback';
-        feedbackEl.textContent = '';
-        goToStep(1);
-      });
-
-      wizard.addEventListener('submit', async (e) => {
+      // Envío final: NUNCA envía nada a los servidores si el mensaje está vacío
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         feedbackEl.className = 'form-feedback';
         feedbackEl.textContent = '';
 
+        const mensaje = mensajeEl.value.trim();
+        if (!mensaje) {
+          poseEl.src = './assets/astronauta/juzgando.png';
+          speechEl.textContent = 'Ey, no escribiste nada todavía. Sin mensaje no se manda nada a los servidores de ShaMynKet.';
+          feedbackEl.className = 'form-feedback is-error';
+          feedbackEl.textContent = 'Escribe tu idea o comentario antes de enviar.';
+          mensajeEl.focus();
+          return;
+        }
+
         if (!consentEl.checked) {
           feedbackEl.className = 'form-feedback is-error';
-          feedbackEl.textContent = 'Marca la casilla del Aviso de Privacidad de la Web y Términos de Uso para poder enviarlo.';
+          feedbackEl.textContent = 'Acepta el Aviso de Privacidad de la Web y los Términos de Uso para continuar.';
           consentEl.focus();
           return;
         }
@@ -602,14 +640,14 @@
         const endpoint = cfg.ideasEndpoint;
         if (!endpoint) {
           feedbackEl.className = 'form-feedback is-error';
-          feedbackEl.textContent = 'Falta configurar el enlace de Google Sheets en site-config.js.';
+          feedbackEl.textContent = 'Falta configurar ideasEndpoint en site-config.js.';
           return;
         }
 
-        const orig = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando a órbita…';
-        bubbleEl.textContent = 'Transmitiendo tu mensaje al buzón de Diego…';
+        const orig = sendBtn.textContent;
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Transmitiendo a ShaMynKet…';
+        speechEl.textContent = 'Enviando tu mensaje a la bitácora de Diego…';
 
         try {
           const payload = new URLSearchParams({
@@ -617,7 +655,7 @@
             nombre: nombreEl.value.trim(),
             equipo: equipoEl.value.trim(),
             correo: correoEl.value.trim(),
-            mensaje: mensajeEl.value.trim(),
+            mensaje,
             origen: 'rynk.shaminket.com/ideas',
             consent: 'true'
           });
@@ -632,15 +670,24 @@
           if (typeof window.gtag === 'function') {
             window.gtag('event', 'enviar_idea_rynk', { tipo: selectedTipo });
           }
-          goToStep(5);
+          showStep(6);
         } catch {
+          poseEl.src = './assets/astronauta/panico.png';
+          speechEl.textContent = 'Falló la señal espacial por un segundo. Dale otro intento.';
           feedbackEl.className = 'form-feedback is-error';
-          feedbackEl.textContent = 'Hubo un problema de conexión. Intenta enviarlo de nuevo.';
-          bubbleEl.textContent = 'Ups, falló la señal espacial. Dale otro intento en un segundo.';
+          feedbackEl.textContent = 'No se pudo enviar en este momento. Intenta de nuevo.';
         } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = orig;
+          sendBtn.disabled = false;
+          sendBtn.textContent = orig;
         }
+      });
+
+      document.getElementById('restartFlow').addEventListener('click', () => {
+        form.reset();
+        charCountEl.textContent = '0 / 2000';
+        feedbackEl.className = 'form-feedback';
+        feedbackEl.textContent = '';
+        showStep(1);
       });
     })();
   </script>
