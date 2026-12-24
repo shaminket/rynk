@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/rynk-web.css">
+  <link rel="stylesheet" href="./css/rynk-web.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -91,6 +91,7 @@
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="#funciones">Funciones</a>
         <a href="#quien-esta-detras">Quién está detrás</a>
+        <a href="./ideas.html">Ideas</a>
         <a href="#descargar">Descargar</a>
       </nav>
     </div>
@@ -130,9 +131,10 @@
         </div>
 
         <div class="hero-media">
-          <div class="hero-stage">
-            <img src="./assets/astronauta/normal.png" alt="Astronauta chibi 3D Rynk en traje negro mate, morado profundo y acentos azul rey" width="1024" height="1024" loading="eager" fetchpriority="high" decoding="async">
-          </div>
+          <a href="./ideas.html" id="rynkHeroTrigger" class="hero-stage hero-stage-interactive" aria-label="Tocar al astronauta Rynk para enviar una idea o comentario">
+            <img id="rynkHeroImg" src="./assets/astronauta/normal.png" alt="Astronauta chibi 3D Rynk en traje negro mate, morado profundo y acentos azul rey" width="1024" height="1024" loading="eager" fetchpriority="high" decoding="async">
+            <span id="rynkHeroBubble" class="hero-rynk-bubble">¿Tienes una idea para Rynk? <strong>¡Tócame!</strong></span>
+          </a>
         </div>
       </div>
     </section>
@@ -361,6 +363,6 @@
   </div>
 
   <script src="./config/site-config.js" defer></script>
-  <script src="./js/rynk-web.js" defer></script>
+  <script src="./js/rynk-web.js?v=4" defer></script>
 </body>
 </html>

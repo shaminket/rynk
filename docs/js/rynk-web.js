@@ -173,4 +173,36 @@
       }
     });
   }
+
+  // 5. Astronauta Rynk interactivo en el Hero -> buzón de ideas
+  const rynkTrigger = document.getElementById('rynkHeroTrigger');
+  const rynkImg = document.getElementById('rynkHeroImg');
+  const rynkBubble = document.getElementById('rynkHeroBubble');
+
+  if (rynkTrigger && rynkImg && rynkBubble) {
+    let navigating = false;
+    rynkTrigger.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+      e.preventDefault();
+      if (navigating) return;
+      navigating = true;
+
+      const targetHref = rynkTrigger.getAttribute('href') || './ideas.html';
+      rynkTrigger.classList.add('is-excited');
+      rynkImg.src = './assets/astronauta/celebrando.png';
+      rynkBubble.textContent = '¡Vámonos al buzón de ideas!';
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'tocar_rynk_ideas', { ubicacion: 'hero' });
+      }
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.setTimeout(() => {
+        window.location.href = targetHref;
+      }, prefersReduced ? 0 : 420);
+    });
+  }
 })();
