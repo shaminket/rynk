@@ -33,7 +33,7 @@
   </script>
 
   <link rel="stylesheet" href="./css/rynk-web.css?v=4">
-  <link rel="stylesheet" href="./css/paleta-3d.css?v=1">
+  <link rel="stylesheet" href="./css/paleta-3d.css?v=2">
 
   <script type="importmap">
   {
@@ -58,29 +58,17 @@
           <span class="brand-name">RYNK</span>
         </a>
 
-        <nav class="paleta-header-actions" aria-label="Accesos rápidos de Paleta de Corazón">
-          <button type="button" class="paleta-nav-btn" data-open-code-login>Entrar con código</button>
+        <nav aria-label="Navegación principal">
           <a class="paleta-nav-home" href="./">Volver a Rynk</a>
         </nav>
       </div>
     </header>
 
     <main id="contenido" class="paleta-main">
-      <div class="wrap paleta-grid">
-        <!-- COLUMNA IZQUIERDA: ESCENA 3D 360° (PALETA + ASTRONAUTA RYNK) + HUD -->
+      <div id="paletaGrid" class="wrap paleta-grid is-landing">
+        <!-- ESCENA 3D PROTAGONISTA COMPLETAMENTE LIMPIA -->
         <section class="stage-column" aria-label="Escena 3D interactiva de tu Paleta de Corazón con el astronauta Rynk">
           <div id="stage3dFrame" class="stage-3d-frame">
-            <div class="stage-overlay-top">
-              <span class="stage-badge">
-                <span class="stage-badge-dot" aria-hidden="true"></span>
-                <span>Paleta 3D · 360°</span>
-              </span>
-              <div class="stage-controls-mini">
-                <button type="button" id="stageResetCamera" class="stage-mini-btn" title="Centrar vista 3D">Centrar</button>
-                <button type="button" id="stageInteractionToggle" class="stage-mini-btn" aria-pressed="true" title="Alternar entre girar 3D o desplazar página">3D 360°</button>
-              </div>
-            </div>
-
             <div id="paletaCanvasHost" class="stage-canvas-host" aria-label="Escena 3D interactiva 360 grados con la Paleta de Corazón y el astronauta Rynk"></div>
 
             <!-- Fallback visual 2D solo si el navegador no soporta WebGL -->
@@ -99,7 +87,8 @@
               <img id="rynk-img" src="./assets/paleta/rynk_celebrando.png" alt="" data-astro-img>
             </div>
 
-            <div class="stage-overlay-bottom">
+            <!-- Píldora limpia del dueño: solo visible al ver o personalizar una paleta -->
+            <div id="stageOwnerOverlay" class="stage-owner-overlay" hidden>
               <div class="scene-pill">
                 <p class="scene-pill__text">
                   <span data-stage-title>Tu paleta</span>
@@ -107,30 +96,44 @@
                   <span class="scene-pill__count" data-stage-count>0 mensajes recibidos</span>
                 </p>
               </div>
-              <span id="stageHint" class="stage-hint">Gira 360° para ver frente y espalda · Toca un mensaje 3D</span>
             </div>
           </div>
 
-          <!-- HUD flotante: Cuenta regresiva al 1 de febrero -->
-          <div class="countdown-hud" aria-label="Cuenta regresiva de Paleta de Corazón">
-            <span id="febCountdownLabel" class="countdown-hud__label">Apertura de Paleta de Corazón · 1 de febrero</span>
-            <div class="countdown-hud__grid" role="timer" aria-live="off">
-              <div class="countdown-hud__cell">
-                <span id="febDays" class="countdown-hud__val">00</span>
-                <span class="countdown-hud__unit">Días</span>
+          <!-- Bloque inferior dinámico de pantalla inicial (Abierta vs. Cerrada) -->
+          <div id="landingBottom" class="landing-bottom">
+            <!-- Estado ABIERTA -->
+            <div id="landingOpenBox" class="landing-open-box">
+              <h1 class="landing-title">Paleta de Corazón</h1>
+              <p class="landing-desc">Deja que tus amigos llenen tu paleta con mensajes secretos del 1 al 13 de febrero. Los abres el 14.</p>
+              <div class="landing-actions">
+                <button type="button" id="startCreatePaletteBtn" class="paleta-btn-primary">Crear mi paleta</button>
+                <button type="button" class="paleta-btn-secondary" data-open-code-login>Buscar mi paleta</button>
               </div>
-              <div class="countdown-hud__cell">
-                <span id="febHours" class="countdown-hud__val">00</span>
-                <span class="countdown-hud__unit">Hrs</span>
+            </div>
+
+            <!-- Estado CERRADA (cuando FECHA_APERTURA_PALETA está en el futuro) -->
+            <div id="landingClosedBox" class="landing-closed-box" hidden>
+              <span class="countdown-hud__label">Abre el 1 de febrero</span>
+              <div class="countdown-hud__grid" role="timer" aria-live="off">
+                <div class="countdown-hud__cell">
+                  <span id="febDays" class="countdown-hud__val">00</span>
+                  <span class="countdown-hud__unit">Días</span>
+                </div>
+                <div class="countdown-hud__cell">
+                  <span id="febHours" class="countdown-hud__val">00</span>
+                  <span class="countdown-hud__unit">Hrs</span>
+                </div>
+                <div class="countdown-hud__cell">
+                  <span id="febMins" class="countdown-hud__val">00</span>
+                  <span class="countdown-hud__unit">Min</span>
+                </div>
+                <div class="countdown-hud__cell">
+                  <span id="febSecs" class="countdown-hud__val">00</span>
+                  <span class="countdown-hud__unit">Seg</span>
+                </div>
               </div>
-              <div class="countdown-hud__cell">
-                <span id="febMins" class="countdown-hud__val">00</span>
-                <span class="countdown-hud__unit">Min</span>
-              </div>
-              <div class="countdown-hud__cell">
-                <span id="febSecs" class="countdown-hud__val">00</span>
-                <span class="countdown-hud__unit">Seg</span>
-              </div>
+              <p class="landing-desc">Muy pronto podrás crear tu paleta y recibir mensajes secretos para abrir el 14 de febrero.</p>
+              <button type="button" class="paleta-btn-secondary" data-open-code-login>Buscar mi paleta</button>
             </div>
           </div>
 
@@ -142,7 +145,8 @@
         <section class="config-card" aria-live="polite">
           <!-- VISTA 1: PERSONALIZADOR EN VIVO (SIN ?id=) -->
           <div data-panel="builder">
-            <h1 class="card-title">Deja que tus amigos llenen tu paleta.</h1>
+            <button type="button" id="backToLandingBtn" class="builder-back-btn">← Volver</button>
+            <h2 class="card-title">Deja que tus amigos llenen tu paleta.</h2>
             <p class="card-subtitle">
               Te dejan mensajes secretos del 1 al 13 de febrero. Los abres el 14.
             </p>
@@ -382,6 +386,6 @@
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
   <script type="module" src="./js/paleta.js"></script>
-  <script type="module" src="./js/paleta-scene3d.js?v=1"></script>
+  <script type="module" src="./js/paleta-scene3d.js?v=2"></script>
 </body>
 </html>

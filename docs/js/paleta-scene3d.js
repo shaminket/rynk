@@ -1,6 +1,15 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+// =========================================================================
+// CONTROL DE APERTURA DE LA DINÁMICA DE PALETA
+// =========================================================================
+// MODO PRUEBA HOY (abierta desde hoy 24 de diciembre de 2026 en la mañana):
+const FECHA_APERTURA_PALETA = '2026-12-24T08:00:00-06:00';
+
+// MODO PRODUCCIÓN (descomentar esta línea y comentar la de arriba para cerrar hasta el 1 de febrero):
+// const FECHA_APERTURA_PALETA = '2027-02-01T00:00:00-06:00';
+
 const PALETTE = {
   black: 0x09090e,
   navy: 0x0f1b42,
@@ -68,15 +77,15 @@ function createHeartShape() {
   return s;
 }
 
-function createHeartGeometry(scale = 1, depth = 0.28, bevel = 0.14) {
+function createHeartGeometry(scale = 1, depth = 0.28, bevel = 0.14, highDetail = false) {
   const geo = new THREE.ExtrudeGeometry(createHeartShape(), {
     depth,
     bevelEnabled: true,
-    bevelSegments: 12,
-    curveSegments: 42,
-    steps: 2,
+    bevelSegments: highDetail ? 24 : 12,
+    curveSegments: highDetail ? 72 : 36,
+    steps: highDetail ? 3 : 2,
     bevelSize: bevel,
-    bevelThickness: bevel * 1.1
+    bevelThickness: bevel * 1.12
   });
   geo.center();
   geo.scale(scale, scale, scale);
@@ -90,20 +99,20 @@ function createHeartGeometry(scale = 1, depth = 0.28, bevel = 0.14) {
 function buildDetailedLollipop() {
   const group = new THREE.Group();
 
-  // 1. Cuerpo principal en caramelo cristalino traslúcido (simétrico frente y espalda)
-  const candyGeo = createHeartGeometry(1.48, 0.26, 0.14);
+  // Cuerpo de caramelo con curvatura y bisel ultra lisos (cero facetas cuadradas)
+  const candyGeo = createHeartGeometry(1.48, 0.26, 0.14, true);
   const candyMat = new THREE.MeshPhysicalMaterial({
     color: PALETTE.purple,
     emissive: PALETTE.purpleDeep,
     emissiveIntensity: 0.22,
-    roughness: 0.11,
+    roughness: 0.1,
     metalness: 0.04,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.05,
+    clearcoatRoughness: 0.04,
     transmission: 0.24,
     thickness: 0.9,
     ior: 1.48,
-    envMapIntensity: 1.5
+    envMapIntensity: 1.55
   });
   const candyMesh = new THREE.Mesh(candyGeo, candyMat);
   candyMesh.position.y = 0.62;
@@ -111,55 +120,50 @@ function buildDetailedLollipop() {
   candyMesh.receiveShadow = true;
   group.add(candyMesh);
 
-  // 2. Relieve espiral / veta de caramelo en AMBAS CARAS (frente +Z y reverso -Z)
+  // Relieve espiral en ambas caras (frente +Z y reverso -Z)
   const swirlMat = new THREE.MeshPhysicalMaterial({
     color: PALETTE.blue,
     emissive: PALETTE.blue,
     emissiveIntensity: 0.28,
-    roughness: 0.12,
+    roughness: 0.11,
     metalness: 0.12,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.06
+    clearcoatRoughness: 0.05
   });
 
   function makeSwirlRibbon(zSign) {
     const pts = [];
-    for (let i = 0; i <= 48; i += 1) {
-      const t = i / 48;
+    for (let i = 0; i <= 56; i += 1) {
+      const t = i / 56;
       const angle = t * Math.PI * 3.4;
       const r = 0.06 + t * 0.44;
       const x = Math.cos(angle) * r * 1.05;
       const y = 0.66 + Math.sin(angle) * r * 0.88;
-      const z = zSign * (0.41 - t * 0.045);
+      const z = zSign * (0.415 - t * 0.045);
       pts.push(new THREE.Vector3(x, y, z));
     }
     const curve = new THREE.CatmullRomCurve3(pts);
-    const tubeGeo = new THREE.TubeGeometry(curve, 56, 0.024, 10, false);
-    const mesh = new THREE.Mesh(tubeGeo, swirlMat);
-    return mesh;
+    return new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.024, 12, false), swirlMat);
   }
 
-  const frontSwirl = makeSwirlRibbon(1);
-  const backSwirl = makeSwirlRibbon(-1);
-  group.add(frontSwirl, backSwirl);
+  group.add(makeSwirlRibbon(1), makeSwirlRibbon(-1));
 
-  // 3. Costura lateral biselada de caramelo fundido recorriendo el contorno 360°
-  const heartPts2D = createHeartShape().getPoints(64);
+  // Costura lateral biselada 360°
+  const heartPts2D = createHeartShape().getPoints(80);
   const rimPts3D = heartPts2D.map((p) => new THREE.Vector3(p.x * 1.54, p.y * 1.54 + 0.68, 0));
   const rimCurve = new THREE.CatmullRomCurve3(rimPts3D, true);
-  const rimGeo = new THREE.TubeGeometry(rimCurve, 84, 0.032, 10, true);
+  const rimGeo = new THREE.TubeGeometry(rimCurve, 96, 0.032, 12, true);
   const rimMat = new THREE.MeshPhysicalMaterial({
     color: PALETTE.silver,
     emissive: PALETTE.purple,
     emissiveIntensity: 0.18,
-    roughness: 0.16,
+    roughness: 0.15,
     metalness: 0.35,
     clearcoat: 1.0
   });
-  const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-  group.add(rimMesh);
+  group.add(new THREE.Mesh(rimGeo, rimMat));
 
-  // 4. Collarín / Moño 3D minimalista en la base (360° completo)
+  // Collarín / Moño 3D minimalista en la base (360° completo)
   const collarGroup = new THREE.Group();
   collarGroup.position.set(0, -0.44, 0);
 
@@ -178,18 +182,17 @@ function buildDetailedLollipop() {
     clearcoat: 0.8
   });
 
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.048, 14, 32), collarMat);
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.048, 16, 36), collarMat);
   ring1.rotation.x = Math.PI / 2;
   collarGroup.add(ring1);
 
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.032, 12, 28), bowAccentMat);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.032, 14, 32), bowAccentMat);
   ring2.position.y = -0.06;
   ring2.rotation.x = Math.PI / 2;
   collarGroup.add(ring2);
 
-  // Lazos 3D simétricos del moño (visibles de frente y de espalda)
   [-1, 1].forEach((side) => {
-    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.042, 12, 24), bowAccentMat);
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.042, 14, 28), bowAccentMat);
     loop.position.set(side * 0.19, -0.02, 0);
     loop.scale.set(1.15, 0.72, 0.75);
     loop.rotation.z = side * -0.22;
@@ -200,30 +203,28 @@ function buildDetailedLollipop() {
       new THREE.Vector3(side * 0.16, -0.22, side * 0.04),
       new THREE.Vector3(side * 0.22, -0.38, -side * 0.03)
     ]);
-    const tail = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 16, 0.026, 8, false), collarMat);
-    collarGroup.add(tail);
+    collarGroup.add(new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 18, 0.026, 10, false), collarMat));
   });
 
   group.add(collarGroup);
 
-  // 5. Palito 3D satinado blanco/plata con punta redondeada
+  // Palito 3D satinado
   const stickMat = new THREE.MeshStandardMaterial({
     color: PALETTE.white,
     roughness: 0.28,
     metalness: 0.08
   });
-  const stickShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.056, 1.85, 24), stickMat);
+  const stickShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.056, 1.85, 28), stickMat);
   stickShaft.position.set(0, -1.36, 0);
   stickShaft.castShadow = true;
   group.add(stickShaft);
 
-  const stickTip = new THREE.Mesh(new THREE.SphereGeometry(0.056, 18, 14), stickMat);
+  const stickTip = new THREE.Mesh(new THREE.SphereGeometry(0.056, 20, 16), stickMat);
   stickTip.position.set(0, -2.285, 0);
   group.add(stickTip);
 
-  // Anillo metálico sutil cerca de la unión
   const stickSleeve = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.072, 0.068, 0.12, 20),
+    new THREE.CylinderGeometry(0.072, 0.068, 0.12, 24),
     collarMat
   );
   stickSleeve.position.set(0, -0.52, 0);
@@ -249,21 +250,9 @@ function buildDetailedLollipop() {
 function buildDetailedRynkAstronaut() {
   const root = new THREE.Group();
 
-  const suitBlack = new THREE.MeshStandardMaterial({
-    color: PALETTE.black,
-    roughness: 0.58,
-    metalness: 0.16
-  });
-  const suitPurple = new THREE.MeshStandardMaterial({
-    color: PALETTE.purpleDeep,
-    roughness: 0.42,
-    metalness: 0.24
-  });
-  const suitMidPurple = new THREE.MeshStandardMaterial({
-    color: PALETTE.purpleMid,
-    roughness: 0.38,
-    metalness: 0.28
-  });
+  const suitBlack = new THREE.MeshStandardMaterial({ color: PALETTE.black, roughness: 0.58, metalness: 0.16 });
+  const suitPurple = new THREE.MeshStandardMaterial({ color: PALETTE.purpleDeep, roughness: 0.42, metalness: 0.24 });
+  const suitMidPurple = new THREE.MeshStandardMaterial({ color: PALETTE.purpleMid, roughness: 0.38, metalness: 0.28 });
   const accentBlue = new THREE.MeshStandardMaterial({
     color: PALETTE.blue,
     emissive: PALETTE.blue,
@@ -283,11 +272,7 @@ function buildDetailedRynkAstronaut() {
     emissiveIntensity: 1.4,
     roughness: 0.18
   });
-  const metalSilver = new THREE.MeshStandardMaterial({
-    color: PALETTE.silver,
-    roughness: 0.26,
-    metalness: 0.62
-  });
+  const metalSilver = new THREE.MeshStandardMaterial({ color: PALETTE.silver, roughness: 0.26, metalness: 0.62 });
   const visorMat = new THREE.MeshPhysicalMaterial({
     color: PALETTE.black,
     emissive: PALETTE.purpleDeep,
@@ -300,25 +285,23 @@ function buildDetailedRynkAstronaut() {
   });
   const eyeMat = new THREE.MeshBasicMaterial({ color: PALETTE.white });
 
-  // --- CABEZA / CASCO CHIBI ---
+  // Casco chibi
   const headGroup = new THREE.Group();
   headGroup.position.set(0, 0.72, 0);
   root.add(headGroup);
 
-  const helmetShell = new THREE.Mesh(new THREE.SphereGeometry(0.54, 36, 28), suitBlack);
+  const helmetShell = new THREE.Mesh(new THREE.SphereGeometry(0.54, 40, 32), suitBlack);
   helmetShell.castShadow = true;
   helmetShell.receiveShadow = true;
   headGroup.add(helmetShell);
 
-  // Panel superior y trasero del casco en morado profundo
   const crownCap = new THREE.Mesh(
-    new THREE.SphereGeometry(0.555, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.44),
+    new THREE.SphereGeometry(0.555, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.44),
     suitPurple
   );
   crownCap.rotation.x = -0.32;
   headGroup.add(crownCap);
 
-  // Cresta trasera del casco (detalle 360°)
   const rearFin = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.26), suitMidPurple);
   rearFin.position.set(0, 0.18, -0.44);
   rearFin.rotation.x = 0.28;
@@ -328,60 +311,55 @@ function buildDetailedRynkAstronaut() {
   rearHelmetLight.position.set(0, 0.16, -0.56);
   headGroup.add(rearHelmetLight);
 
-  // Visor panorámico curvo súper reflejante
   const visorDome = new THREE.Mesh(
-    new THREE.SphereGeometry(0.47, 32, 24, -Math.PI * 0.42, Math.PI * 0.84, Math.PI * 0.24, Math.PI * 0.48),
+    new THREE.SphereGeometry(0.47, 36, 28, -Math.PI * 0.42, Math.PI * 0.84, Math.PI * 0.24, Math.PI * 0.48),
     visorMat
   );
   visorDome.rotation.y = Math.PI / 2;
   visorDome.position.set(0, -0.02, 0.14);
   headGroup.add(visorDome);
 
-  // Aro metálico azul vibrante rodeando el visor
-  const visorRing = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.036, 14, 42), accentBlue);
+  const visorRing = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.036, 16, 48), accentBlue);
   visorRing.position.set(0, -0.02, 0.39);
   visorRing.scale.set(1.06, 0.84, 1);
   headGroup.add(visorRing);
 
-  // Ojos chibi luminosos dentro del visor (cambia con la pose)
-  const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 14, 12), eyeMat);
-  const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 14, 12), eyeMat);
+  const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 14), eyeMat);
+  const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 14), eyeMat);
   leftEye.position.set(-0.14, 0.01, 0.545);
   rightEye.position.set(0.14, 0.01, 0.545);
   leftEye.scale.set(1, 1.15, 0.35);
   rightEye.scale.set(1, 1.15, 0.35);
   headGroup.add(leftEye, rightEye);
 
-  // Orejeras y antenas laterales detalladas
   [-1, 1].forEach((side) => {
     const earPod = new THREE.Group();
     earPod.position.set(side * 0.52, -0.02, -0.02);
 
-    const earBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.12, 22), suitPurple);
+    const earBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.12, 24), suitPurple);
     earBase.rotation.z = Math.PI / 2;
     earPod.add(earBase);
 
     const earGlowRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.11, 0.018, 10, 24),
+      new THREE.TorusGeometry(0.11, 0.018, 12, 28),
       side < 0 ? glowPurple : glowBlue
     );
     earGlowRing.position.x = side * 0.065;
     earGlowRing.rotation.y = Math.PI / 2;
     earPod.add(earGlowRing);
 
-    const earCap = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 16), metalSilver);
+    const earCap = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 18), metalSilver);
     earCap.position.x = side * 0.07;
     earCap.rotation.z = Math.PI / 2;
     earPod.add(earCap);
 
-    // Antena lateral con punta luminosa
-    const antennaStem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.02, 0.28, 10), metalSilver);
+    const antennaStem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.02, 0.28, 12), metalSilver);
     antennaStem.position.set(side * 0.04, 0.22, -0.02);
     antennaStem.rotation.z = side * -0.18;
     earPod.add(antennaStem);
 
     const antennaTip = new THREE.Mesh(
-      new THREE.SphereGeometry(0.036, 12, 10),
+      new THREE.SphereGeometry(0.036, 14, 12),
       side < 0 ? glowPurple : glowBlue
     );
     antennaTip.position.set(side * 0.068, 0.36, -0.02);
@@ -390,46 +368,42 @@ function buildDetailedRynkAstronaut() {
     headGroup.add(earPod);
   });
 
-  // Cuello / aro hermético
-  const neckRing = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.045, 12, 28), accentBlue);
+  const neckRing = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.045, 14, 32), accentBlue);
   neckRing.position.set(0, 0.23, 0);
   neckRing.rotation.x = Math.PI / 2;
   root.add(neckRing);
 
-  // --- TORSO ESPACIAL ---
+  // Torso
   const torsoGroup = new THREE.Group();
   torsoGroup.position.set(0, -0.16, 0);
   root.add(torsoGroup);
 
-  const torsoCore = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.3, 14, 24), suitBlack);
+  const torsoCore = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.3, 16, 28), suitBlack);
   torsoCore.castShadow = true;
   torsoCore.receiveShadow = true;
   torsoGroup.add(torsoCore);
 
-  // Hombreras / armadura morada profunda
   [-1, 1].forEach((side) => {
-    const pauldron = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 14), suitPurple);
+    const pauldron = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16), suitPurple);
     pauldron.position.set(side * 0.31, 0.22, 0);
     pauldron.scale.set(1.1, 0.82, 1.05);
     torsoGroup.add(pauldron);
   });
 
-  // Módulo de control frontal en el pecho
+  // Módulo de control frontal
   const chestModule = new THREE.Group();
   chestModule.position.set(0, 0.06, 0.3);
   torsoGroup.add(chestModule);
 
-  const chestBox = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.1), suitPurple);
-  chestModule.add(chestBox);
+  chestModule.add(new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.1), suitPurple));
 
   const chestFrame = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.04), metalSilver);
   chestFrame.position.z = -0.02;
   chestModule.add(chestFrame);
 
-  // Botones/indicadores luminosos en el pecho
-  const led1 = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), glowBlue);
+  const led1 = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 12), glowBlue);
   led1.position.set(-0.08, 0.04, 0.055);
-  const led2 = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), glowPurple);
+  const led2 = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 12), glowPurple);
   led2.position.set(0, 0.04, 0.055);
   const led3 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.032, 0.02), glowBlue);
   led3.position.set(0.075, 0.04, 0.055);
@@ -437,8 +411,8 @@ function buildDetailedRynkAstronaut() {
   chestBar.position.set(0, -0.05, 0.055);
   chestModule.add(led1, led2, led3, chestBar);
 
-  // Cinturón técnico + hebilla plateada + bolsillos laterales
-  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.335, 0.1, 28), suitMidPurple);
+  // Cinturón técnico
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.335, 0.1, 32), suitMidPurple);
   belt.position.set(0, -0.22, 0);
   torsoGroup.add(belt);
 
@@ -452,12 +426,11 @@ function buildDetailedRynkAstronaut() {
     torsoGroup.add(pouch);
   });
 
-  // --- ESPALDA COMPLETA: MOCHILA ESPACIAL (TANQUE DE OXÍGENO 360°) ---
+  // Mochila trasera (Tanque de Oxígeno completo 360°)
   const backpack = new THREE.Group();
   backpack.position.set(0, 0.04, -0.34);
   torsoGroup.add(backpack);
 
-  // Carcasa principal biselada
   const packHousing = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.56, 0.24), suitPurple);
   packHousing.castShadow = true;
   backpack.add(packHousing);
@@ -466,30 +439,24 @@ function buildDetailedRynkAstronaut() {
   packFrame.position.z = 0.05;
   backpack.add(packFrame);
 
-  // Dos cilindros verticales de oxígeno con abrazaderas en #D8DFEC
+  const tankMat = new THREE.MeshStandardMaterial({ color: PALETTE.navy, roughness: 0.3, metalness: 0.48 });
   [-0.14, 0.14].forEach((xOff) => {
-    const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.46, 20), accentBlue);
+    const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.46, 22), tankMat);
     tank.position.set(xOff, 0.02, -0.11);
-    tank.material = new THREE.MeshStandardMaterial({
-      color: PALETTE.navy,
-      roughness: 0.3,
-      metalness: 0.48
-    });
     backpack.add(tank);
 
-    const tankTop = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 12), accentBlue);
+    const tankTop = new THREE.Mesh(new THREE.SphereGeometry(0.095, 18, 14), accentBlue);
     tankTop.position.set(xOff, 0.25, -0.11);
     backpack.add(tankTop);
 
     [-0.1, 0.1].forEach((strapY) => {
-      const strap = new THREE.Mesh(new THREE.TorusGeometry(0.102, 0.014, 8, 22), metalSilver);
+      const strap = new THREE.Mesh(new THREE.TorusGeometry(0.102, 0.014, 10, 24), metalSilver);
       strap.position.set(xOff, strapY, -0.11);
       strap.rotation.x = Math.PI / 2;
       backpack.add(strap);
     });
   });
 
-  // Indicador luminoso de nivel de oxígeno en la espalda
   const o2GaugeBg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.28, 0.05), suitBlack);
   o2GaugeBg.position.set(0, 0.04, -0.16);
   backpack.add(o2GaugeBg);
@@ -500,18 +467,17 @@ function buildDetailedRynkAstronaut() {
   o2Bar2.position.set(0, -0.02, -0.185);
   backpack.add(o2Bar1, o2Bar2);
 
-  // Propulsores traseros detallados
   [-0.14, 0.14].forEach((xOff) => {
-    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.075, 0.12, 16), metalSilver);
+    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.075, 0.12, 18), metalSilver);
     nozzle.position.set(xOff, -0.32, -0.06);
     backpack.add(nozzle);
 
-    const nozzleCore = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 10), glowBlue);
+    const nozzleCore = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 12), glowBlue);
     nozzleCore.position.set(xOff, -0.37, -0.06);
     backpack.add(nozzleCore);
   });
 
-  // Mangueras corrugadas curvas conectando mochila -> torso/pecho (360°)
+  // Mangueras corrugadas curvas
   [-1, 1].forEach((side) => {
     const hoseCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(side * 0.22, 0.16, -0.34),
@@ -519,46 +485,44 @@ function buildDetailedRynkAstronaut() {
       new THREE.Vector3(side * 0.36, -0.04, 0.16),
       new THREE.Vector3(side * 0.15, 0.02, 0.3)
     ]);
-    const hose = new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 28, 0.024, 10, false), suitBlack);
-    torsoGroup.add(hose);
+    torsoGroup.add(new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 30, 0.024, 10, false), suitBlack));
 
-    // Anillos segmentados sobre la manguera
     for (let k = 1; k <= 6; k += 1) {
       const pt = hoseCurve.getPoint(k / 7);
       const tangent = hoseCurve.getTangent(k / 7);
-      const rib = new THREE.Mesh(new THREE.TorusGeometry(0.027, 0.006, 6, 12), metalSilver);
+      const rib = new THREE.Mesh(new THREE.TorusGeometry(0.027, 0.006, 8, 14), metalSilver);
       rib.position.copy(pt);
       rib.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangent);
       torsoGroup.add(rib);
     }
   });
 
-  // --- BRAZOS ARTICULADOS + GUANTES ---
+  // Brazos
   function buildArm(side) {
     const armPivot = new THREE.Group();
     armPivot.position.set(side * 0.36, 0.14, 0);
 
-    const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.22, 10, 16), suitBlack);
+    const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.22, 12, 18), suitBlack);
     upperArm.position.set(side * 0.08, -0.14, 0);
     upperArm.rotation.z = side * 0.32;
     upperArm.castShadow = true;
     armPivot.add(upperArm);
 
-    const elbowPad = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), suitPurple);
+    const elbowPad = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 14), suitPurple);
     elbowPad.position.set(side * 0.14, -0.26, 0);
     armPivot.add(elbowPad);
 
-    const wristCuff = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.022, 10, 20), accentBlue);
+    const wristCuff = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.022, 12, 22), accentBlue);
     wristCuff.position.set(side * 0.18, -0.36, 0.04);
     wristCuff.rotation.x = Math.PI / 2;
     armPivot.add(wristCuff);
 
-    const glove = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), suitPurple);
+    const glove = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 16), suitPurple);
     glove.position.set(side * 0.2, -0.46, 0.06);
     glove.scale.set(0.95, 1.05, 0.9);
     armPivot.add(glove);
 
-    const thumb = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), suitPurple);
+    const thumb = new THREE.Mesh(new THREE.SphereGeometry(0.048, 14, 12), suitPurple);
     thumb.position.set(side * 0.12, -0.45, 0.13);
     armPivot.add(thumb);
 
@@ -569,28 +533,27 @@ function buildDetailedRynkAstronaut() {
   const rightArm = buildArm(1);
   torsoGroup.add(leftArm, rightArm);
 
-  // --- PIERNAS + RODILLERAS + BOTAS CON SUELA DETALLADA ---
+  // Piernas y botas con suela detallada
   function buildLeg(side) {
     const legPivot = new THREE.Group();
     legPivot.position.set(side * 0.16, -0.42, 0);
 
-    const legShaft = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.28, 10, 18), suitBlack);
+    const legShaft = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.28, 12, 20), suitBlack);
     legShaft.position.set(0, -0.18, 0);
     legShaft.castShadow = true;
     legPivot.add(legShaft);
 
-    const kneePad = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), suitPurple);
+    const kneePad = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 14), suitPurple);
     kneePad.position.set(0, -0.18, 0.09);
     kneePad.scale.set(1, 0.88, 0.6);
     legPivot.add(kneePad);
 
-    const ankleRing = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.02, 10, 20), accentBlue);
+    const ankleRing = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.02, 12, 22), accentBlue);
     ankleRing.position.set(0, -0.34, 0);
     ankleRing.rotation.x = Math.PI / 2;
     legPivot.add(ankleRing);
 
-    // Bota espacial con suela moldeada (también detallada por debajo)
-    const bootUpper = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.12, 10, 16), suitPurple);
+    const bootUpper = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.12, 12, 18), suitPurple);
     bootUpper.position.set(0, -0.42, 0.06);
     bootUpper.rotation.x = Math.PI / 2;
     bootUpper.castShadow = true;
@@ -600,7 +563,6 @@ function buildDetailedRynkAstronaut() {
     bootSole.position.set(0, -0.5, 0.06);
     legPivot.add(bootSole);
 
-    // Relieve de suela por debajo (visible al inclinar la cámara)
     [-0.08, 0.06, 0.18].forEach((zRidge) => {
       const tread = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.025, 0.05), suitBlack);
       tread.position.set(0, -0.54, zRidge);
@@ -639,7 +601,6 @@ function buildDetailedRynkAstronaut() {
       leftEye.scale.set(1.15, 0.42, 0.35);
       rightEye.scale.set(1.15, 0.42, 0.35);
     } else {
-      // Asustado
       leftArm.rotation.set(-0.9, 0.3, -1.65 + Math.sin(t * 9) * 0.06);
       rightArm.rotation.set(-0.9, -0.3, 1.65 - Math.sin(t * 9) * 0.06);
       headGroup.rotation.set(-0.12, -0.1 + Math.sin(t * 8) * 0.05, 0);
@@ -679,14 +640,11 @@ function createCharmMesh(styleName, hexColor, isUnlocked) {
       metalness: 0.22,
       clearcoat: 0.7
     });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.07), envMat);
-    group.add(body);
+    group.add(new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.07), envMat));
 
     const trimMat = new THREE.MeshStandardMaterial({ color: PALETTE.silver, roughness: 0.3, metalness: 0.4 });
-    const trim = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.26, 0.04), trimMat);
-    group.add(trim);
+    group.add(new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.26, 0.04), trimMat));
 
-    // Sello por frente y espalda
     const sealMat = new THREE.MeshStandardMaterial({
       color: safeColor,
       emissive: safeColor,
@@ -721,8 +679,7 @@ function createCharmMesh(styleName, hexColor, isUnlocked) {
     edges.scale.copy(oct.scale);
     group.add(edges);
   } else {
-    // Corazones 3D con anillo orbital
-    const heartGeo = createHeartGeometry(0.26, 0.14, 0.07);
+    const heartGeo = createHeartGeometry(0.26, 0.14, 0.07, false);
     const heartMat = new THREE.MeshPhysicalMaterial({
       color: safeColor,
       emissive: safeColor,
@@ -731,11 +688,10 @@ function createCharmMesh(styleName, hexColor, isUnlocked) {
       metalness: 0.12,
       clearcoat: 1.0
     });
-    const heart = new THREE.Mesh(heartGeo, heartMat);
-    group.add(heart);
+    group.add(new THREE.Mesh(heartGeo, heartMat));
 
     const orbit = new THREE.Mesh(
-      new THREE.TorusGeometry(0.26, 0.012, 8, 30),
+      new THREE.TorusGeometry(0.26, 0.012, 10, 32),
       new THREE.MeshBasicMaterial({ color: PALETTE.silver, transparent: true, opacity: 0.7 })
     );
     orbit.rotation.x = Math.PI / 2.4;
@@ -746,16 +702,106 @@ function createCharmMesh(styleName, hexColor, isUnlocked) {
 }
 
 /* ==========================================================================
-   INICIALIZADOR PRINCIPAL + PUENTE AUTOMÁTICO CON docs/js/paleta.js
+   CONTROL DE FLUJO (PORTADA LIMPIA vs. CREAR / VER PALETA) + APERTURA
+   ========================================================================== */
+function initFlowAndCountdown() {
+  const grid = document.getElementById('paletaGrid');
+  const landingBottom = document.getElementById('landingBottom');
+  const landingOpenBox = document.getElementById('landingOpenBox');
+  const landingClosedBox = document.getElementById('landingClosedBox');
+  const ownerOverlay = document.getElementById('stageOwnerOverlay');
+  const startCreateBtn = document.getElementById('startCreatePaletteBtn');
+  const backToLandingBtn = document.getElementById('backToLandingBtn');
+
+  const dEl = document.getElementById('febDays');
+  const hEl = document.getElementById('febHours');
+  const mEl = document.getElementById('febMins');
+  const sEl = document.getElementById('febSecs');
+
+  const openTimestampMs = Date.parse(FECHA_APERTURA_PALETA);
+  let userOpenedBuilder = false;
+
+  function hasPaletteIdInUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return Boolean((params.get('id') || '').trim());
+  }
+
+  function isViewingOtherPanel() {
+    const activePanel = document.querySelector('[data-panel]:not([hidden])');
+    if (!activePanel) return false;
+    return activePanel.getAttribute('data-panel') !== 'builder';
+  }
+
+  function syncViewMode() {
+    if (!grid || !landingBottom) return;
+    const viewingSpecificPalette = hasPaletteIdInUrl() || isViewingOtherPanel();
+    const showLanding = !viewingSpecificPalette && !userOpenedBuilder;
+
+    grid.classList.toggle('is-landing', showLanding);
+    landingBottom.hidden = !showLanding;
+
+    if (ownerOverlay) {
+      ownerOverlay.hidden = showLanding;
+    }
+
+    if (showLanding) {
+      const isOpen = Date.now() >= openTimestampMs;
+      if (landingOpenBox) landingOpenBox.hidden = !isOpen;
+      if (landingClosedBox) landingClosedBox.hidden = isOpen;
+    }
+  }
+
+  function tickCountdown() {
+    const diff = Math.max(0, openTimestampMs - Date.now());
+    if (dEl && hEl && mEl && sEl) {
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      dEl.textContent = String(days).padStart(2, '0');
+      hEl.textContent = String(hours).padStart(2, '0');
+      mEl.textContent = String(mins).padStart(2, '0');
+      sEl.textContent = String(secs).padStart(2, '0');
+    }
+    syncViewMode();
+  }
+
+  if (startCreateBtn) {
+    startCreateBtn.addEventListener('click', () => {
+      userOpenedBuilder = true;
+      syncViewMode();
+      const nameInput = document.getElementById('owner-name');
+      if (nameInput) nameInput.focus();
+    });
+  }
+
+  if (backToLandingBtn) {
+    backToLandingBtn.addEventListener('click', () => {
+      userOpenedBuilder = false;
+      syncViewMode();
+    });
+  }
+
+  // Observa cuando paleta.js cambia de panel (por ejemplo, al crear paleta o entrar con código)
+  const configCard = document.querySelector('.config-card');
+  if (configCard) {
+    new MutationObserver(syncViewMode).observe(configCard, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ['hidden']
+    });
+  }
+
+  tickCountdown();
+  window.setInterval(tickCountdown, 1000);
+}
+
+/* ==========================================================================
+   INICIALIZADOR PRINCIPAL 3D + PUENTE AUTOMÁTICO CON docs/js/paleta.js
    ========================================================================== */
 function initPaleta3D() {
   const container = document.getElementById('paletaCanvasHost');
-  const stageFrame = document.getElementById('stage3dFrame');
   const fallbackEl = document.getElementById('stageFallback');
-  const toggleBtn = document.getElementById('stageInteractionToggle');
-  const resetBtn = document.getElementById('stageResetCamera');
-  const stageHint = document.getElementById('stageHint');
-
   if (!container) return;
 
   const reducedMotion =
@@ -788,8 +834,7 @@ function initPaleta3D() {
   const width = container.clientWidth || 360;
   const height = container.clientHeight || 420;
   const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 60);
-  const defaultCamPos = new THREE.Vector3(0, 0.55, 6.1);
-  camera.position.copy(defaultCamPos);
+  camera.position.set(0, 0.55, 6.1);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -803,9 +848,8 @@ function initPaleta3D() {
   controls.autoRotate = !reducedMotion;
   controls.autoRotateSpeed = 0.85;
 
-  // Iluminación cinematográfica 360° (frente, laterales y espalda)
-  const hemi = new THREE.HemisphereLight(PALETTE.silver, PALETTE.purpleDeep, 0.72);
-  scene.add(hemi);
+  // Iluminación cinematográfica 360°
+  scene.add(new THREE.HemisphereLight(PALETTE.silver, PALETTE.purpleDeep, 0.72));
 
   const keyLight = new THREE.DirectionalLight(PALETTE.white, 1.75);
   keyLight.position.set(2.5, 4.5, 4.5);
@@ -830,7 +874,6 @@ function initPaleta3D() {
   backAccentPurple.position.set(1.8, -0.4, -3.6);
   scene.add(backAccentPurple);
 
-  // Grupo principal (Paleta + Astronauta Rynk)
   const heroGroup = new THREE.Group();
   scene.add(heroGroup);
 
@@ -845,14 +888,14 @@ function initPaleta3D() {
   rynk.root.scale.setScalar(0.92);
   heroGroup.add(rynk.root);
 
-  // Plataforma orbital espacial sutil debajo de ambos protagonistas
+  // Anillos orbitales sutiles debajo de la escena
   const baseDisc = new THREE.Mesh(
-    new THREE.RingGeometry(1.55, 1.64, 64),
+    new THREE.RingGeometry(1.55, 1.64, 72),
     new THREE.MeshBasicMaterial({
       color: PALETTE.purple,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.36
+      opacity: 0.34
     })
   );
   baseDisc.rotation.x = Math.PI / 2;
@@ -860,12 +903,12 @@ function initPaleta3D() {
   heroGroup.add(baseDisc);
 
   const innerRing = new THREE.Mesh(
-    new THREE.RingGeometry(1.12, 1.16, 64),
+    new THREE.RingGeometry(1.12, 1.16, 72),
     new THREE.MeshBasicMaterial({
       color: PALETTE.blue,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.34
+      opacity: 0.32
     })
   );
   innerRing.rotation.x = Math.PI / 2;
@@ -896,7 +939,7 @@ function initPaleta3D() {
   );
   scene.add(starPoints);
 
-  // Charms 3D interactivos en 360° alrededor de la paleta
+  // Charms 3D interactivos en 360°
   const charmsGroup = new THREE.Group();
   heroGroup.add(charmsGroup);
   let charmEntries = [];
@@ -946,7 +989,7 @@ function initPaleta3D() {
     }
   }
 
-  // Raycaster para tocar cualquier charm 3D en 360°
+  // Raycaster táctil y de mouse
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let pointerStart = null;
@@ -975,14 +1018,12 @@ function initPaleta3D() {
       const entry = charmEntries[idx];
       if (entry) {
         entry.group.scale.setScalar(1.32);
-        if (entry.button) {
-          entry.button.click();
-        }
+        if (entry.button) entry.button.click();
       }
     }
   });
 
-  // Sincronización en vivo con docs/js/paleta.js (sin modificar paleta.js)
+  // Sincronización en vivo con docs/js/paleta.js
   const legacyPaletaImg = document.querySelector('[data-lollipop-img]');
   const legacyRynkImg = document.querySelector('[data-astro-img]');
   const legacyOrbitPreview = document.querySelector('[data-orbit-preview]');
@@ -1059,32 +1100,6 @@ function initPaleta3D() {
     });
   }
 
-  // Botón táctil anti-bloqueo de scroll en móvil + botón centrar vista
-  if (toggleBtn && stageFrame) {
-    let interactive3d = true;
-    toggleBtn.addEventListener('click', () => {
-      interactive3d = !interactive3d;
-      toggleBtn.setAttribute('aria-pressed', String(interactive3d));
-      toggleBtn.textContent = interactive3d ? '3D 360°' : 'Desplazar';
-      stageFrame.classList.toggle('is-scroll-mode', !interactive3d);
-      controls.enabled = interactive3d;
-      if (stageHint) {
-        stageHint.textContent = interactive3d
-          ? 'Gira 360° para ver frente y espalda · Toca un mensaje 3D'
-          : 'Desplazamiento libre · Toca «Desplazar» para girar el 3D';
-      }
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      camera.position.copy(defaultCamPos);
-      controls.target.set(0, -0.05, 0);
-      controls.update();
-    });
-  }
-
-  // Loop de animación 60fps con pausa en segundo plano y soporte reduced-motion
   const clock = new THREE.Clock();
   let rafId = null;
   let paused = false;
@@ -1159,54 +1174,5 @@ function initPaleta3D() {
   start();
 }
 
-// Cuenta regresiva visual hacia el 1 de febrero (o 14 de febrero durante ventana activa)
-function initFebCountdown() {
-  const labelEl = document.getElementById('febCountdownLabel');
-  const dEl = document.getElementById('febDays');
-  const hEl = document.getElementById('febHours');
-  const mEl = document.getElementById('febMins');
-  const sEl = document.getElementById('febSecs');
-  if (!dEl || !hEl || !mEl || !sEl) return;
-
-  function getTarget() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const feb1 = new Date(year, 1, 1, 0, 0, 0);
-    const feb14 = new Date(year, 1, 14, 0, 0, 0);
-    const feb16 = new Date(year, 1, 16, 0, 0, 0);
-
-    if (now < feb1) {
-      return { date: feb1, label: 'Apertura de Paleta de Corazón · 1 de febrero' };
-    }
-    if (now < feb14) {
-      return { date: feb14, label: 'Desbloqueo de mensajes · 14 de febrero' };
-    }
-    if (now < feb16) {
-      return { date: feb16, label: '¡Mensajes desbloqueados! Cierre el 15 de febrero' };
-    }
-    return {
-      date: new Date(year + 1, 1, 1, 0, 0, 0),
-      label: 'Próxima apertura de Paleta de Corazón · 1 de febrero'
-    };
-  }
-
-  function tick() {
-    const { date, label } = getTarget();
-    if (labelEl) labelEl.textContent = label;
-    const diff = Math.max(0, date.getTime() - Date.now());
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const mins = Math.floor((diff % 3600000) / 60000);
-    const secs = Math.floor((diff % 60000) / 1000);
-    dEl.textContent = String(days).padStart(2, '0');
-    hEl.textContent = String(hours).padStart(2, '0');
-    mEl.textContent = String(mins).padStart(2, '0');
-    sEl.textContent = String(secs).padStart(2, '0');
-  }
-
-  tick();
-  window.setInterval(tick, 1000);
-}
-
+initFlowAndCountdown();
 initPaleta3D();
-initFebCountdown();
