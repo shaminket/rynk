@@ -4,11 +4,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 // =========================================================================
 // CONTROL DE APERTURA DE LA DINÁMICA DE PALETA
 // =========================================================================
-// MODO PRUEBA HOY (abierta desde hoy 24 de diciembre de 2026 en la mañana):
-const FECHA_APERTURA_PALETA = '2026-12-24T08:00:00-06:00';
+// MODO PRUEBA (descomentar esta línea y comentar la de abajo para probar abierta):
+// const FECHA_APERTURA_PALETA = '2026-12-24T08:00:00-06:00';
 
-// MODO PRODUCCIÓN (descomentar esta línea y comentar la de arriba para cerrar hasta el 1 de febrero):
-// const FECHA_APERTURA_PALETA = '2027-02-01T00:00:00-06:00';
+// MODO PRODUCCIÓN (cerrada con contador hasta el 1 de febrero):
+const FECHA_APERTURA_PALETA = '2027-02-01T00:00:00-06:00';
 
 const PALETTE = {
   black: 0x09090e,
