@@ -738,6 +738,8 @@ function initFlowAndCountdown() {
     const showLanding = !viewingSpecificPalette && !userOpenedBuilder;
 
     grid.classList.toggle('is-landing', showLanding);
+    document.documentElement.classList.toggle('is-viewport-locked', showLanding);
+    document.body.classList.toggle('is-viewport-locked', showLanding);
     landingBottom.hidden = !showLanding;
 
     if (ownerOverlay) {
@@ -834,17 +836,22 @@ function initPaleta3D() {
   const width = container.clientWidth || 360;
   const height = container.clientHeight || 420;
   const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 60);
-  camera.position.set(0, 0.55, 6.1);
+  const getIdealZ = (w, h) => (w / Math.max(h, 1) < 0.85 ? 8.2 : 7.1);
+  camera.position.set(0, 0.35, getIdealZ(width, height));
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
   controls.enablePan = false;
-  controls.minDistance = 3.8;
-  controls.maxDistance = 8.4;
+  controls.minDistance = 4.6;
+  controls.maxDistance = 9.6;
   controls.minPolarAngle = Math.PI * 0.22;
   controls.maxPolarAngle = Math.PI * 0.72;
-  controls.target.set(0, -0.05, 0);
+  controls.target.set(0, -0.12, 0);
+  let userInteracted = false;
+  controls.addEventListener('start', () => {
+    userInteracted = true;
+  });
   controls.autoRotate = !reducedMotion;
   controls.autoRotateSpeed = 0.85;
 
@@ -875,6 +882,7 @@ function initPaleta3D() {
   scene.add(backAccentPurple);
 
   const heroGroup = new THREE.Group();
+  heroGroup.position.y = -0.18;
   scene.add(heroGroup);
 
   const lollipop = buildDetailedLollipop();
@@ -1164,6 +1172,9 @@ function initPaleta3D() {
     const h = container.clientHeight;
     if (!w || !h) return;
     camera.aspect = w / h;
+    if (!userInteracted) {
+      camera.position.set(0, 0.35, getIdealZ(w, h));
+    }
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h);

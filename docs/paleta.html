@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" class="is-viewport-locked">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,7 +33,7 @@
   </script>
 
   <link rel="stylesheet" href="./css/rynk-web.css?v=4">
-  <link rel="stylesheet" href="./css/paleta-3d.css?v=2">
+  <link rel="stylesheet" href="./css/paleta-3d.css?v=3">
 
   <script type="importmap">
   {
@@ -44,7 +44,7 @@
   }
   </script>
 </head>
-<body>
+<body class="is-viewport-locked">
   <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
 
   <div class="paleta-page">
@@ -295,24 +295,14 @@
       </div>
     </main>
 
-    <!-- Pie de página unificado del ecosistema -->
-    <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <div class="footer-brand">
-          <a class="brand-link" href="./">
-            <span class="brand-icon-box">
-              <img src="./assets/icono.jpeg" alt="Ícono de Rynk" width="38" height="38" loading="lazy">
-            </span>
-            <span class="brand-name">Rynk</span>
-          </a>
-          <p class="footer-seal">Un proyecto de <a href="https://shaminket.com" rel="noopener">ShaMynKet</a> · Mensajes temporales hasta el 15 de febrero.</p>
-        </div>
-
-        <div class="footer-links">
-          <a href="./">Inicio</a>
+    <!-- Pie de página compacto en 1 línea -->
+    <footer class="paleta-footer-slim">
+      <div class="wrap paleta-footer-slim__inner">
+        <span>Un proyecto de <a href="https://shaminket.com" rel="noopener">ShaMynKet</a></span>
+        <div class="paleta-footer-slim__links">
           <a href="./googleplay">Google Play</a>
-          <a href="./privacidad.html">Privacidad de la App</a>
-          <a href="./legal/privacidad-web.html">Privacidad de la Web</a>
+          <a href="./privacidad.html">Privacidad App</a>
+          <a href="./legal/privacidad-web.html">Privacidad Web</a>
         </div>
       </div>
     </footer>
@@ -386,6 +376,6 @@
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
   <script type="module" src="./js/paleta.js"></script>
-  <script type="module" src="./js/paleta-scene3d.js?v=3"></script>
+  <script type="module" src="./js/paleta-scene3d.js?v=4"></script>
 </body>
 </html>

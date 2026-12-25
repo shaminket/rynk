@@ -1,7 +1,6 @@
 /* ==========================================================================
-   RYNK — Paleta de Corazón 3D (Estilos limpios sobre rynk-web.css)
-   Hereda exactamente el fondo espacial, estrellas, constelaciones y cabecera
-   de docs/index.html (rynk-web.css).
+   RYNK — Paleta de Corazón 3D (Viewport 100dvh sin scroll en portada)
+   Hereda el fondo espacial, estrellas, constelaciones y tipografía de rynk-web.css.
    Paleta oficial estricta @rynk (8 colores sólidos, cero colores prohibidos):
    #09090E | #1F0D40 | #261052 | #7A3DF2 | #0F1B42 | #2457E5 | #D8DFEC | #FFFFFF
    ========================================================================== */
@@ -17,6 +16,13 @@
   --p-white: #FFFFFF;
 }
 
+/* Bloqueo limpio de scroll en pantalla inicial (móvil y escritorio) */
+html.is-viewport-locked,
+body.is-viewport-locked {
+  height: 100dvh;
+  overflow: hidden;
+}
+
 .paleta-page {
   position: relative;
   z-index: 1;
@@ -25,15 +31,34 @@
   flex-direction: column;
 }
 
-/* Cabecera superior compacta (sin botones duplicados) */
+body.is-viewport-locked .paleta-page {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Cabecera ultra compacta para maximizar espacio vertical */
+.paleta-page .site-header {
+  flex-shrink: 0;
+}
+
+.paleta-page .header-inner {
+  min-height: 54px;
+}
+
+.paleta-page .brand-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
 .paleta-nav-home {
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
-  padding: 6px 14px;
+  min-height: 34px;
+  padding: 5px 13px;
   border-radius: 999px;
   font-family: var(--font-heading);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--p-white);
   background-color: var(--p-purple-mid);
@@ -46,56 +71,58 @@
   border-color: var(--p-white);
 }
 
-/* Layout principal: centrado y limpio por defecto (modo portada) */
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL ADAPTADO A 100% DEL VIEWPORT
+   ========================================================================== */
 .paleta-main {
   flex: 1;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  padding-top: clamp(12px, 2.5vw, 24px);
-  padding-bottom: clamp(28px, 5vw, 48px);
+  align-items: stretch;
+  padding-block: 10px;
 }
 
 .paleta-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(18px, 4vw, 32px);
-  align-items: center;
-  justify-items: center;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Modo portada inicial: una sola columna centrada (móvil y escritorio) */
-.paleta-grid.is-landing {
-  max-width: 720px;
-  margin-inline: auto;
-}
-
+/* En modo portada (is-landing), el bloque derecho de configuración queda oculto */
 .paleta-grid.is-landing .config-card {
   display: none;
 }
 
-/* ==========================================================================
-   LIENZO 3D PROTAGONISTA COMPLETAMENTE LIMPIO (CERO BOTONES FLOTANTES)
-   ========================================================================== */
+/* Columna del escenario 3D: absorbe todo el espacio disponible en móvil */
 .stage-column {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .stage-3d-frame {
   position: relative;
   width: 100%;
-  height: clamp(390px, 60svh, 580px);
-  border-radius: 22px;
+  flex: 1;
+  min-height: 230px;
+  border-radius: 20px;
   background:
-    radial-gradient(circle at 50% 44%, rgba(122, 61, 242, 0.2) 0%, rgba(15, 27, 66, 0.24) 50%, transparent 78%);
+    radial-gradient(circle at 50% 48%, rgba(122, 61, 242, 0.18) 0%, rgba(15, 27, 66, 0.2) 52%, transparent 78%);
   overflow: hidden;
 }
 
-.paleta-grid.is-landing .stage-3d-frame {
-  height: clamp(410px, 62svh, 600px);
+/* Cuando se muestra un formulario largo en móvil, damos altura cómoda al 3D */
+body:not(.is-viewport-locked) .stage-3d-frame {
+  flex: none;
+  height: clamp(300px, 44svh, 440px);
 }
 
 .stage-canvas-host {
@@ -122,7 +149,7 @@
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: 12px;
+  bottom: 10px;
   z-index: 6;
   display: flex;
   justify-content: center;
@@ -137,7 +164,7 @@
   pointer-events: auto;
   width: fit-content;
   max-width: 100%;
-  padding: 8px 18px;
+  padding: 7px 16px;
   border-radius: 999px;
   background-color: rgba(31, 13, 64, 0.9);
   border: 1px solid rgba(216, 223, 236, 0.26);
@@ -149,10 +176,10 @@
 
 .scene-pill__text {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--p-white);
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .scene-pill__sep {
@@ -184,8 +211,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 24px;
+  gap: 10px;
+  padding: 18px;
   text-align: center;
 }
 
@@ -200,21 +227,20 @@
 }
 
 .stage-fallback-row img {
-  height: 190px;
+  height: 170px;
   width: auto;
   object-fit: contain;
 }
 
 /* ==========================================================================
-   BLOQUE INFERIOR DINÁMICO (ABIERTA vs. CERRADA)
+   BLOQUE DINÁMICO DE PORTADA (ABIERTA vs. CERRADA) — COMPACTO EN MÓVIL
    ========================================================================== */
 .landing-bottom {
   width: 100%;
-  max-width: 520px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
 }
 
 .landing-bottom[hidden] {
@@ -224,15 +250,15 @@
 .landing-open-box,
 .landing-closed-box {
   width: 100%;
-  background-color: rgba(31, 13, 64, 0.86);
+  background-color: rgba(31, 13, 64, 0.88);
   border: 1px solid rgba(216, 223, 236, 0.18);
   border-radius: 20px;
-  padding: clamp(18px, 4vw, 24px);
+  padding: 14px 16px;
   box-shadow: 0 18px 46px rgba(9, 9, 14, 0.46);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   text-align: center;
 }
 
@@ -244,32 +270,32 @@
 .landing-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 4.8vw, 1.7rem);
+  font-size: clamp(1.25rem, 4.4vw, 1.75rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.025em;
   color: var(--p-white);
 }
 
 .landing-desc {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.86rem;
+  line-height: 1.45;
   color: var(--p-silver);
-  max-width: 42ch;
+  max-width: 38ch;
 }
 
 .landing-actions {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 
 .countdown-hud__label {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--p-silver);
 }
@@ -277,25 +303,25 @@
 .countdown-hud__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
   width: 100%;
-  max-width: 360px;
+  max-width: 340px;
 }
 
 .countdown-hud__cell {
-  background-color: rgba(9, 9, 14, 0.78);
+  background-color: rgba(9, 9, 14, 0.82);
   border: 1px solid rgba(216, 223, 236, 0.14);
-  border-radius: 14px;
-  padding: 10px 4px;
+  border-radius: 12px;
+  padding: 8px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
 }
 
 .countdown-hud__val {
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: clamp(1.15rem, 4.2vw, 1.4rem);
   font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -303,7 +329,7 @@
 }
 
 .countdown-hud__unit {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -316,7 +342,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .charms-grid[hidden] {
@@ -328,12 +354,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 7px 13px;
   border-radius: 999px;
   background-color: rgba(15, 27, 66, 0.88);
   border: 1px solid rgba(216, 223, 236, 0.28);
   color: var(--p-white);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(9, 9, 14, 0.36);
@@ -364,14 +390,14 @@
 }
 
 /* ==========================================================================
-   TARJETA DE PERSONALIZACIÓN / VISITANTE / DUEÑO (ESTILO SHAMYNKET MODERNO)
+   TARJETA DE PERSONALIZACIÓN / VISITANTE / DUEÑO
    ========================================================================== */
 .config-card {
   width: 100%;
   background-color: rgba(38, 16, 82, 0.88);
   border: 1px solid rgba(216, 223, 236, 0.2);
   border-radius: 22px;
-  padding: clamp(20px, 4.5vw, 28px);
+  padding: clamp(18px, 4vw, 26px);
   box-shadow: 0 18px 46px rgba(9, 9, 14, 0.48);
 }
 
@@ -379,7 +405,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   padding: 4px 0;
   font-size: 0.84rem;
   font-weight: 600;
@@ -394,7 +420,7 @@
 .card-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(1.42rem, 4.4vw, 1.72rem);
+  font-size: clamp(1.38rem, 4.2vw, 1.68rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -402,15 +428,15 @@
 }
 
 .card-subtitle {
-  margin-top: 8px;
-  margin-bottom: 18px;
-  font-size: 0.92rem;
-  line-height: 1.55;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--p-silver);
 }
 
 .field-block {
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 }
 
 .field-head {
@@ -418,7 +444,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .field-label {
@@ -442,17 +468,17 @@
   background-color: rgba(9, 9, 14, 0.82);
   border: 1.5px solid rgba(216, 223, 236, 0.28);
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 11px 14px;
   color: var(--p-white);
   caret-color: var(--p-white);
   font-family: var(--font-body);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   outline: none;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .text-area {
-  min-height: 108px;
+  min-height: 100px;
   resize: vertical;
   line-height: 1.5;
 }
@@ -473,13 +499,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
 }
 
 .swatch-btn {
   appearance: none;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1.5px solid rgba(216, 223, 236, 0.55);
   cursor: pointer;
@@ -510,9 +536,9 @@
   color: var(--p-silver);
   border: 1px solid rgba(216, 223, 236, 0.2);
   border-radius: 12px;
-  padding: 8px 14px;
+  padding: 7px 13px;
   font-family: var(--font-body);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
@@ -541,14 +567,14 @@
 .modal-card .btn-secondary,
 .modal-card .btn-blue {
   width: 100%;
-  min-height: 50px;
+  min-height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 16px;
-  padding: 12px 18px;
+  border-radius: 14px;
+  padding: 11px 18px;
   font-family: var(--font-heading);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -601,14 +627,14 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .card-footnote {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   text-align: center;
-  font-size: 0.8rem;
-  line-height: 1.45;
+  font-size: 0.78rem;
+  line-height: 1.4;
   color: var(--p-silver);
 }
 
@@ -617,7 +643,7 @@
   border: 1px solid rgba(216, 223, 236, 0.22);
   border-radius: 14px;
   padding: 14px;
-  margin: 14px 0 16px;
+  margin: 12px 0 14px;
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--p-silver);
@@ -628,41 +654,73 @@
 }
 
 .unlock-panel {
-  margin-top: 16px;
+  margin-top: 14px;
   background-color: var(--p-purple-deep);
   border: 1px solid rgba(122, 61, 242, 0.65);
   border-radius: 16px;
-  padding: 16px;
+  padding: 14px;
 }
 
 .unlock-panel__title {
   margin: 0 0 6px;
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--p-white);
 }
 
 .unlock-panel__countdown {
-  margin: 0 0 12px;
-  font-size: 0.84rem;
+  margin: 0 0 10px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--p-silver);
   font-variant-numeric: tabular-nums;
 }
 
 .panel-astro {
-  width: 108px;
-  height: 108px;
+  width: 96px;
+  height: 96px;
   object-fit: contain;
-  margin: 0 auto 12px;
+  margin: 0 auto 10px;
 }
 
 .centered-title {
   text-align: center;
 }
 
+/* Pie de página ultra compacto en 1 línea para no provocar scroll */
+.paleta-footer-slim {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(216, 223, 236, 0.14);
+  background-color: rgba(17, 11, 39, 0.86);
+  padding: 8px 0;
+}
+
+.paleta-footer-slim__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 0.76rem;
+  color: var(--p-silver);
+}
+
+.paleta-footer-slim a {
+  color: var(--p-white);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(122, 61, 242, 0.75);
+  text-underline-offset: 3px;
+}
+
+.paleta-footer-slim__links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 /* ==========================================================================
-   MODALES MODERNOS (RADIOS SUAVES Y SOMBRAS DIFUSAS)
+   MODALES MODERNOS
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
@@ -688,7 +746,7 @@
   background-color: var(--p-purple-mid);
   border: 1px solid rgba(122, 61, 242, 0.65);
   border-radius: 22px;
-  padding: 26px 24px;
+  padding: 24px 22px;
   box-shadow: 0 24px 64px rgba(9, 9, 14, 0.72);
 }
 
@@ -716,14 +774,14 @@
 .modal-title {
   margin: 0 38px 8px 0;
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-weight: 700;
   color: var(--p-white);
 }
 
 .modal-desc {
-  margin: 0 0 16px;
-  font-size: 0.9rem;
+  margin: 0 0 14px;
+  font-size: 0.88rem;
   line-height: 1.5;
   color: var(--p-silver);
 }
@@ -749,7 +807,7 @@
 
 .code-box__value {
   font-family: var(--font-heading);
-  font-size: 1.85rem;
+  font-size: 1.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--p-white);
@@ -787,7 +845,7 @@
   border: 1px solid rgba(216, 223, 236, 0.25);
   border-radius: 16px;
   padding: 18px 16px;
-  margin: 10px 0 18px;
+  margin: 10px 0 16px;
   text-align: center;
 }
 
@@ -844,24 +902,72 @@
   transform: translate(-50%, 0);
 }
 
-@media (min-width: 560px) {
-  .landing-actions {
-    grid-template-columns: repeat(2, 1fr);
+/* ==========================================================================
+   APROVECHAMIENTO DE ESPACIO EN ESCRITORIO (>= 900px) SIN SCROLL
+   ========================================================================== */
+@media (min-width: 900px) {
+  .paleta-main {
+    padding-block: 16px;
   }
-}
 
-@media (min-width: 920px) {
-  .paleta-grid:not(.is-landing) {
-    grid-template-columns: 1.18fr 0.82fr;
+  /* En escritorio, 3D protagonista a la izquierda y tarjeta limpia a la derecha (0 scroll) */
+  .paleta-grid {
+    display: grid;
+    grid-template-columns: 1.28fr 0.72fr;
+    gap: clamp(24px, 3.5vw, 44px);
     align-items: center;
   }
 
+  .paleta-grid.is-landing {
+    display: grid;
+    grid-template-columns: 1.28fr 0.72fr;
+    align-items: center;
+    height: 100%;
+  }
+
+  .paleta-grid.is-landing .stage-column {
+    display: contents;
+  }
+
+  .paleta-grid.is-landing .stage-3d-frame {
+    height: 100%;
+    max-height: calc(100dvh - 122px);
+    min-height: 440px;
+  }
+
+  .paleta-grid.is-landing .landing-bottom {
+    max-width: 420px;
+    justify-self: center;
+  }
+
+  .landing-open-box,
+  .landing-closed-box {
+    padding: 26px 24px;
+    gap: 16px;
+  }
+
+  .paleta-grid:not(.is-landing) .stage-column {
+    height: 100%;
+    justify-content: center;
+  }
+
   .paleta-grid:not(.is-landing) .stage-3d-frame {
-    height: clamp(470px, 64svh, 600px);
+    height: min(68dvh, 580px);
+    flex: none;
+  }
+
+  .paleta-grid:not(.is-landing) .config-card {
+    max-height: calc(100dvh - 124px);
+    overflow-y: auto;
   }
 }
 
 @media (max-width: 480px) {
+  .paleta-footer-slim__inner {
+    justify-content: center;
+    font-size: 0.72rem;
+  }
+
   .modal-two-col {
     grid-template-columns: 1fr;
   }
