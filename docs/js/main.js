@@ -1,228 +1,332 @@
+import { initRynkScene } from './scene3d.js';
+
 (() => {
   'use strict';
 
-  const PLAY_SHORT_URL = 'https://rynk.shaminket.com/googleplay';
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cfg = window.RYNK_CONFIG || {};
+  const dynamicCfg = cfg.dynamic3d || {};
 
-  // --- Eventos GA4 (descarga_google_play) ---
-  document.querySelectorAll('[data-ga-location]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const ubicacion = el.getAttribute('data-ga-location') || 'desconocida';
+  // 1. Contadores vivos y Modo Aniversario del 20 de mayo (?aniversario=1)
+  function fullYearsSince(isoDate) {
+    if (!isoDate) return 0;
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const now = new Date();
+    let years = now.getFullYear() - y;
+    const before =
+      now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d);
+    if (before) years -= 1;
+    return Math.max(0, years);
+  }
+
+  const dates = cfg.dates || {};
+  const shamynketYears = fullYearsSince(dates.shamynketFounded || '2021-05-20');
+
+  const annBar = document.getElementById('anniversaryBar');
+  if (annBar) {
+    const params = new URLSearchParams(window.location.search);
+    const preview = params.get('aniversario') === '1';
+    const now = new Date();
+    const isMay20 = now.getMonth() === 4 && now.getDate() === 20;
+    if (isMay20 || preview) {
+      annBar.classList.add('is-active');
+      const yearsEl = annBar.querySelector('[data-anniversary-years]');
+      if (yearsEl) yearsEl.textContent = String(shamynketYears);
+    }
+  }
+
+  // 2. Enlaces de descarga desde site-config.js (Google Play + bandera AppGallery)
+  const playUrl = cfg.googlePlayUrl || './googleplay';
+  document.querySelectorAll('[data-play-link]').forEach((link) => {
+    link.setAttribute('href', playUrl);
+    link.addEventListener('click', () => {
+      const ubicacion = link.getAttribute('data-ga-location') || 'web_3d';
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'descarga_google_play', {
-          ubicacion,
-          destination: 'google_play'
+        window.gtag('event', 'descarga_google_play', { ubicacion });
+      }
+    });
+  });
+
+  const appGalleryBtn = document.getElementById('appGalleryDownloadBtn');
+  if (appGalleryBtn && cfg.appGalleryDisponible === true && cfg.appGalleryUrl) {
+    appGalleryBtn.setAttribute('href', cfg.appGalleryUrl);
+    appGalleryBtn.classList.remove('is-hidden');
+  }
+
+  // 3. Estado local en memoria de cápsulas (desacoplado para futuro backend)
+  const capsulesState = Array.isArray(dynamicCfg.mockCapsules)
+    ? dynamicCfg.mockCapsules.map((item) => ({ ...item }))
+    : [];
+
+  const capsuleCountEl = document.getElementById('capsuleCount');
+  function syncCapsuleCount() {
+    if (capsuleCountEl) {
+      capsuleCountEl.textContent = String(capsulesState.length);
+    }
+  }
+  syncCapsuleCount();
+
+  // 4. Cuenta regresiva visual (solo frontend)
+  const unlockTargetMs = Date.parse(dynamicCfg.unlockDateIso || '2026-12-31T23:59:59-06:00');
+  const cdDays = document.getElementById('cdDays');
+  const cdHours = document.getElementById('cdHours');
+  const cdMins = document.getElementById('cdMins');
+  const cdSecs = document.getElementById('cdSecs');
+  const modalCountdownEl = document.getElementById('capsuleModalTimer');
+
+  function formatCountdownParts() {
+    const diff = Math.max(0, unlockTargetMs - Date.now());
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    return {
+      days: String(days).padStart(2, '0'),
+      hours: String(hours).padStart(2, '0'),
+      mins: String(mins).padStart(2, '0'),
+      secs: String(secs).padStart(2, '0')
+    };
+  }
+
+  function updateCountdownUI() {
+    const t = formatCountdownParts();
+    if (cdDays) cdDays.textContent = t.days;
+    if (cdHours) cdHours.textContent = t.hours;
+    if (cdMins) cdMins.textContent = t.mins;
+    if (cdSecs) cdSecs.textContent = t.secs;
+    if (modalCountdownEl && !modalCountdownEl.classList.contains('is-hidden')) {
+      modalCountdownEl.textContent = `${t.days}d : ${t.hours}h : ${t.mins}m : ${t.secs}s`;
+    }
+  }
+
+  updateCountdownUI();
+  window.setInterval(updateCountdownUI, 1000);
+
+  // 5. Utilidades de modales y toast
+  const toastEl = document.getElementById('toastNotice');
+  let toastTimer = null;
+  function showToast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 3200);
+  }
+
+  function openModal(modalEl, focusEl) {
+    if (!modalEl) return;
+    modalEl.classList.add('is-open');
+    modalEl.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (focusEl) focusEl.focus();
+  }
+
+  function closeModal(modalEl, onClose) {
+    if (!modalEl) return;
+    modalEl.classList.remove('is-open');
+    modalEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (typeof onClose === 'function') onClose();
+  }
+
+  // 6. Modal de inspección de cápsula 3D
+  const viewModal = document.getElementById('capsuleViewModal');
+  const viewCloseBtn = document.getElementById('closeCapsuleViewModal');
+  const viewAuthorEl = document.getElementById('capsuleModalAuthor');
+  const viewStatusEl = document.getElementById('capsuleModalStatus');
+  const viewDotEl = document.getElementById('capsuleModalDot');
+  const viewDateEl = document.getElementById('capsuleModalDate');
+  const viewMessageEl = document.getElementById('capsuleModalMessage');
+  const viewLockedNoteEl = document.getElementById('capsuleModalLockedNote');
+
+  let sceneApi = null;
+
+  function openCapsuleDetail(capsule) {
+    if (!viewModal || !capsule) return;
+    const isLocked = Boolean(capsule.locked);
+    if (viewAuthorEl) viewAuthorEl.textContent = capsule.author || 'Viajero espacial';
+    if (viewStatusEl) {
+      viewStatusEl.textContent = isLocked ? 'Cápsula sellada' : 'Desbloqueada (Demo)';
+    }
+    if (viewDotEl) {
+      viewDotEl.style.backgroundColor = capsule.color || '#7A3DF2';
+    }
+    if (viewDateEl) {
+      viewDateEl.textContent = capsule.createdLabel || 'Guardada en demo local';
+    }
+
+    if (isLocked) {
+      if (viewMessageEl) viewMessageEl.classList.add('is-hidden');
+      if (viewLockedNoteEl) viewLockedNoteEl.classList.remove('is-hidden');
+      if (modalCountdownEl) {
+        modalCountdownEl.classList.remove('is-hidden');
+        updateCountdownUI();
+      }
+    } else {
+      if (viewMessageEl) {
+        viewMessageEl.textContent = capsule.message || '';
+        viewMessageEl.classList.remove('is-hidden');
+      }
+      if (viewLockedNoteEl) viewLockedNoteEl.classList.add('is-hidden');
+      if (modalCountdownEl) modalCountdownEl.classList.add('is-hidden');
+    }
+
+    openModal(viewModal, viewCloseBtn);
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'abrir_capsula_3d', { estado: isLocked ? 'sellada' : 'demo' });
+    }
+  }
+
+  if (viewCloseBtn) {
+    viewCloseBtn.addEventListener('click', () => {
+      closeModal(viewModal, () => sceneApi && sceneApi.clearHighlight());
+    });
+  }
+
+  if (viewModal) {
+    viewModal.addEventListener('click', (e) => {
+      if (e.target === viewModal) {
+        closeModal(viewModal, () => sceneApi && sceneApi.clearHighlight());
+      }
+    });
+  }
+
+  // 7. Inicializar escena 3D en Three.js + control táctil anti-bloqueo de scroll
+  const canvasHost = document.getElementById('rynkCanvasHost');
+  const stageCard = document.getElementById('stageCard');
+  const stageFallback = document.getElementById('stageFallback');
+  const stageToggleBtn = document.getElementById('stageInteractionToggle');
+  const stageHint = document.getElementById('stageHint');
+
+  sceneApi = initRynkScene({
+    container: canvasHost,
+    initialCapsules: capsulesState,
+    onSelectCapsule: openCapsuleDetail
+  });
+
+  if (!sceneApi && stageFallback) {
+    stageFallback.classList.add('is-visible');
+    if (stageToggleBtn) stageToggleBtn.classList.add('is-hidden');
+    if (stageHint) stageHint.classList.add('is-hidden');
+  }
+
+  if (stageToggleBtn && stageCard && sceneApi) {
+    let interactive3d = true;
+    stageToggleBtn.addEventListener('click', () => {
+      interactive3d = !interactive3d;
+      stageToggleBtn.setAttribute('aria-pressed', String(interactive3d));
+      stageToggleBtn.textContent = interactive3d ? '3D activo' : 'Modo desplazar';
+      stageCard.classList.toggle('is-scroll-mode', !interactive3d);
+      sceneApi.setInteractive(interactive3d);
+      if (stageHint) {
+        stageHint.textContent = interactive3d
+          ? 'Arrastra para girar · Toca un corazón 3D'
+          : 'Desplazamiento libre · Toca «Modo desplazar» para girar el 3D';
+      }
+    });
+  }
+
+  // 8. Modal frontend de demostración: «Dejar un recuerdo»
+  const createModal = document.getElementById('createCapsuleModal');
+  const openCreateBtn = document.getElementById('openCreateCapsuleBtn');
+  const closeCreateBtn = document.getElementById('closeCreateCapsuleModal');
+  const createForm = document.getElementById('createCapsuleForm');
+  const authorInput = document.getElementById('capsuleAuthorInput');
+  const messageInput = document.getElementById('capsuleMessageInput');
+  const lockedCheckbox = document.getElementById('capsuleLockedInput');
+  const colorButtons = document.querySelectorAll('[data-capsule-color]');
+  const createFeedback = document.getElementById('createCapsuleFeedback');
+
+  let selectedColor = '#7A3DF2';
+
+  colorButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedColor = btn.getAttribute('data-capsule-color') || '#7A3DF2';
+      colorButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-selected', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+
+  if (openCreateBtn) {
+    openCreateBtn.addEventListener('click', () => {
+      if (createFeedback) createFeedback.classList.add('is-hidden');
+      openModal(createModal, authorInput);
+    });
+  }
+
+  if (closeCreateBtn) {
+    closeCreateBtn.addEventListener('click', () => closeModal(createModal));
+  }
+
+  if (createModal) {
+    createModal.addEventListener('click', (e) => {
+      if (e.target === createModal) closeModal(createModal);
+    });
+  }
+
+  if (createForm && authorInput && messageInput && lockedCheckbox) {
+    createForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const author = authorInput.value.trim() || 'Anónimo';
+      const message = messageInput.value.trim();
+
+      if (!message) {
+        if (createFeedback) {
+          createFeedback.textContent = 'Escribe un mensaje breve antes de lanzar tu cápsula.';
+          createFeedback.classList.remove('is-hidden');
+        }
+        messageInput.focus();
+        return;
+      }
+
+      const newCapsule = {
+        id: `demo-${Date.now()}`,
+        author,
+        message,
+        color: selectedColor,
+        locked: lockedCheckbox.checked,
+        createdLabel: 'Agregada ahora (demo local)'
+      };
+
+      capsulesState.push(newCapsule);
+      syncCapsuleCount();
+
+      if (sceneApi) {
+        sceneApi.addCapsule(newCapsule);
+      }
+
+      createForm.reset();
+      selectedColor = '#7A3DF2';
+      colorButtons.forEach((b) => {
+        const isDefault = b.getAttribute('data-capsule-color') === '#7A3DF2';
+        b.classList.toggle('is-selected', isDefault);
+        b.setAttribute('aria-pressed', String(isDefault));
+      });
+
+      closeModal(createModal);
+      showToast('¡Tu corazón 3D ya orbita en la escena! (Vista demo local)');
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'crear_capsula_demo_3d', {
+          color: newCapsule.color,
+          sellada: newCapsule.locked
         });
       }
     });
+  }
+
+  // Cerrar cualquier modal con Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (viewModal && viewModal.classList.contains('is-open')) {
+      closeModal(viewModal, () => sceneApi && sceneApi.clearHighlight());
+    } else if (createModal && createModal.classList.contains('is-open')) {
+      closeModal(createModal);
+    }
   });
-
-  // --- Copiar enlace corto rynk.shaminket.com/googleplay ---
-  const copyBtn = document.getElementById('copyShortLink');
-  if (copyBtn) {
-    const defaultLabel = copyBtn.textContent.trim();
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(PLAY_SHORT_URL);
-        copyBtn.textContent = 'Enlace copiado';
-      } catch {
-        const temp = document.createElement('input');
-        temp.value = PLAY_SHORT_URL;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        copyBtn.textContent = 'Enlace copiado';
-      }
-      setTimeout(() => {
-        copyBtn.textContent = defaultLabel;
-      }, 2200);
-    });
-  }
-
-  // --- Memoria persistente en localStorage para el cierre ---
-  const greetingEl = document.getElementById('closingGreeting');
-  if (greetingEl) {
-    try {
-      const key = 'rynk_web_visits';
-      const visits = parseInt(localStorage.getItem(key) || '0', 10) + 1;
-      localStorage.setItem(key, String(visits));
-      if (visits === 2) {
-        greetingEl.textContent = 'Qué bueno verte por segunda vez por acá.';
-      } else if (visits >= 3) {
-        greetingEl.textContent = `Visita #${visits}. Rynk te sigue esperando.`;
-      }
-    } catch {
-      // Silencio si localStorage no está disponible
-    }
-  }
-
-  // --- Recorrido interactivo de la interfaz (Sección 5) ---
-  const uiSteps = Array.from(document.querySelectorAll('.ui-step'));
-  const phoneScreens = Array.from(document.querySelectorAll('.phone-screen'));
-
-  function setActiveScreen(index) {
-    uiSteps.forEach((step, i) => step.classList.toggle('is-active', i === index));
-    phoneScreens.forEach((img, i) => img.classList.toggle('is-active', i === index));
-  }
-
-  uiSteps.forEach((step, index) => {
-    step.addEventListener('click', () => setActiveScreen(index));
-    step.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        setActiveScreen(index);
-      }
-    });
-  });
-
-  if ('IntersectionObserver' in window && uiSteps.length > 0) {
-    const uiObserver = new IntersectionObserver(
-      (entries) => {
-        let bestEntry = null;
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
-              bestEntry = entry;
-            }
-          }
-        }
-        if (bestEntry) {
-          const idx = uiSteps.indexOf(bestEntry.target);
-          if (idx !== -1) setActiveScreen(idx);
-        }
-      },
-      { rootMargin: '-38% 0px -38% 0px', threshold: [0.1, 0.5, 0.9] }
-    );
-    uiSteps.forEach((step) => uiObserver.observe(step));
-  }
-
-  if (reducedMotion) return;
-
-  // --- Revelar hitos de la línea del tiempo ---
-  const timelineItems = Array.from(document.querySelectorAll('.timeline-item'));
-  if ('IntersectionObserver' in window && timelineItems.length > 0) {
-    const tlObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
-        }
-      },
-      { rootMargin: '0px 0px -15% 0px', threshold: 0.15 }
-    );
-    timelineItems.forEach((item) => tlObserver.observe(item));
-  } else {
-    timelineItems.forEach((item) => item.classList.add('is-visible'));
-  }
-
-  // --- Motor de scroll ultracompacto con requestAnimationFrame ---
-  const heroAstronaut = document.querySelector('.hero-astronaut-frame');
-  const dripDividers = Array.from(document.querySelectorAll('.drip-divider'));
-  const timelineEl = document.querySelector('.timeline');
-  const timelineProgress = document.querySelector('.timeline-progress');
-  const deckSection = document.getElementById('filosofia');
-  const deckCards = Array.from(document.querySelectorAll('.deck-card'));
-  const deckPips = Array.from(document.querySelectorAll('.deck-pip'));
-  const closingSection = document.getElementById('cierre');
-  const closingCircle = document.querySelector('.closing-circle');
-  const closingContent = document.querySelector('.closing-content');
-
-  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-
-  let ticking = false;
-
-  function updateScroll() {
-    ticking = false;
-    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-
-    // 1. Flotación vertical sutil del astronauta en el héroe
-    if (heroAstronaut && scrollY < vh * 1.4) {
-      const y = Math.min(scrollY * 0.14, 72);
-      heroAstronaut.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-    }
-
-    // 2. Divisores SVG por gravedad (slime vertical escalonado)
-    for (const div of dripDividers) {
-      const rect = div.getBoundingClientRect();
-      if (rect.bottom < -120 || rect.top > vh + 120) continue;
-      const p = clamp01((vh - rect.top) / (vh * 0.72));
-      const drops = div.querySelectorAll('.drip-drop');
-      drops.forEach((drop, i) => {
-        const stagger = i * 0.08;
-        const local = clamp01((p - stagger) / (1 - stagger * 0.5));
-        const scale = 0.25 + local * 0.75;
-        drop.style.setProperty('--drip-scale', scale.toFixed(3));
-      });
-    }
-
-    // 3. Línea del tiempo de la historia (scaleY progresivo)
-    if (timelineEl && timelineProgress) {
-      const rect = timelineEl.getBoundingClientRect();
-      const total = Math.max(rect.height - vh * 0.25, 1);
-      const passed = vh * 0.65 - rect.top;
-      const p = clamp01(passed / total);
-      timelineProgress.style.setProperty('--timeline-p', p.toFixed(3));
-    }
-
-    // 4. Mazo pegajoso (sticky scroll) de "Para quién es" y Filosofía
-    if (deckSection && deckCards.length > 0) {
-      const rect = deckSection.getBoundingClientRect();
-      const scrollable = Math.max(rect.height - vh, 1);
-      const p = clamp01(-rect.top / scrollable);
-      const total = deckCards.length;
-      const rawIdx = p * (total - 0.001);
-      const activeIdx = Math.min(total - 1, Math.floor(rawIdx));
-
-      deckCards.forEach((card, i) => {
-        const diff = i - activeIdx;
-        if (diff === 0) {
-          card.style.opacity = '1';
-          card.style.transform = 'translate3d(0, 0, 0) scale(1)';
-          card.style.zIndex = String(total + 2);
-          card.style.pointerEvents = 'auto';
-        } else if (diff < 0) {
-          const depth = Math.min(-diff, 3);
-          card.style.opacity = depth === 1 ? '0.2' : '0';
-          card.style.transform = `translate3d(0, ${-18 * depth}px, 0) scale(${1 - depth * 0.04})`;
-          card.style.zIndex = String(total - depth);
-          card.style.pointerEvents = 'none';
-        } else {
-          const depth = Math.min(diff, 3);
-          card.style.opacity = depth === 1 ? '0.55' : '0.18';
-          card.style.transform = `translate3d(0, ${18 * depth}px, 0) scale(${1 - depth * 0.035})`;
-          card.style.zIndex = String(total - depth);
-          card.style.pointerEvents = 'none';
-        }
-      });
-
-      deckPips.forEach((pip, i) => pip.classList.toggle('is-active', i === activeIdx));
-    }
-
-    // 5. Cierre circular blanco sorpresa
-    if (closingSection && closingCircle && closingContent) {
-      const rect = closingSection.getBoundingClientRect();
-      const scrollable = Math.max(rect.height - vh, 1);
-      const p = clamp01(-rect.top / scrollable);
-      const scale = 0.02 + Math.pow(p, 1.35) * 1.1;
-      const textP = clamp01((p - 0.36) / 0.44);
-      const textY = (1 - textP) * 28;
-      closingCircle.style.setProperty('--circle-scale', scale.toFixed(4));
-      closingContent.style.setProperty('--closing-opacity', textP.toFixed(3));
-      closingContent.style.setProperty('--closing-y', `${textY.toFixed(1)}px`);
-    }
-  }
-
-  function requestTick() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updateScroll);
-    }
-  }
-
-  window.addEventListener('scroll', requestTick, { passive: true });
-  window.addEventListener('resize', requestTick, { passive: true });
-  updateScroll();
 })();
