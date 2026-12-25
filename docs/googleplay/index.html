@@ -16,8 +16,8 @@
   <meta name="description" content="Únete a la prueba cerrada oficial y descarga Rynk gratis para Android. Tu diario personal 100% local, privado y sin anuncios.">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#09090E">
-  <link rel="icon" type="image/jpeg" href="/assets/icono.jpeg">
-  <link rel="apple-touch-icon" href="/assets/icono.jpeg">
+  <link rel="icon" type="image/jpeg" href="../assets/icono.jpeg">
+  <link rel="apple-touch-icon" href="../assets/icono.jpeg">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
@@ -31,6 +31,11 @@
   <meta name="twitter:description" content="Únete a la prueba cerrada oficial y descarga Rynk gratis para Android. Tu diario personal 100% local, privado y sin anuncios.">
   <meta name="twitter:image" content="https://rynk.shaminket.com/assets/astronauta/normal.png">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/rynk-web.css?v=4">
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPWVFZ3T12"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -41,100 +46,216 @@
 
   <style>
     :root {
-      --negro-espacial: #09090E;
-      --azul-profundo: #0F1B42;
-      --azul-vibrante: #2457E5;
-      --morado-profundo: #1F0D40;
-      --morado-efimero: #261052;
-      --morado-vibrante: #7A3DF2;
-      --plata-solida: #D8DFEC;
-      --blanco-puro: #FFFFFF;
+      --gp-black: #09090E;
+      --gp-navy: #0F1B42;
+      --gp-blue: #2457E5;
+      --gp-purple-deep: #1F0D40;
+      --gp-purple-mid: #261052;
+      --gp-purple: #7A3DF2;
+      --gp-silver: #D8DFEC;
+      --gp-white: #FFFFFF;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background-color: var(--negro-espacial); color: var(--blanco-puro); -webkit-text-size-adjust: 100%; }
-
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
+    .gp-page {
+      position: relative;
+      z-index: 1;
       min-height: 100dvh;
-      background-color: var(--negro-espacial);
-      color: var(--blanco-puro);
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 1rem;
-      line-height: 1.5;
-      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gp-nav-home {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gp-white);
+      background-color: var(--gp-purple-mid);
+      border: 1px solid rgba(122, 61, 242, 0.65);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .gp-nav-home:hover {
+      background-color: var(--gp-purple);
+      border-color: var(--gp-white);
+    }
+
+    .gp-main {
+      flex: 1;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px 18px 28px;
-      -webkit-font-smoothing: antialiased;
+      padding-block: 20px 32px;
     }
 
-    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 3px solid var(--azul-vibrante); outline-offset: 4px; }
-
-    .bridge { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 18px; }
-    .bridge-top { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-    .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
-
-    .brand {
-      display: inline-flex;
+    .gp-layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
       align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.14em;
-      color: var(--blanco-puro);
     }
 
-    .brand-mark { width: 24px; height: 24px; flex-shrink: 0; display: block; }
+    /* Bloque de cabecera y pasos */
+    .gp-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 11px;
-      background-color: var(--morado-efimero);
-      border: 2px solid var(--morado-vibrante);
-      border-radius: 999px;
-      color: var(--blanco-puro);
-      font-size: 0.8rem;
+    .gp-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .gp-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 6.4vw, 2.7rem);
       font-weight: 700;
-      line-height: 1.2;
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 7.6vw, 2.35rem);
-      font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.025em;
-      color: var(--blanco-puro);
+      color: var(--gp-white);
     }
 
-    .subtitle { font-size: 0.96rem; line-height: 1.5; color: var(--plata-solida); }
-    .cards { display: flex; flex-direction: column; gap: 16px; }
+    .gp-subtitle {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.52;
+      color: var(--gp-silver);
+      max-width: 54ch;
+    }
+
+    /* Acompañante Rynk compacto en celular (arriba de las tarjetas sin quitar pantalla) */
+    .gp-companion-mobile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background-color: rgba(31, 13, 64, 0.84);
+      border: 1px solid rgba(216, 223, 236, 0.18);
+      box-shadow: 0 12px 30px rgba(9, 9, 14, 0.36);
+    }
+
+    .gp-companion-mobile__img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 8px 16px rgba(122, 61, 242, 0.42));
+      transition: transform 0.28s ease;
+    }
+
+    .gp-companion-mobile__bubble {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.44;
+      color: var(--gp-silver);
+    }
+
+    .gp-companion-mobile__bubble strong {
+      color: var(--gp-white);
+    }
+
+    /* Tarjetas de los 2 pasos (Sistema Web ShaMynKet: radios suaves y sombras difusas) */
+    .gp-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
 
     .step-card {
-      border: 2px solid var(--blanco-puro);
-      border-radius: 16px;
-      padding: 18px;
+      position: relative;
+      border-radius: 20px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      border: 1px solid rgba(216, 223, 236, 0.2);
+      box-shadow: 0 16px 40px rgba(9, 9, 14, 0.42);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .step-card-1 { background-color: var(--morado-profundo); box-shadow: 6px 6px 0 var(--morado-vibrante); }
-    .step-card-2 { background-color: var(--azul-profundo); box-shadow: 6px 6px 0 var(--azul-vibrante); }
-    .step-card h2 { font-size: 1.15rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; color: var(--blanco-puro); }
-    .step-card p { font-size: 0.94rem; line-height: 1.48; color: var(--plata-solida); }
+    .step-card-1 {
+      background-color: rgba(38, 16, 82, 0.86);
+      border-color: rgba(122, 61, 242, 0.48);
+    }
 
-    .step-status { display: none; font-size: 0.88rem; font-weight: 700; color: var(--blanco-puro); padding-top: 2px; }
-    .step-card-1.is-done { border-color: var(--plata-solida); box-shadow: 4px 4px 0 var(--morado-efimero); }
-    .step-card-1.is-done .step-status { display: block; }
-    .step-card-2.is-highlighted { border-color: var(--blanco-puro); box-shadow: 7px 7px 0 var(--morado-vibrante); }
+    .step-card-2 {
+      background-color: rgba(15, 27, 66, 0.88);
+      border-color: rgba(36, 87, 229, 0.48);
+    }
 
-    .btn {
+    .step-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gp-white);
+      background-color: rgba(9, 9, 14, 0.56);
+      border: 1px solid rgba(216, 223, 236, 0.2);
+    }
+
+    .step-card h2 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--gp-white);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: var(--gp-silver);
+    }
+
+    .step-status {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gp-white);
+      padding: 6px 10px;
+      border-radius: 10px;
+      background-color: rgba(122, 61, 242, 0.24);
+      border: 1px solid rgba(122, 61, 242, 0.52);
+    }
+
+    .step-card-1.is-done {
+      border-color: rgba(216, 223, 236, 0.34);
+    }
+
+    .step-card-1.is-done .step-status {
+      display: block;
+    }
+
+    .step-card-2.is-highlighted {
+      border-color: var(--gp-white);
+      box-shadow: 0 18px 46px rgba(36, 87, 229, 0.44);
+    }
+
+    .gp-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -142,96 +263,264 @@
       width: 100%;
       min-height: 50px;
       padding: 12px 18px;
-      margin-top: 4px;
-      border-radius: 12px;
-      border: 2px solid var(--blanco-puro);
-      font-size: 0.98rem;
+      margin-top: auto;
+      border-radius: 14px;
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
       font-weight: 700;
       line-height: 1.2;
-      color: var(--blanco-puro);
+      color: var(--gp-white);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       touch-action: manipulation;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease;
     }
 
-    .btn-step-1 { background-color: var(--morado-vibrante); box-shadow: 5px 5px 0 var(--negro-espacial); }
-    .btn-step-2 { background-color: var(--azul-vibrante); box-shadow: 5px 5px 0 var(--negro-espacial); }
-    .step-card-2.is-highlighted .btn-step-2 { box-shadow: 5px 5px 0 var(--blanco-puro); }
-
-    .btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--negro-espacial); }
-    .btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--negro-espacial); }
-    .step-card-2.is-highlighted .btn-step-2:hover { box-shadow: 3px 3px 0 var(--blanco-puro); }
-    .step-card-2.is-highlighted .btn-step-2:active { box-shadow: 1px 1px 0 var(--blanco-puro); }
-
-    .note { font-size: 0.88rem; line-height: 1.5; color: var(--plata-solida); padding-top: 2px; }
-
-    .exit-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 20px;
-      padding-top: 4px;
-      font-size: 0.92rem;
-      font-weight: 600;
+    .gp-btn-1 {
+      background-color: var(--gp-purple);
+      box-shadow: 0 10px 28px rgba(122, 61, 242, 0.42);
     }
 
-    .exit-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 5px;
+    .gp-btn-1:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(122, 61, 242, 0.56);
     }
 
-    .link-home { color: var(--blanco-puro); text-decoration-color: var(--morado-vibrante); }
-    .link-privacy { color: var(--plata-solida); text-decoration-color: var(--azul-vibrante); }
+    .gp-btn-2 {
+      background-color: var(--gp-blue);
+      box-shadow: 0 10px 28px rgba(36, 87, 229, 0.42);
+    }
+
+    .gp-btn-2:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(36, 87, 229, 0.58);
+    }
+
+    .gp-note {
+      margin: 0;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background-color: rgba(9, 9, 14, 0.55);
+      border: 1px solid rgba(216, 223, 236, 0.14);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--gp-silver);
+    }
+
+    /* Escenario protagonista de Rynk en escritorio */
+    .gp-companion-desktop {
+      display: none;
+    }
+
+    /* ==========================================================================
+       ESCRITORIO (>= 900px): APROVECHAMIENTO TOTAL DEL ESPACIO CON RYNK A LA PAR
+       ========================================================================== */
+    @media (min-width: 900px) {
+      .gp-main {
+        padding-block: 28px 36px;
+      }
+
+      .gp-layout {
+        grid-template-columns: 1.22fr 0.78fr;
+        gap: clamp(28px, 4vw, 56px);
+      }
+
+      .gp-companion-mobile {
+        display: none;
+      }
+
+      .gp-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .step-card {
+        padding: 22px;
+      }
+
+      .gp-companion-desktop {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 28px 24px;
+        border-radius: 24px;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(122, 61, 242, 0.24) 0%, rgba(15, 27, 66, 0.42) 56%, rgba(31, 13, 64, 0.72) 100%);
+        border: 1px solid rgba(216, 223, 236, 0.18);
+        box-shadow: 0 22px 54px rgba(9, 9, 14, 0.46);
+        text-align: center;
+      }
+
+      .gp-rynk-stage {
+        position: relative;
+        width: min(100%, 300px);
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .gp-rynk-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 36px rgba(122, 61, 242, 0.45));
+        animation: gpRynkFloat 5.2s ease-in-out infinite;
+        transition: transform 0.25s ease;
+      }
+
+      .gp-rynk-speech {
+        position: relative;
+        width: 100%;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background-color: rgba(9, 9, 14, 0.76);
+        border: 1px solid rgba(122, 61, 242, 0.5);
+        box-shadow: 0 12px 30px rgba(9, 9, 14, 0.36);
+      }
+
+      .gp-rynk-speech__name {
+        display: inline-block;
+        margin-bottom: 6px;
+        font-family: var(--font-heading);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gp-silver);
+      }
+
+      .gp-rynk-speech__text {
+        margin: 0;
+        font-size: 0.94rem;
+        line-height: 1.5;
+        color: var(--gp-white);
+      }
+
+      .gp-rynk-thanks {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--gp-silver);
+      }
+    }
+
+    @keyframes gpRynkFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .step-card, .btn { transition: none; }
-      .btn:hover, .btn:active { transform: none; }
+      .gp-rynk-img { animation: none; }
+      .step-card, .gp-btn { transition: none; }
+      .gp-btn:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <main class="bridge">
-    <div class="bridge-top">
-      <div class="brand-row">
-        <span class="brand" aria-label="Rynk">
-          <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
-            <path d="M14 24.2S3.4 17.6 3.4 9.7C3.4 6 6.2 3.3 9.7 3.3c2 0 3.5.9 4.3 2.2.8-1.3 2.3-2.2 4.3-2.2 3.5 0 6.3 2.7 6.3 6.4 0 7.9-10.6 14.5-10.6 14.5Z" fill="#7A3DF2" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
-          <span>RYNK</span>
-        </span>
-        <span class="badge">Acceso anticipado en Google Play</span>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <div class="gp-page">
+    <!-- Cabecera compacta compartida con rynk.shaminket.com -->
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand-link" href="../">
+          <span class="brand-icon-box">
+            <img src="../assets/icono.jpeg" alt="Ícono oficial de Rynk" width="38" height="38">
+          </span>
+          <span class="brand-name">RYNK</span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <a class="gp-nav-home" href="../">Volver a Rynk</a>
+        </nav>
       </div>
+    </header>
 
-      <h1>Descarga Rynk en 2 pasos.</h1>
-      <p class="subtitle">Rynk está en prueba cerrada oficial. Sigue estos dos pasos usando el mismo correo de Gmail que tienes en tu Play Store.</p>
-    </div>
+    <main id="contenido" class="gp-main">
+      <div class="wrap gp-layout">
+        <!-- COLUMNA PRINCIPAL: TÍTULO + 2 PASOS + NOTA -->
+        <div class="gp-content">
+          <div class="gp-head">
+            <span class="hero-pill">
+              <span class="hero-pill-dot" aria-hidden="true"></span>
+              <span>Acceso anticipado en Google Play</span>
+            </span>
 
-    <div class="cards">
-      <section id="cardStep1" class="step-card step-card-1" aria-labelledby="step1-title">
-        <h2 id="step1-title">Únete al grupo de pruebas</h2>
-        <p>Esto autoriza a tu cuenta de Google para ver la app en la tienda.</p>
-        <a id="btnStep1" class="btn btn-step-1" href="https://groups.google.com/g/rynk-prueba" target="_blank" rel="noopener noreferrer">Unirme al grupo de Google</a>
-        <p id="step1Status" class="step-status" aria-live="polite">Listo, ahora pasa al siguiente botón.</p>
-      </section>
+            <h1 class="gp-title">Descarga Rynk en 2 pasos.</h1>
+            <p class="gp-subtitle">Rynk está en prueba cerrada oficial. Sigue estos dos pasos usando el mismo correo de Gmail que tienes en tu Play Store.</p>
+          </div>
 
-      <section id="cardStep2" class="step-card step-card-2" aria-labelledby="step2-title">
-        <h2 id="step2-title">Descarga Rynk en Google Play</h2>
-        <p>Acepta ser verificador y descarga la app directo desde Play Store.</p>
-        <a id="btnStep2" class="btn btn-step-2" href="https://play.google.com/apps/testing/com.shamynket.rynk" target="_blank" rel="noopener noreferrer">Ir a Google Play</a>
-      </section>
-    </div>
+          <!-- Rynk compacto en celular: acompaña y agradece sin empujar los botones -->
+          <div class="gp-companion-mobile" aria-live="polite">
+            <img id="rynkMobileImg" class="gp-companion-mobile__img" src="../assets/astronauta/normal.png" alt="Astronauta Rynk acompañándote en tu descarga" width="128" height="128">
+            <p id="rynkMobileText" class="gp-companion-mobile__bubble">
+              <strong>¡Gracias por probar Rynk!</strong> Solo completa estos 2 pasos rápidos y te veo adentro para cuidar tus recuerdos.
+            </p>
+          </div>
 
-    <p class="note">¿Google Play muestra 'Aplicación no disponible'? Asegúrate de haberte unido al grupo con tu mismo correo de Play Store. Si nuestra versión aún está en revisión final de Google, al unirte al grupo ya quedas listo para descargarla en cuanto abra.</p>
+          <div class="gp-steps">
+            <section id="cardStep1" class="step-card step-card-1" aria-labelledby="step1-title">
+              <div class="step-card__head">
+                <span class="step-tag">Paso 1</span>
+              </div>
+              <h2 id="step1-title">Únete al grupo de pruebas</h2>
+              <p>Esto autoriza a tu cuenta de Google para ver la app en la tienda.</p>
+              <p id="step1Status" class="step-status" aria-live="polite">Listo, ahora pasa al siguiente botón.</p>
+              <a id="btnStep1" class="gp-btn gp-btn-1" href="https://groups.google.com/g/rynk-prueba" target="_blank" rel="noopener noreferrer">Unirme al grupo de Google</a>
+            </section>
 
-    <div class="exit-links">
-      <a class="link-home" href="/">Volver a Rynk</a>
-      <a class="link-privacy" href="/privacidad.html">Política de Privacidad</a>
-    </div>
-  </main>
+            <section id="cardStep2" class="step-card step-card-2" aria-labelledby="step2-title">
+              <div class="step-card__head">
+                <span class="step-tag">Paso 2</span>
+              </div>
+              <h2 id="step2-title">Descarga Rynk en Google Play</h2>
+              <p>Acepta ser verificador y descarga la app directo desde Play Store.</p>
+              <a id="btnStep2" class="gp-btn gp-btn-2" href="https://play.google.com/apps/testing/com.shamynket.rynk" target="_blank" rel="noopener noreferrer">Ir a Google Play</a>
+            </section>
+          </div>
+
+          <p class="gp-note">¿Google Play muestra «Aplicación no disponible»? Asegúrate de haberte unido al grupo con tu mismo correo de Play Store. Si nuestra versión aún está en revisión final de Google, al unirte al grupo ya quedas listo para descargarla en cuanto abra.</p>
+        </div>
+
+        <!-- COLUMNA DERECHA EN ESCRITORIO: ASTRONAUTA RYNK ACOMPAÑANDO Y AGRADECIENDO -->
+        <aside class="gp-companion-desktop" aria-label="Mensaje del astronauta Rynk">
+          <div class="gp-rynk-stage">
+            <img id="rynkDesktopImg" class="gp-rynk-img" src="../assets/astronauta/normal.png" alt="Astronauta chibi 3D Rynk en traje negro mate, morado profundo y azul rey" width="512" height="512">
+          </div>
+
+          <div class="gp-rynk-speech" aria-live="polite">
+            <span class="gp-rynk-speech__name">Rynk te acompaña</span>
+            <p id="rynkDesktopText" class="gp-rynk-speech__text">¡Muchas gracias por ser de los primeros en probar Rynk! Solo completa los 2 pasos y te espero adentro para cuidar tus recuerdos.</p>
+          </div>
+
+          <p class="gp-rynk-thanks">100% local en tu Android · Sin cuentas · Sin anuncios</p>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Pie de página unificado del ecosistema -->
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand-link" href="../">
+            <span class="brand-icon-box">
+              <img src="../assets/icono.jpeg" alt="Ícono de Rynk" width="38" height="38" loading="lazy">
+            </span>
+            <span class="brand-name">Rynk</span>
+          </a>
+          <p class="footer-seal">Un proyecto de <a href="https://shaminket.com" rel="noopener">ShaMynKet</a></p>
+        </div>
+
+        <div class="footer-links">
+          <a href="../">Volver a Rynk</a>
+          <a href="../privacidad.html">Privacidad de la App</a>
+          <a href="../legal/privacidad-web.html">Privacidad de la Web</a>
+          <a href="../ideas.html">Enviar una idea</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <script>
     (() => {
@@ -241,10 +530,37 @@
       const card2 = document.getElementById('cardStep2');
       const btn1 = document.getElementById('btnStep1');
       const btn2 = document.getElementById('btnStep2');
+      const desktopImg = document.getElementById('rynkDesktopImg');
+      const mobileImg = document.getElementById('rynkMobileImg');
+      const desktopText = document.getElementById('rynkDesktopText');
+      const mobileText = document.getElementById('rynkMobileText');
+
+      function updateRynkCompanion(stage) {
+        if (stage === 'step1') {
+          if (desktopImg) desktopImg.src = '../assets/astronauta/celebrando.png';
+          if (mobileImg) mobileImg.src = '../assets/astronauta/celebrando.png';
+          if (desktopText) {
+            desktopText.textContent = '¡Genial, ya casi llegas! Muchas gracias por unirte al grupo. Ahora toca el botón azul para abrir Google Play.';
+          }
+          if (mobileText) {
+            mobileText.innerHTML = '<strong>¡Ya casi llegas!</strong> Gracias por unirte. Ahora toca el botón azul para descargar Rynk.';
+          }
+        } else if (stage === 'step2') {
+          if (desktopImg) desktopImg.src = '../assets/astronauta/celebrando.png';
+          if (mobileImg) mobileImg.src = '../assets/astronauta/celebrando.png';
+          if (desktopText) {
+            desktopText.textContent = '¡Mil gracias por darle una oportunidad a Rynk! Te veo adentro de la app para empezar a guardar tus recuerdos.';
+          }
+          if (mobileText) {
+            mobileText.innerHTML = '<strong>¡Mil gracias por descargar Rynk!</strong> Te veo adentro para cuidar tus recuerdos.';
+          }
+        }
+      }
 
       function markStep1Done() {
         card1.classList.add('is-done');
         card2.classList.add('is-highlighted');
+        updateRynkCompanion('step1');
       }
 
       try {
@@ -260,6 +576,7 @@
       });
 
       btn2.addEventListener('click', () => {
+        updateRynkCompanion('step2');
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'ir_google_play_testing', { step: 2 });
         }
