@@ -1,0 +1,465 @@
+/* ==========================================================================
+   RYNK — Hoja de estilos oficial para páginas legales
+   Sistema Web ShaMynKet + Paleta estricta de 8 colores de Rynk
+   Mobile-first (375px -> 1140px) · Cero colores prohibidos
+   ========================================================================== */
+
+:root {
+  --rynk-black: #09090E;
+  --rynk-purple-deep: #1F0D40;
+  --rynk-purple-card: #261052;
+  --rynk-purple-accent: #7A3DF2;
+  --rynk-blue-deep: #0F1B42;
+  --rynk-blue-accent: #2457E5;
+  --rynk-silver: #D8DFEC;
+  --rynk-white: #FFFFFF;
+
+  --font-heading: "Space Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 18px 42px rgba(9, 9, 14, 0.55);
+  --shadow-subtle: 0 10px 26px rgba(9, 9, 14, 0.36);
+
+  --container-max: 1140px;
+  --reading-max: 780px;
+  --pad-x: clamp(16px, 4.5vw, 28px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--rynk-black);
+  color: var(--rynk-white);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.68;
+  background-color: var(--rynk-black);
+  color: var(--rynk-white);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rynk-blue-accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+/* ==========================================================================
+   CABECERA COMPACTA
+   ========================================================================== */
+.legal-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--rynk-purple-deep);
+  border-bottom: 1px solid var(--rynk-purple-card);
+  box-shadow: var(--shadow-subtle);
+}
+
+.legal-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 66px;
+}
+
+.legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.legal-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--rynk-purple-accent);
+  background-color: var(--rynk-black);
+  flex-shrink: 0;
+}
+
+.legal-brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.legal-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.legal-brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--rynk-white);
+}
+
+.legal-brand-sub {
+  font-size: 0.74rem;
+  color: var(--rynk-silver);
+}
+
+.legal-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--rynk-blue-deep);
+  border: 1.5px solid var(--rynk-blue-accent);
+  color: var(--rynk-white);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.legal-back-btn:hover {
+  background-color: var(--rynk-blue-accent);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   CONTENEDOR DE LECTURA Y NAVEGACIÓN CRUZADA
+   ========================================================================== */
+.legal-main {
+  flex: 1;
+  padding-block: clamp(28px, 6vw, 56px) clamp(44px, 8vw, 76px);
+}
+
+.legal-shell {
+  width: 100%;
+  max-width: var(--reading-max);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.legal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legal-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--rynk-purple-deep);
+  border: 1px solid var(--rynk-purple-card);
+  color: var(--rynk-silver);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.legal-tab:hover {
+  border-color: var(--rynk-blue-accent);
+  color: var(--rynk-white);
+}
+
+.legal-tab.is-active {
+  background-color: var(--rynk-purple-accent);
+  border-color: var(--rynk-purple-accent);
+  color: var(--rynk-white);
+}
+
+.legal-hero-card {
+  background-color: var(--rynk-purple-deep);
+  border: 1.5px solid var(--rynk-purple-accent);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 5vw, 34px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legal-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--rynk-purple-card);
+  border: 1px solid var(--rynk-purple-accent);
+  color: var(--rynk-silver);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.legal-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--rynk-white);
+}
+
+.legal-subtitle {
+  color: var(--rynk-silver);
+  font-size: 0.96rem;
+}
+
+.legal-updated {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--rynk-silver);
+}
+
+.legal-callout {
+  background-color: var(--rynk-blue-deep);
+  border: 1.5px solid var(--rynk-blue-accent);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  color: var(--rynk-silver);
+  font-size: 0.94rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.legal-callout strong {
+  color: var(--rynk-white);
+}
+
+.legal-callout a {
+  color: var(--rynk-white);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rynk-blue-accent);
+  text-underline-offset: 4px;
+}
+
+.legal-doc-card {
+  background-color: var(--rynk-purple-card);
+  border: 1px solid var(--rynk-purple-deep);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 5vw, 34px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.legal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legal-section + .legal-section {
+  padding-top: 20px;
+  border-top: 1px solid var(--rynk-purple-deep);
+}
+
+.legal-section h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.12rem, 3.2vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--rynk-white);
+}
+
+.legal-section p,
+.legal-section li {
+  color: var(--rynk-silver);
+  font-size: 0.96rem;
+}
+
+.legal-section strong {
+  color: var(--rynk-white);
+  font-weight: 600;
+}
+
+.legal-section ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legal-section code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background-color: var(--rynk-purple-deep);
+  color: var(--rynk-white);
+}
+
+.legal-section a {
+  color: var(--rynk-white);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rynk-blue-accent);
+  text-underline-offset: 4px;
+}
+
+.legal-section a:hover {
+  text-decoration-color: var(--rynk-purple-accent);
+}
+
+.legal-highlight-box {
+  background-color: var(--rynk-blue-deep);
+  border: 1.5px solid var(--rynk-blue-accent);
+  border-radius: var(--radius-md);
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legal-highlight-box strong {
+  color: var(--rynk-white);
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA UNIFICADO
+   ========================================================================== */
+.legal-footer {
+  background-color: var(--rynk-purple-deep);
+  border-top: 1px solid var(--rynk-purple-card);
+  padding-block: 28px 36px;
+}
+
+.legal-footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.legal-footer-seal {
+  font-size: 0.92rem;
+  color: var(--rynk-silver);
+}
+
+.legal-footer-seal a {
+  color: var(--rynk-white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rynk-purple-accent);
+  text-underline-offset: 4px;
+}
+
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.88rem;
+}
+
+.legal-footer-links a {
+  color: var(--rynk-silver);
+  text-decoration: underline;
+  text-decoration-color: var(--rynk-blue-accent);
+  text-underline-offset: 4px;
+}
+
+.legal-footer-links a:hover {
+  color: var(--rynk-white);
+}
+
+/* ==========================================================================
+   PANTALLA DE REDIRECCIÓN LIMPIA (docs/privacidad.html)
+   ========================================================================== */
+.redirect-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 28px var(--pad-x);
+}
+
+.redirect-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--rynk-purple-deep);
+  border: 1.5px solid var(--rynk-purple-accent);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.redirect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--rynk-purple-accent);
+  color: var(--rynk-white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.redirect-btn:hover {
+  background-color: var(--rynk-blue-accent);
+}
+
+@media (min-width: 680px) {
+  .legal-footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
